@@ -205,8 +205,18 @@
   "melee/simple/dagger": {
     "method": "generate",
     "seed": 42,
-    "item": "A flame dagger, diagonal with the blade pointing to the upper right: the short blade is made entirely of fire, a solid, opaque blade-shaped flame with a sharp dagger point, hot white-yellow at its core and orange to red at its flickering edges, the flames following the dagger's shape instead of spreading out. It rises from a small dark iron crossguard over a dark leather-wrapped grip with an iron pommel. No loose flames, sparks or smoke around it",
-    "palette": "white-yellow, orange and red fire, dark iron and leather; background of deep blue and indigo strokes"
+    "item": "A dagger whose blade is one single long, stiff METAL feather: a phoenix feather forged from metal, shaped like a narrow dagger blade with a sharp point, crimson red at the base fading through orange to bright gold at the tip, a few broad vane strokes angled along it and a bold bright gold edge. The feather's thick quill runs down out of the blade and becomes the grip, wrapped in dark leather, ending in a small gold pommel. A small, plain dark gold crossguard where blade meets grip. The feather blade is bold, solid and opaque, clearly part of the dagger, with no loose glow, flames or particles. Composition: the WHOLE dagger is shown, pointing DOWN, tilted about 30 degrees from vertical, the hilt in the upper left and the point toward the lower right, big enough to fill 80-90% of the frame height. The pommel and guard sit inside the image with clear background around them: nothing touches the top, left or right border; only the very tip of the blade may touch the BOTTOM border. Grounded and believable in shape, NOT cartoonish, NOT a toy: real weapon proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "crimson red, orange and bright gold metal feather with a gold edge, dark leather, dark gold; background of deep teal and dark green strokes",
+    "notes": "Phoenix-feather blade, whole dagger point-down. Replaces the flame dagger, which was too close to the icicle shortsword.",
+    "alternates": {
+      "hourglass": {
+        "seed": 42,
+        "item": "A dagger with a plain, sharp, bright steel blade, but its grip is a small HOURGLASS: two glass bulbs held in a bronze frame of a few thick posts, glowing gold sand piled in the lower bulb and a thin bright stream of sand running down through the waist. The hourglass is big and clearly readable, the hero of the dagger. A short, plain bronze crossguard above it, a round bronze pommel cap below it. The blade is bold, solid, brilliant white-silver with a bright edge. The sand glow stays inside the glass, with no loose glow or particles around it. Composition: the WHOLE dagger is shown, pointing DOWN, tilted about 30 degrees from vertical, the hilt in the upper left and the point toward the lower right, big enough to fill 80-90% of the frame height. The pommel and guard sit inside the image with clear background around them: nothing touches the top, left or right border; only the very tip of the blade may touch the BOTTOM border. Grounded and believable in shape, NOT cartoonish, NOT a toy: real weapon proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+        "palette": "bright white-silver blade, warm bronze frame, glowing gold sand, pale clear glass; background of deep royal blue and cyan strokes",
+        "files": "tools/comfy/icons/alternates/melee/simple/dagger.hourglass.jpg",
+        "notes": "Runner-up design the user also liked; kept for a future magic item."
+      }
+    }
   },
   "melee/simple/greatclub": {
     "method": "generate",

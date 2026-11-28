@@ -246,6 +246,8 @@ To make a new icon or rework one, edit its entry in `item-icons.json` first, the
 - **`repaint`** ([`item-repaint.api.json`](workflows/item-repaint.api.json)) edits the **current** icon from an `instruction` and keeps its outline, crop and composition. Use it when the shape is good and only the material, colours or one part need to change ("outline is great, texture is terrible"). A `generate` entry can carry a follow-up `repaint` to fix one detail of the generated image.
 - **`recompose`** ([`item-recompose.api.json`](workflows/item-recompose.api.json)) redraws the **current** icon in a new pose from a `pose` line, keeping its design, colours and background. Use it when the design is good but the item runs off the wrong border. A `generate` entry can carry a follow-up `recompose` (run before any follow-up `repaint`).
 
+**Alternates.** A runner-up design worth keeping (e.g. for a future magic item) goes in an `alternates` map on the icon's entry, keyed by a short name, with its `seed`, `item`, `palette` and `notes`. Its files are copied to `icons/alternates/<key>.<name>.jpg` / `.cutout.png` (tracked, unlike `out/`). The script ignores `alternates`; to regenerate one, copy its fields into the entry temporarily.
+
 Always look at the preview sheet: the cutout on the checkerboard and the 40px icon. If a result is clearly bad, change the prompt or seed and run again.
 
 #### item-icon
