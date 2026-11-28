@@ -2,6 +2,7 @@ import {
 	BACKGROUND_BLURS,
 	CORNER_STYLES,
 	EDGE_BLURS,
+	type EdgeBlur,
 	EMBER_STYLES,
 	GLEAM_STYLES,
 	HEADER_DECOS,
@@ -26,14 +27,53 @@ export type Pool<T> = (T | null)[];
 export type ThemeableAppearance = Omit<ItemAppearance, "colors">;
 
 /**
- * ThemeableAppearance where every leaf is a pool. The forge picks one value
+ * An appearance section where every leaf is a pool. The forge picks one value
  * per field when it applies the theme, so a theme sets the look without
  * making every item identical. A field left out is never touched.
  */
-export type ThemeAppearance<T = ThemeableAppearance> = {
+export type Pools<T> = {
 	[K in keyof T]?: NonNullable<T[K]> extends string
 		? Pool<NonNullable<T[K]>>
-		: ThemeAppearance<NonNullable<T[K]>>;
+		: Pools<NonNullable<T[K]>>;
+};
+
+/** Every side a theme edge can sit on, for validating pack data */
+export const EDGE_SIDES = ["TOP", "BOTTOM"] as const;
+
+/** The card edge a theme edge sits on */
+export type EdgeSide = (typeof EDGE_SIDES)[number];
+
+/**
+ * One edge image a theme puts on the card. The theme turns the other edge
+ * off, so a themed card never shows art along both edges at once
+ */
+export interface ThemeEdge {
+	side: EdgeSide;
+	/** Edge image path. Supports {backgroundPath} for module images */
+	image: string;
+	/** AUTO softens the image LIGHT. Defaults to AUTO */
+	blur?: "AUTO" | EdgeBlur;
+}
+
+type ThemeableBackground = Omit<
+	NonNullable<ThemeableAppearance["background"]>,
+	"top" | "bottom"
+>;
+
+/**
+ * ThemeableAppearance as pools. The background's top and bottom edges are
+ * replaced by a single edge pool: a theme shows at most one of them, since
+ * art along both edges clutters the card.
+ */
+export type ThemeAppearance = Pools<Omit<ThemeableAppearance, "background">> & {
+	background?: Pools<ThemeableBackground> & {
+		/**
+		 * One entry is picked: an edge shows on its side and turns the other
+		 * side off, null turns both off. Leave the pool out to keep the
+		 * item's own edges
+		 */
+		edge?: Pool<ThemeEdge>;
+	};
 };
 
 const pool = (description: string, values?: readonly string[]): object => {
@@ -60,17 +100,39 @@ const section = (
 	};
 };
 
-const edge = (description: string): object => {
-	return section(description, {
-		image: pool(
-			'Edge image path, "AUTO" to look next to the background image or "NONE"',
-		),
-		blur: pool("How the edge image is softened", ["AUTO", ...EDGE_BLURS]),
-	});
+const edgePool = (): object => {
+	return {
+		description:
+			"Art along one edge of the card. One entry is picked: an edge shows on its side and turns the other side off, null turns both edges off. A theme never shows both edges at once; leave the pool out to keep the item's own edges",
+		type: "array",
+		minItems: 1,
+		items: {
+			anyOf: [
+				{
+					type: "object",
+					additionalProperties: false,
+					required: ["side", "image"],
+					properties: {
+						side: { enum: [...EDGE_SIDES] },
+						image: {
+							description:
+								"Edge image path. Supports {backgroundPath} for module images",
+							type: "string",
+						},
+						blur: {
+							description: "How the edge image is softened",
+							enum: ["AUTO", ...EDGE_BLURS],
+						},
+					},
+				},
+				{ type: "null" },
+			],
+		},
+	};
 };
 
 /**
- * Mirrors ThemeableAppearance; see itemAppearance.ts for what every value does.
+ * Mirrors ThemeAppearance; see itemAppearance.ts for what every value does.
  * There is deliberately no colors section: random items keep their rarity colours
  */
 export const themeAppearanceSchema = section(
@@ -81,8 +143,7 @@ export const themeAppearanceSchema = section(
 				'Image path or "NONE". Supports {backgroundPath} for module images',
 			),
 			blur: pool("Background treatment", ["AUTO", ...BACKGROUND_BLURS]),
-			top: edge("Image along the top edge"),
-			bottom: edge("Image along the bottom edge"),
+			edge: edgePool(),
 		}),
 		header: section("Header art", {
 			image: pool('Image path, "AUTO" or "NONE"'),

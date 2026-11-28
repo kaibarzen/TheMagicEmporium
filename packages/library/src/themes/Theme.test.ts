@@ -154,6 +154,140 @@ describe("Theme", () => {
 		expect(appearance.background?.image).not.toContain("{backgroundPath}");
 	});
 
+	it("shows a top edge and turns the bottom edge off", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				background: {
+					edge: [
+						{ side: "TOP", image: "{backgroundPath}/roots.png" },
+						{ side: "BOTTOM", image: "{backgroundPath}/rubble.png" },
+					],
+				},
+			},
+		});
+		spyOn(Math, "random").mockReturnValue(0);
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.background?.top?.image).toEndWith(
+			"/backgrounds/roots.png",
+		);
+		expect(appearance.background?.bottom).toEqual({ image: "NONE" });
+	});
+
+	it("shows a bottom edge and turns the top edge off", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				background: {
+					edge: [
+						{ side: "TOP", image: "{backgroundPath}/roots.png" },
+						{
+							side: "BOTTOM",
+							image: "{backgroundPath}/rubble.png",
+							blur: "MEDIUM",
+						},
+					],
+				},
+			},
+		});
+		spyOn(Math, "random").mockReturnValue(0.9);
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.background?.top).toEqual({ image: "NONE" });
+		expect(appearance.background?.bottom?.image).toEndWith(
+			"/backgrounds/rubble.png",
+		);
+		expect(appearance.background?.bottom?.blur).toBe("MEDIUM");
+	});
+
+	it("turns both edges off when it picks null", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: { background: { edge: [null] } },
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance).toEqual({
+			background: { top: { image: "NONE" }, bottom: { image: "NONE" } },
+		});
+	});
+
+	it("leaves the item's edges alone without an edge pool", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: { background: { image: ["{backgroundPath}/cave.jpg"] } },
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.background?.top).toBeUndefined();
+		expect(appearance.background?.bottom).toBeUndefined();
+	});
+
+	it("rejects NONE in the edge pool", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: { background: { edge: ["NONE"] } },
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
+	it("rolls the background image alongside the edge", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				background: {
+					image: ["{backgroundPath}/cave.jpg"],
+					edge: [{ side: "TOP", image: "{backgroundPath}/roots.png" }],
+				},
+			},
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.background?.image).toEndWith("/backgrounds/cave.jpg");
+		expect(appearance.background?.top?.image).toEndWith(
+			"/backgrounds/roots.png",
+		);
+	});
+
+	it("rejects a theme that sets the top and bottom edges separately", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: {
+				background: {
+					top: { image: ["{backgroundPath}/roots.png"] },
+					bottom: { image: ["{backgroundPath}/rubble.png"] },
+				},
+			},
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
 	it("keeps the default name without name patterns", () => {
 		// ARRANGE
 		const theme = createTheme();

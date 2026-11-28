@@ -296,23 +296,26 @@
 						null,
 						null
 					],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png",
-							"NONE",
-							"NONE",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png",
-							"NONE"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
+						},
+						null,
+						null
+					]
 				}
 			}
 		},
@@ -354,20 +357,24 @@
 						null
 					],
 					"blur": ["PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"smoke": ["BLACK", null]
@@ -410,18 +417,24 @@
 						"{backgroundPath}/themes/tentacled/tentacledAbyss.jpg"
 					],
 					"blur": ["WOBBLE", "WOBBLE", "PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
-							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"embers": ["BLACK"],
@@ -467,23 +480,26 @@
 						null,
 						null
 					],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png",
-							"NONE",
-							"NONE",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png",
-							"NONE"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
+						},
+						null,
+						null
+					]
 				}
 			}
 		},
@@ -524,20 +540,24 @@
 						null
 					],
 					"blur": ["PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"smoke": ["WHITE", null],
@@ -580,18 +600,24 @@
 						"{backgroundPath}/themes/forestWisps/forestWispsCanopy.jpg"
 					],
 					"blur": ["PARALLAX", "PARALLAX", "PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
-							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"embers": ["WISPS"],
@@ -638,23 +664,26 @@
 						null,
 						null
 					],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png",
-							"NONE",
-							"NONE",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png",
-							"NONE"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
+						},
+						null,
+						null
+					]
 				}
 			}
 		},
@@ -695,20 +724,24 @@
 						null
 					],
 					"blur": ["PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png",
-							"NONE",
-							"NONE"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"smoke": ["BLACK", null]
@@ -750,23 +783,156 @@
 						"{backgroundPath}/themes/witchfire/witchfireAshes.jpg"
 					],
 					"blur": ["WOBBLE", "WOBBLE", "PARTIAL"],
-					"top": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png"
-						]
-					},
-					"bottom": {
-						"image": [
-							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
-							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
-						]
-					}
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
+						}
+					]
 				},
 				"effects": {
 					"embers": ["FIRE", "BRIGHT"],
 					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
 					"tilt": ["STRONG", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.IRON_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": ["ARMOR_CLOTHES"]
+			},
+			"name": [
+				"{rarity} Iron {base}",
+				"{rarity} Crude Iron {base}",
+				"{rarity} Rough-Hammered {base}",
+				"{rarity} Pig-Iron {base}",
+				"{rarity} Rust-Flecked {base}",
+				"{rarity} Black Iron {base}",
+				"{rarity} {adjective} {base} of Pig Iron",
+				"{rarity} {adjective} {base} of the Smithy"
+			],
+			"description": [
+				"It is a lump of black iron hammered into shape by someone in a hurry. The hammer marks are still on it.",
+				"Rust blooms on it overnight in little orange freckles and wipes off with a thumb.",
+				"It is heavier than it looks and rings like a cowbell when knocked.",
+				"Flakes of black scale come off it wherever it is set down.",
+				"It smells of coal smoke and wet metal.",
+				"It was forged in a village smithy from melted-down horseshoes. One nail hole still goes right through it.",
+				"It was beaten out of an old plough blade. Dry soil still turns up in its seams.",
+				"A thumbprint is pressed into the iron, left by whoever forged it before it cooled.",
+				"It is always as cold as a well bucket, even in the sun.",
+				null
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/iron/iron.jpg",
+						"{backgroundPath}/themes/iron/ironPlates.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/iron/ironTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/iron/ironTopHook.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/iron/ironBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/iron/ironBottomTongs.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.IRON_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare"],
+				"whitelistedBy": [],
+				"blacklistedBy": ["ARMOR_CLOTHES"]
+			},
+			"name": [
+				"{rarity} Black Iron {base}",
+				"{rarity} Cold Iron {base}",
+				"{rarity} Rough-Hammered {base}",
+				"{rarity} Wrought {base}",
+				"{rarity} Ironbound {base}",
+				"{rarity} Rivet-Studded {base}",
+				"{rarity} Anvil-Born {base}",
+				"{rarity} {adjective} {base} of Cold Iron",
+				"{rarity} {adjective} {base} of the Forge"
+			],
+			"description": [
+				"Small fey things will not go near it. Milk set out beside it is still there at dawn.",
+				"The forge heat never quite left it. In the dark it glows a faint dull red, like a banked coal.",
+				"It rings like an anvil when struck, and the note hangs in the air far too long.",
+				"Rust creeps over it in the shape of old runes, then flakes off and starts again.",
+				"It was quenched in a barrel of holy water. It hisses and steams whenever rain touches it.",
+				"It was smelted from the iron of a fallen star. Compass needles swing toward it.",
+				"Ghosts flinch away from it, and candles burn steady wherever it lies.",
+				"It was forged from the bars of an old prison cell. At night it rattles faintly, as if someone is shaking it.",
+				"Slow hammer blows echo from deep inside it at night, as if someone is still working it.",
+				"Nails, filings and loose coins creep toward it across a table."
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/iron/iron.jpg",
+						"{backgroundPath}/themes/iron/ironPlates.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/iron/ironTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/iron/ironTopHook.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/iron/ironBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/iron/ironBottomTongs.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["BLACK", null],
+					"gleam": ["SWEEP", null]
 				}
 			}
 		}

@@ -70,7 +70,7 @@ Themes only set the description, never the lore: a theme rolls onto many items, 
 Every rarity can roll a theme, but how much a theme changes scales with rarity. Two rules decide it:
 
 1. **Cool effects stay very rare and legendary.** Embers, full smoke, `HOLO`, `PARALLAX`, `WOBBLE`, `GLITCH`, `SHATTERED` and strong tilt only appear in LOUD themes.
-2. **Lower rarities get a chance, higher rarities get a guarantee.** Art (background, top and bottom edges) can roll at every strength. A QUIET theme makes each piece a chance, so most common cards get one or two changes. A lucky one gets several at once, which is fine: it's rare, and that makes it a nice find. The higher the strength, the more of the pieces are guaranteed, until a LOUD theme always stacks all of them.
+2. **Lower rarities get a chance, higher rarities get a guarantee.** Art (background and one edge) can roll at every strength. A QUIET theme makes each piece a chance, so most common cards get one or two changes. A lucky one gets several at once, which is fine: it's rare, and that makes it a nice find. The higher the strength, the more of the pieces are guaranteed, until a LOUD theme always stacks all of them.
 
 Themes come in three strengths. Each strength covers two neighbouring rarities, and very rare sits in two of them: a very rare item rolls either a moderate or a loud theme.
 
@@ -82,14 +82,28 @@ Themes come in three strengths. Each strength covers two neighbouring rarities, 
 
 How often an item rolls a theme at all is set per forge template (`appearance.theme`).
 
-Make a piece a chance by padding its pool with misses: `null` for the background (the item keeps its own) and `"NONE"` for edges. An edge left to `null` falls back to `AUTO`, which looks for a `*.top.png` next to whatever background rolled, so a theme with its own edges should miss with `"NONE"`. Two hits and four misses is a 1 in 3 chance.
+Make a piece a chance by padding its pool with `null` misses: the background keeps the item's own, and the card shows no edge. Two hits and four misses is a 1 in 3 chance.
 
 ```json
 "background": {
 	"image": ["{backgroundPath}/themes/tentacled/tentacled.jpg", "{backgroundPath}/themes/tentacled/tentacledAbyss.jpg", null, null, null, null],
-	"bottom": { "image": ["{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png", "{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png", "NONE"] }
+	"edge": [
+		{ "side": "TOP", "image": "{backgroundPath}/themes/tentacled/tentacledTop.9x16.png" },
+		{ "side": "BOTTOM", "image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png" },
+		null
+	]
 }
 ```
+
+#### One Edge at a Time
+
+A themed card shows art along its top edge or its bottom edge, never both: two big edges and a background were too cluttered. So themes have no `top` and `bottom` pools, only one `edge` pool, and each entry names its `side`. Picking an edge shows it on its side and turns the other side off. That also stops `AUTO` from adding a `*.top.png` or `*.bottom.png` from the background on the other side.
+
+- `null` is a miss and turns both edges off. Unlike in other pools, it doesn't keep the item's own edges: those would be `AUTO`, which could show a background's `*.top.png` and `*.bottom.png` at once.
+- To keep the item's own edges, leave the `edge` pool out.
+- An entry may set its own `blur` (`"AUTO"`, `"LIGHT"`, `"MEDIUM"`, `"NONE"`).
+
+Put every top and bottom image of the family into the one pool, so either side can roll at every strength.
 
 Give every piece of art at least two images, so two cards with the same theme rarely look alike.
 
@@ -141,6 +155,7 @@ Before writing, decide what each strength shows. It escalates, the same way the 
 | Tentacled | Only the grip is flesh, and it barely moves | The flesh is winning over the metal | More creature than weapon, and the rest of the creature wants it back |
 | Forest Wisps | The forest has started reclaiming it: moss, roots, one faint light | Wisps live in it, and they were once lost travelers | Fey-haunted, and the whole forest reaches for it |
 | Witchfire | Soot, warmth and the smell of a pyre, one faint sigil | The ash and sigils of burned witches and mages are in it, and they still stir | The fire never went out, and the burned want the ones who lit it |
+| Iron | Plain crude iron, heavy, rusty and still marked by the hammer | Cold iron of folklore: the forge, the fey and the dead still feel it | (none) |
 
 Pick two or three directions for the family first, write a sample line for each, and choose the arc from those. Mixing two directions often works best: Forest Wisps combines "reclaimed by the forest" with "lost souls".
 
@@ -150,7 +165,7 @@ Pick two or three directions for the family first, write a sample line for each,
 - **Every line is different.** Vary the material and the opening words. Ten lines that all start with "The grip is..." read like one line said ten times.
 - **No names.** People stay unnamed and in the background ("a traveler", "a lost child"). A named person or place fits only one item.
 - **Flavor, not rules.** The behavior may have a mild feel ("has to be pried loose, sucker by sucker") but nothing quantifiable and nothing that affects anyone besides the item and its wielder.
-- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt. Keep each family's tone distinct, so two themes never read alike.
+- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt; Iron is plain and earthy, a village smithy with a little folklore. Keep each family's tone distinct, so two themes never read alike.
 
 Pool size: nine or ten lines per strength. QUIET adds one `null`, so now and then a common item has no description.
 
@@ -172,6 +187,8 @@ TME.SPECTRAL_LOUD       very rare, legendary
 
 A family doesn't need all three strengths, but the strength it has must match its `rarities`. Always list `rarities` explicitly.
 
+A plain family may stop short of the top: it can leave out a strength and drop the upper rarity of its highest one. `IRON` is a basic material theme that has no place on very rare or legendary items, so it has no LOUD and its MODERATE is rare only. A strength never gains a rarity it doesn't cover.
+
 The built-in families. The placeholder families are disabled (`weight: 0`) until they're reworked to the rules above:
 
 | Family         | QUIET | MODERATE | LOUD | Status   |
@@ -183,16 +200,17 @@ The built-in families. The placeholder families are disabled (`weight: 0`) until
 | `TENTACLED`    |   ✓   |    ✓     |  ✓   | active   |
 | `FOREST_WISPS` |   ✓   |    ✓     |  ✓   | active   |
 | `WITCHFIRE`    |   ✓   |    ✓     |  ✓   | active   |
+| `IRON`         |   ✓   | rare only |      | active   |
 
 ### Theme Art
 
-Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` and is referenced through `{backgroundPath}`, which works for the background and the top and bottom edges alike:
+Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` and is referenced through `{backgroundPath}`, which works for the background and the edges alike:
 
 ```json
-"bottom": { "image": ["{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"] }
+"edge": [{ "side": "BOTTOM", "image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png" }]
 ```
 
-The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky).
+The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky). A theme that fits all but a few items leaves them out with `blacklistedBy` instead: `IRON` (crude bars, chains, tongs and an anvil) makes the item out of iron, which suits weapons, armor and trinkets but not clothes, so it blacklists `ARMOR_CLOTHES`.
 
 ### Themes Never Change Colours
 
@@ -228,6 +246,8 @@ A full theme needs six images, two of every piece, so cards with the same theme 
 | Bottom edge |   2   | 9:16 transparent png           | two tentacles twisted like a grip; one coiled tentacle    |
 | Top edge    |   2   | 9:16 transparent png           | three dripping tentacles; a hook and a loop               |
 
+Make both top and bottom edges even though a card only ever shows one of them: it keeps cards with the same theme varied.
+
 Vary the composition between the two images of a piece (one subject against two, a spiral against hooks), not only the seed.
 
 Use big 9:16 edges at every strength. A small edge, such as a 1:1 knot padded to a strip, looks lost and ugly on the card. Edges are always dimmed behind the text, so a big one doesn't hurt readability.
@@ -258,13 +278,15 @@ Reworking the art of an existing theme gets the same budget, counted separately 
 
 Lay out the pools by the [rarity rules](#the-higher-the-rarity-the-more-a-theme-changes). Tentacled's, for reference:
 
-| Strength     | Background        | Bottom edge | Top edge | Effects                                                       |
-|--------------|-------------------|:-----------:|:--------:|---------------------------------------------------------------|
-| **QUIET**    | 1 in 3            |   2 in 3    |  1 in 3  | none                                                          |
-| **MODERATE** | 2 in 3, `PARTIAL` |   always    |  1 in 2  | `BLACK` smoke 1 in 2                                          |
-| **LOUD**     | always, `WOBBLE`  |   always    |  always  | `BLACK` embers, `BLACK` or `BLACK_FULL` smoke, strong tilt 1 in 2 |
+| Strength     | Background        | Edge (top or bottom) | Effects                                                       |
+|--------------|-------------------|:--------------------:|---------------------------------------------------------------|
+| **QUIET**    | 1 in 3            |        2 in 3        | none                                                          |
+| **MODERATE** | 2 in 3, `PARTIAL` |        always        | `BLACK` smoke 1 in 2                                          |
+| **LOUD**     | always, `WOBBLE`  |        always        | `BLACK` embers, `BLACK` or `BLACK_FULL` smoke, strong tilt 1 in 2 |
 
-The escalation is what makes a theme feel right. Higher rarities show more of the theme at once, so the card gets busier and messier the rarer it is, while a common card usually shows a piece or two.
+The edge pool holds all four edge images, two top and two bottom, every one equally likely; QUIET adds two `null`.
+
+The escalation is what makes a theme feel right. Higher rarities show more of the theme at once, so the card gets busier the rarer it is, while a common card usually shows a piece or two. The edge doesn't escalate past one: the background and the effects do.
 
 Names: seven to nine patterns per strength, all themed, no `null`. The stronger strengths reuse a few of the weaker names and add grander ones (Tentacled QUIET: "Slimy", "Squirming"; LOUD: "Devouring", "Kraken-Hilted", "{adjective} {base} of a Thousand Arms").
 
@@ -276,7 +298,8 @@ Weigh smoke toward the plain `BLACK`/`WHITE` style on LOUD: `_FULL` smoke drifts
 
 Add a story per strength to `packages/ui/src/components/item/stories/themes/Themes.stories.tsx` (`themedWeaponFixture("TME.<FAMILY>_<STRENGTH>", <rarity>)`), then look at every strength in Storybook. Every reload rolls the pools again, so reload a few times per story. Check that:
 
-- every image request returns 200. A 404 on a `*.top.png` or `*.bottom.png` means an edge pool missed with `null` instead of `"NONE"`
+- every image request returns 200
+- no card shows art along both its top and bottom edge
 - the modifier text reads cleanly over the art at every strength, including a QUIET card without a background
 - the edges look painted into the background, not pasted on top. Outlined, glossy "sticker" edges mean the edge was made without the background as its `styleReference`
 - a QUIET card looks calm next to an untouched card of its rarity, and a LOUD card looks like a spectacle

@@ -1,4 +1,7 @@
-import type { ItemAppearance } from "@tme/shared/src/types/itemAppearance";
+import type {
+	BackgroundEdge,
+	ItemAppearance,
+} from "@tme/shared/src/types/itemAppearance";
 import { merge } from "ts-deepmerge";
 import type { AbstractItem } from "../item/AbstractItem";
 import type { Rarity } from "../item/item.types";
@@ -14,6 +17,7 @@ import {
 import type {
 	Pool,
 	ThemeAppearance,
+	ThemeEdge,
 } from "../schemas/themes/themeAppearance.schema";
 
 /**
@@ -38,6 +42,52 @@ const rollPools = (pools: object): Record<string, unknown> => {
 	return rolled;
 };
 
+/** A fresh turned-off edge, so rolled appearances never share an object */
+const hiddenEdge = (): BackgroundEdge => {
+	return { image: "NONE" };
+};
+
+/**
+ * Picks one edge entry and turns it into both card edges: the picked edge on
+ * its side and the other side off, so the card never shows both. null turns
+ * both off, so AUTO can't add edges from the background either.
+ */
+const rollEdge = (
+	pool: Pool<ThemeEdge>,
+): NonNullable<ItemAppearance["background"]> => {
+	const picked = pickRandom(pool);
+	if (picked === null) {
+		return { top: hiddenEdge(), bottom: hiddenEdge() };
+	}
+	const shown: BackgroundEdge = { image: generateBackgroundUrl(picked.image) };
+	if (picked.blur !== undefined) {
+		shown.blur = picked.blur;
+	}
+	if (picked.side === "TOP") {
+		return { top: shown, bottom: hiddenEdge() };
+	}
+	return { top: hiddenEdge(), bottom: shown };
+};
+
+/**
+ * Separates the edge pool from the plain pools. The edge pool's entries are
+ * objects that set two fields at once, so rollPools can't roll them.
+ */
+const splitEdge = (
+	appearance: ThemeAppearance,
+): { pools: ThemeAppearance; edge: Pool<ThemeEdge> | null } => {
+	const background = appearance.background;
+	if (background?.edge === undefined) {
+		return { pools: appearance, edge: null };
+	}
+	const backgroundPools = { ...background };
+	delete backgroundPools.edge;
+	return {
+		pools: { ...appearance, background: backgroundPools },
+		edge: background.edge,
+	};
+};
+
 /**
  * A curated card look the forge may roll onto an item: an appearance and
  * optional name patterns and descriptions, each value picked from a pool so themed items
@@ -49,6 +99,7 @@ export class Theme {
 	private readonly name: Pool<string> | null;
 	private readonly description: Pool<string> | null;
 	private readonly appearance: ThemeAppearance;
+	private readonly edge: Pool<ThemeEdge> | null;
 
 	/**
 	 * Validates a theme definition. A theme from a disabled pack still loads,
@@ -79,7 +130,9 @@ export class Theme {
 		this.application = definition.application;
 		this.name = definition.name ?? null;
 		this.description = definition.description ?? null;
-		this.appearance = definition.appearance;
+		const split = splitEdge(definition.appearance);
+		this.appearance = split.pools;
+		this.edge = split.edge;
 	}
 
 	/** Whether the theme may roll on an item with these tags and rarity */
@@ -110,7 +163,11 @@ export class Theme {
 	public rollAppearance = (): ItemAppearance => {
 		// The schema allows only values that fit their ItemAppearance field, so
 		// the picks have the same shape as the appearance they were drawn for
-		return rollPools(this.appearance) as ItemAppearance;
+		const appearance = rollPools(this.appearance) as ItemAppearance;
+		if (this.edge === null) {
+			return appearance;
+		}
+		return merge(appearance, { background: rollEdge(this.edge) });
 	};
 
 	/**

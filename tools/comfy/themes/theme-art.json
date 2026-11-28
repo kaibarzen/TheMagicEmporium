@@ -220,5 +220,81 @@
 		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
 		"detail": null,
 		"subject": "Exactly one charred wooden crossbeam of a pyre stake reaching down diagonally from the top border, its splintered lower end burning with swirling flames, a loop of scorched rope hanging from it with one burning frayed end; the beam starts AT the very top border and is cut off only by it, no other stump or flat cut anywhere, no loose sparks"
+	},
+	"iron": {
+		"file": "apps/core/public/backgrounds/themes/iron/iron.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dim village smithy seen close up: crude black iron bars, a few rough horseshoes and lumpy unfinished ingots lie heaped on a scarred anvil along the bottom, a dull orange forge glow seeps up from below, flakes of rust and black scale scattered around; the upper half stays mostly dark open space",
+		"palette": "dark charcoal and blue-black crude iron with streaky cold grey highlights and patches of rusty orange-brown, a dull ember-orange forge glow, deep soot-black background"
+	},
+	"ironPlates": {
+		"file": "apps/core/public/backgrounds/themes/iron/ironPlates.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A wall of crude rough-hammered iron plates seen close up, held together by big uneven rivets and thick iron bands, pitted and streaked with rust, heavy hand-forged chains hang down from the top, a faint ember glow seeps in along the bottom; the middle of the image stays mostly dark open space",
+		"palette": "dark charcoal and blue-black crude iron with streaky cold grey highlights and patches of rusty orange-brown, a dull ember-orange forge glow, deep soot-black background"
+	},
+	"ironBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/iron/ironBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/iron/iron.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
+		"detail": null,
+		"subject": "Exactly three crude rough-hammered iron bars rising from the bottom border, of different heights, the tallest reaching about two thirds of the way up, bent and twisted near their tops, pitted and flaking with rust, a few hammer dents along each bar; no ground, no mound, no anvil, no loose sparks",
+		"crop": {
+			"height": 1205
+		},
+		"note": "Cropped to 1205px tall to cut away the solid iron slab the three bars stood on along the bottom border."
+	},
+	"ironBottomTongs.9x16": {
+		"file": "apps/core/public/backgrounds/themes/iron/ironBottomTongs.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/iron/iron.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows, the gripped iron glowing dull ember-orange with a yellow core",
+		"detail": null,
+		"subject": "Exactly one huge pair of crude iron blacksmith's tongs rising from the bottom border, its two long rough handles crossing once, its jaws near the top gripping a lump of half-forged iron that glows dull orange, the glow solid and attached to the iron; no ground, no mound, no anvil, no loose sparks",
+		"crop": {
+			"height": 1160
+		},
+		"note": "Cropped to 1160px tall to cut away the solid block the tongs stood in along the bottom border."
+	},
+	"ironTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/iron/ironTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/iron/iron.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
+		"detail": null,
+		"subject": "Exactly two heavy crude iron chains hanging down from the top border, made of big uneven hand-forged links, of different lengths, the longest reaching about two thirds of the way down, each ending in a crude rusty hook; both chains start AT the very top border and are cut off only by it, no stump or flat cut anywhere else, no loose links"
+	},
+	"ironTopHook.9x16": {
+		"file": "apps/core/public/backgrounds/themes/iron/ironTopHook.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/iron/iron.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
+		"detail": null,
+		"subject": "Exactly one thick crude iron bar hanging down from the top border and bending into a big rough hook about halfway down, an old rusty horseshoe and a crude iron ring hanging from the hook; the bar starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, nothing floating loose"
 	}
 }

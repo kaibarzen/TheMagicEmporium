@@ -84,49 +84,59 @@ export const GildedLoud: Story = {
 	args: { item: themedWeaponFixture("TME.GILDED_LOUD", Rarity.Legendary) },
 };
 
-/** Tentacled, quiet (common): always a new name; tentacles at the bottom, at the top and the tentacle art are each only a chance. */
+/** Tentacled, quiet (common): always a new name; tentacles at the top or bottom and the tentacle art are each only a chance. */
 export const TentacledQuiet: Story = {
 	args: { item: themedWeaponFixture("TME.TENTACLED_QUIET", Rarity.Common) },
 };
 
-/** Tentacled, moderate (rare): always tentacles at the bottom; good chances for the tentacle art, tentacles at the top and black smoke. */
+/** Tentacled, moderate (rare): always tentacles at the top or bottom; good chances for the tentacle art and black smoke. */
 export const TentacledModerate: Story = {
 	args: { item: themedWeaponFixture("TME.TENTACLED_MODERATE", Rarity.Rare) },
 };
 
-/** Tentacled, loud (legendary): everything at once: wobbling tentacle art, tentacles at top and bottom, black embers and smoke. */
+/** Tentacled, loud (legendary): everything at once: wobbling tentacle art, tentacles at the top or bottom, black embers and smoke. */
 export const TentacledLoud: Story = {
 	args: { item: themedWeaponFixture("TME.TENTACLED_LOUD", Rarity.Legendary) },
 };
 
-/** Forest wisps, quiet (common): always a new name; roots or ferns at the bottom, vines or a branch at the top and the forest art are each only a chance. */
+/** Forest wisps, quiet (common): always a new name; roots or ferns at the bottom or vines or a branch at the top, and the forest art, are each only a chance. */
 export const ForestWispsQuiet: Story = {
 	args: { item: themedWeaponFixture("TME.FOREST_WISPS_QUIET", Rarity.Common) },
 };
 
-/** Forest wisps, moderate (rare): always roots or ferns at the bottom; good chances for the forest art, vines or a branch at the top, pale mist and mild sparkles. */
+/** Forest wisps, moderate (rare): always roots or ferns at the bottom or vines or a branch at the top; good chances for the forest art, pale mist and mild sparkles. */
 export const ForestWispsModerate: Story = {
 	args: { item: themedWeaponFixture("TME.FOREST_WISPS_MODERATE", Rarity.Rare) },
 };
 
-/** Forest wisps, loud (legendary): everything at once: parallax forest art, edges at top and bottom, drifting wisps, pale mist and a strong tilt. */
+/** Forest wisps, loud (legendary): everything at once: parallax forest art, an edge at the top or bottom, drifting wisps, pale mist and a strong tilt. */
 export const ForestWispsLoud: Story = {
 	args: {
 		item: themedWeaponFixture("TME.FOREST_WISPS_LOUD", Rarity.Legendary),
 	},
 };
 
-/** Witchfire, quiet (common): always a new name; a stake or flames at the bottom, burning ropes or a beam at the top and the pyre art are each only a chance. */
+/** Witchfire, quiet (common): always a new name; a stake or flames at the bottom or burning ropes or a beam at the top, and the pyre art, are each only a chance. */
 export const WitchfireQuiet: Story = {
 	args: { item: themedWeaponFixture("TME.WITCHFIRE_QUIET", Rarity.Common) },
 };
 
-/** Witchfire, moderate (rare): always a stake or flames at the bottom; good chances for the pyre art, burning ropes or a beam at the top and black smoke. */
+/** Witchfire, moderate (rare): always a stake or flames at the bottom or burning ropes or a beam at the top; good chances for the pyre art and black smoke. */
 export const WitchfireModerate: Story = {
 	args: { item: themedWeaponFixture("TME.WITCHFIRE_MODERATE", Rarity.Rare) },
 };
 
-/** Witchfire, loud (legendary): everything at once: wobbling pyre art, edges at top and bottom, fire embers, black smoke and a strong tilt. */
+/** Witchfire, loud (legendary): everything at once: wobbling pyre art, an edge at the top or bottom, fire embers, black smoke and a strong tilt. */
 export const WitchfireLoud: Story = {
 	args: { item: themedWeaponFixture("TME.WITCHFIRE_LOUD", Rarity.Legendary) },
+};
+
+/** Iron, quiet (common): always a new name; iron bars or tongs at the bottom or chains or a hook at the top, and the smithy art, are each only a chance. */
+export const IronQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.IRON_QUIET", Rarity.Common) },
+};
+
+/** Iron, moderate (rare only, the family has no loud strength): always bars or tongs at the bottom or chains or a hook at the top; good chances for the smithy art, black smoke and a sweeping gleam. */
+export const IronModerate: Story = {
+	args: { item: themedWeaponFixture("TME.IRON_MODERATE", Rarity.Rare) },
 };
