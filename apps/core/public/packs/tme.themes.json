@@ -1,26 +1,125 @@
 {
 	"id": "tme.themes",
 	"name": "TME - Item Themes",
-	"description": "Built-in card themes. A forge template decides how often an item rolls a theme; each theme picks its look from pools so themed items still differ.",
+	"description": "Built-in card themes. Every theme family comes in a QUIET, MODERATE and LOUD strength, one theme each; see documentation/Themes.md.",
 	"enabled": true,
 	"themes": [
 		{
-			"identifier": "TME.INFERNAL",
+			"identifier": "TME.SPECTRAL_QUIET",
 			"application": {
 				"weight": 1024,
-				"rarities": ["rare", "veryRare", "legendary"]
+				"rarities": ["common", "uncommon"]
+			},
+			"name": [
+				"{rarity} Whispering {base}",
+				"{rarity} {adjective} {base} of Echoes",
+				null
+			],
+			"appearance": {
+				"header": {
+					"deco": ["WIND", "RUYI"]
+				},
+				"corners": ["DIAMOND", null]
+			}
+		},
+		{
+			"identifier": "TME.SPECTRAL_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"]
+			},
+			"name": ["{rarity} Spectral {base}", "{rarity} Ghostly {base}", null],
+			"appearance": {
+				"background": {
+					"blur": ["LIGHT"]
+				},
+				"header": {
+					"deco": ["WIND", "RUYI"]
+				},
+				"effects": {
+					"smoke": ["WHITE"],
+					"gleam": ["SWEEP", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.SPECTRAL_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Spectral {base}",
+				"{rarity} {adjective} {base} of the Veil",
+				null
+			],
+			"appearance": {
+				"background": {
+					"blur": ["PARALLAX", "LIGHT"]
+				},
+				"header": {
+					"deco": ["WIND", "RUYI"]
+				},
+				"effects": {
+					"smoke": ["WHITE_FULL"],
+					"embers": ["WISPS", null],
+					"gleam": ["HOLO", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.INFERNAL_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"]
+			},
+			"name": ["{rarity} Smoldering {base}", "{rarity} Scorched {base}", null],
+			"appearance": {
+				"header": {
+					"deco": ["WIND"]
+				}
+			}
+		},
+		{
+			"identifier": "TME.INFERNAL_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"]
 			},
 			"name": [
 				"{rarity} Infernal {base}",
-				"{rarity} Hellforged {base}",
 				"{rarity} {adjective} {base} of Cinders",
 				null
 			],
 			"appearance": {
-				"colors": {
-					"accent": ["#ff6a2b", "#e8402a"],
-					"metal": ["#9a5a2a"]
+				"background": {
+					"image": [
+						"{backgroundPath}/fireSpirits.jpg",
+						"{backgroundPath}/magmaLaserImpact.jpg"
+					],
+					"blur": ["PARTIAL"]
 				},
+				"header": {
+					"deco": ["WIND"]
+				},
+				"effects": {
+					"smoke": ["BLACK", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.INFERNAL_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Hellforged {base}",
+				"{rarity} Infernal {base}",
+				"{rarity} {adjective} {base} of Cinders",
+				null
+			],
+			"appearance": {
 				"background": {
 					"image": [
 						"{backgroundPath}/fireSpirits.jpg",
@@ -38,7 +137,46 @@
 			}
 		},
 		{
-			"identifier": "TME.BLOODBOUND",
+			"identifier": "TME.BLOODBOUND_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"]
+			},
+			"name": [
+				"{rarity} Bloodied {base}",
+				"{rarity} {adjective} {base} of the Pact",
+				null
+			],
+			"appearance": {
+				"header": {
+					"deco": ["BAND", "DIAMONDS"]
+				},
+				"corners": ["STUD", null]
+			}
+		},
+		{
+			"identifier": "TME.BLOODBOUND_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"]
+			},
+			"name": [
+				"{rarity} Bloodstained {base}",
+				"{rarity} {adjective} {base} of the Pact",
+				null
+			],
+			"appearance": {
+				"background": {
+					"image": ["{backgroundPath}/redBloodSkull.jpg"],
+					"blur": ["PARTIAL"]
+				},
+				"effects": {
+					"smoke": ["BLACK"]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BLOODBOUND_LOUD",
 			"application": {
 				"weight": 1024,
 				"rarities": ["veryRare", "legendary"]
@@ -49,10 +187,6 @@
 				null
 			],
 			"appearance": {
-				"colors": {
-					"accent": ["#c4162a"],
-					"metal": ["#6b1f24"]
-				},
 				"background": {
 					"image": ["{backgroundPath}/redBloodSkull.jpg"],
 					"blur": ["PARTIAL"]
@@ -65,37 +199,24 @@
 			}
 		},
 		{
-			"identifier": "TME.SPECTRAL",
+			"identifier": "TME.GILDED_QUIET",
 			"application": {
 				"weight": 1024,
-				"rarities": ["uncommon", "rare", "veryRare", "legendary"]
+				"rarities": ["common", "uncommon"]
 			},
-			"name": [
-				"{rarity} Spectral {base}",
-				"{rarity} Ghostly {base}",
-				"{rarity} {adjective} {base} of the Veil",
-				null
-			],
+			"name": ["{rarity} Gilt {base}", null],
 			"appearance": {
-				"colors": {
-					"accent": ["#8fe3dc", "#b8a6ff"],
-					"metal": ["#a9b8c9"]
+				"header": {
+					"deco": ["STARS"]
 				},
-				"background": {
-					"blur": ["LIGHT", "PARALLAX", null]
-				},
-				"effects": {
-					"smoke": ["WHITE_FULL", "WHITE"],
-					"embers": ["WISPS", null],
-					"gleam": ["HOLO", null]
-				}
+				"corners": ["ORNATE", "FULL"]
 			}
 		},
 		{
-			"identifier": "TME.GILDED",
+			"identifier": "TME.GILDED_MODERATE",
 			"application": {
 				"weight": 1024,
-				"rarities": ["rare", "veryRare", "legendary"]
+				"rarities": ["rare", "veryRare"]
 			},
 			"name": [
 				"{rarity} Gilded {base}",
@@ -103,18 +224,37 @@
 				null
 			],
 			"appearance": {
-				"colors": {
-					"accent": ["#ffd56b"],
-					"metal": ["#d4a537"]
-				},
 				"header": {
 					"deco": ["STARS", "PUFFY"]
 				},
 				"corners": ["ORNATE", "FULL"],
 				"effects": {
-					"embers": ["GOLDEN"],
 					"gleam": ["SWEEP"],
 					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.GILDED_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Radiant {base}",
+				"{rarity} Gilded {base}",
+				"{rarity} {adjective} {base} of Kings",
+				null
+			],
+			"appearance": {
+				"header": {
+					"deco": ["STARS", "PUFFY"]
+				},
+				"corners": ["ORNATE"],
+				"effects": {
+					"embers": ["GOLDEN"],
+					"gleam": ["SWEEP", "HOLO"],
+					"sparkles": ["MILD", "MEDIUM"]
 				}
 			}
 		}

@@ -23,7 +23,7 @@ export interface ThemeApplication {
 }
 
 export interface ThemeSchema {
-	/** Unique id, namespaced like modifiers: "TME.INFERNAL" */
+	/** Unique id, SOURCE.FAMILY_STRENGTH: "TME.INFERNAL_MODERATE" */
 	identifier: string;
 	application: ThemeApplication;
 	/**
@@ -44,10 +44,10 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 		"A curated card look the forge may roll onto an item. The template decides how often a theme rolls, the theme's application decides which themes are allowed and how likely each one is",
 	examples: [
 		{
-			identifier: "TME.INFERNAL",
+			identifier: "TME.INFERNAL_MODERATE",
 			application: {
 				weight: 1024,
-				rarities: ["rare", "veryRare", "legendary"],
+				rarities: ["rare", "veryRare"],
 			},
 			name: [
 				"{rarity} Infernal {base}",
@@ -55,7 +55,6 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 				null,
 			],
 			appearance: {
-				colors: { accent: ["#ff6a2b", "#e8402a"] },
 				background: { image: ["{backgroundPath}/fireSpirits.jpg"] },
 				effects: { embers: ["FIRE", "BRIGHT"], smoke: ["BLACK", null] },
 			},
@@ -67,7 +66,7 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 	properties: {
 		identifier: {
 			description:
-				"Unique key under which this theme is stored. Use SOURCE.SCREAMING_SNAKE_CASE convention",
+				"Unique key under which this theme is stored. Use SOURCE.FAMILY_STRENGTH, where the strength is QUIET, MODERATE or LOUD: TME.INFERNAL_MODERATE",
 			type: "string",
 		},
 		application: {

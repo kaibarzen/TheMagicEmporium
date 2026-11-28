@@ -19,11 +19,18 @@ import {
 export type Pool<T> = (T | null)[];
 
 /**
- * ItemAppearance where every leaf is a pool. The forge picks one value per
- * field when it applies the theme, so a theme sets the look without making
- * every item identical. A field left out is never touched.
+ * The parts of ItemAppearance a theme may change. Colours stay with the
+ * rarity on random items, so a card's colour always tells its rarity; only
+ * hand-made items (uniques) may set their own.
  */
-export type ThemeAppearance<T = ItemAppearance> = {
+export type ThemeableAppearance = Omit<ItemAppearance, "colors">;
+
+/**
+ * ThemeableAppearance where every leaf is a pool. The forge picks one value
+ * per field when it applies the theme, so a theme sets the look without
+ * making every item identical. A field left out is never touched.
+ */
+export type ThemeAppearance<T = ThemeableAppearance> = {
 	[K in keyof T]?: NonNullable<T[K]> extends string
 		? Pool<NonNullable<T[K]>>
 		: ThemeAppearance<NonNullable<T[K]>>;
@@ -62,14 +69,13 @@ const edge = (description: string): object => {
 	});
 };
 
-/** Mirrors ItemAppearance; see itemAppearance.ts for what every value does */
+/**
+ * Mirrors ThemeableAppearance; see itemAppearance.ts for what every value does.
+ * There is deliberately no colors section: random items keep their rarity colours
+ */
 export const themeAppearanceSchema = section(
-	"Card appearance the theme applies. Mirrors the item appearance, but every value is a pool",
+	"Card appearance the theme applies. Mirrors the item appearance without colours, which stay with the rarity, and every value is a pool",
 	{
-		colors: section("Card colours", {
-			accent: pool('CSS colour or "AUTO"'),
-			metal: pool('CSS colour or "AUTO"'),
-		}),
 		background: section("Background art", {
 			image: pool(
 				'Image path or "NONE". Supports {backgroundPath} for module images',

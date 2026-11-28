@@ -1,18 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Rarity } from "@tme/library/src/item/item.types";
 import { themedWeaponFixture } from "../../../../fixtures/items/themedWeaponFixture";
 import { ItemDisplay } from "../../ItemDisplay";
 import { itemDisplayParameters, renderItemDisplay } from "../itemDisplayStory";
 
 /**
- * A legendary greatsword themed by each shipped theme from tme.themes.json,
- * applied exactly as the forge applies it. Themes pick every value from a
- * pool, so reloading the story rolls a different variant of the same theme.
+ * A greatsword in each shipped theme from tme.themes.json, applied exactly as
+ * the forge applies it. Every theme family comes in three strengths (see
+ * documentation/Themes.md): QUIET on common and uncommon items, MODERATE on
+ * rare and very rare ones, LOUD on very rare and legendary ones. Each story
+ * shows a strength at its lower rarity, LOUD at legendary. Themes pick every
+ * value from a pool, so reloading a story rolls a different variant.
  */
 const meta = {
 	title: "Components/Item/ItemDisplay/Themes",
 	component: ItemDisplay,
 	parameters: { ...itemDisplayParameters },
-	args: { item: themedWeaponFixture("TME.INFERNAL") },
+	args: { item: themedWeaponFixture("TME.INFERNAL_MODERATE", Rarity.Rare) },
 	render: renderItemDisplay,
 } satisfies Meta<typeof ItemDisplay>;
 
@@ -20,20 +24,62 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Infernal: fire art, fire or bright embers, sometimes black smoke. */
+/** Infernal, moderate (rare): fire art and sometimes black smoke. */
 export const Default: Story = {};
 
-/** Bloodbound: the blood skull art with its edges and heavy black smoke. */
-export const Bloodbound: Story = {
-	args: { item: themedWeaponFixture("TME.BLOODBOUND") },
+/** Infernal, quiet (common): only a new name and wind clouds. */
+export const InfernalQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.INFERNAL_QUIET", Rarity.Common) },
 };
 
-/** Spectral: keeps the art, adds pale smoke, wisps and sometimes holo foil. */
-export const Spectral: Story = {
-	args: { item: themedWeaponFixture("TME.SPECTRAL") },
+/** Infernal, loud (legendary): fire art that wobbles, embers and smoke. */
+export const InfernalLoud: Story = {
+	args: { item: themedWeaponFixture("TME.INFERNAL_LOUD", Rarity.Legendary) },
 };
 
-/** Gilded: gold metal, golden embers, ornate corners and a sweeping gleam. */
-export const Gilded: Story = {
-	args: { item: themedWeaponFixture("TME.GILDED") },
+/** Spectral, quiet (common): a new name, wind or ruyi clouds, diamond corners. */
+export const SpectralQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.SPECTRAL_QUIET", Rarity.Common) },
+};
+
+/** Spectral, moderate (rare): softened art, pale smoke and a sweeping gleam. */
+export const SpectralModerate: Story = {
+	args: { item: themedWeaponFixture("TME.SPECTRAL_MODERATE", Rarity.Rare) },
+};
+
+/** Spectral, loud (legendary): drifting art, full pale smoke, wisps and holo foil. */
+export const SpectralLoud: Story = {
+	args: { item: themedWeaponFixture("TME.SPECTRAL_LOUD", Rarity.Legendary) },
+};
+
+/** Bloodbound, quiet (common): a new name, band or diamond clouds, studded corners. */
+export const BloodboundQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.BLOODBOUND_QUIET", Rarity.Common) },
+};
+
+/** Bloodbound, moderate (rare): the blood skull art with black smoke. */
+export const BloodboundModerate: Story = {
+	args: { item: themedWeaponFixture("TME.BLOODBOUND_MODERATE", Rarity.Rare) },
+};
+
+/** Bloodbound, loud (legendary): the blood skull art, heavy black smoke and embers. */
+export const BloodboundLoud: Story = {
+	args: {
+		item: themedWeaponFixture("TME.BLOODBOUND_LOUD", Rarity.Legendary),
+	},
+};
+
+/** Gilded, quiet (common): a new name, star clouds and ornate corners. */
+export const GildedQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.GILDED_QUIET", Rarity.Common) },
+};
+
+/** Gilded, moderate (rare): star clouds, ornate corners, a gleam and a few sparkles. */
+export const GildedModerate: Story = {
+	args: { item: themedWeaponFixture("TME.GILDED_MODERATE", Rarity.Rare) },
+};
+
+/** Gilded, loud (legendary): golden embers, sparkles and a sweeping or holo gleam. */
+export const GildedLoud: Story = {
+	args: { item: themedWeaponFixture("TME.GILDED_LOUD", Rarity.Legendary) },
 };

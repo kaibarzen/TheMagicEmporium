@@ -49,6 +49,19 @@ describe("Theme", () => {
 		expect(theme).toBeNull();
 	});
 
+	it("rejects colours, which stay with the rarity", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: { colors: { accent: ["#ff6a2b"] } },
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
 	it("never rolls when its pack is disabled", () => {
 		// ARRANGE & ACT
 		const theme = Theme.create(definition(), false);

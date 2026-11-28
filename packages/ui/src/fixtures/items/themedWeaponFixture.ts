@@ -5,7 +5,7 @@ import {
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { equipmentRarity } from "@tme/library/src/item/equipment/equipment.adjectives";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
-import { Rarity } from "@tme/library/src/item/item.types";
+import type { Rarity } from "@tme/library/src/item/item.types";
 import { Theme } from "@tme/library/src/themes/Theme";
 import themesPack from "../../../../../apps/core/public/packs/tme.themes.json";
 import { linearFortitudeFixture } from "../modifiers/linear/linearFortitude";
@@ -26,13 +26,18 @@ const loadShippedTheme = (identifier: string): Theme => {
 };
 
 /**
- * A legendary greatsword themed by one of the shipped themes, the same way
- * the forge themes an item. Every call rolls the theme's pools again, so the
- * look and name change between calls just like between forged items.
+ * A greatsword of the given rarity themed by one of the shipped themes, the
+ * same way the forge themes an item. Every call rolls the theme's pools
+ * again, so the look and name change between calls just like between forged
+ * items.
  */
-export const themedWeaponFixture = (identifier: string): AbstractItem => {
+export const themedWeaponFixture = (
+	identifier: string,
+	rarity: Rarity,
+): AbstractItem => {
+	const theme = loadShippedTheme(identifier);
 	const item = new AbstractItem();
-	item.rarity = Rarity.Legendary;
+	item.rarity = rarity;
 	item.base = Equipment.Greatsword;
 	item.currency = 3600;
 	item.primary = [
@@ -42,7 +47,7 @@ export const themedWeaponFixture = (identifier: string): AbstractItem => {
 	item.secondary = [{ modifier: tieredStealthFixture, float: 0.5 }];
 	item.tertiary = [{ modifier: linearFortitudeFixture, float: 0.7 }];
 
-	const pattern = loadShippedTheme(identifier).applyTo(item);
+	const pattern = theme.applyTo(item);
 	item.name = formatItemName(pattern ?? DEFAULT_NAME_PATTERN, {
 		rarity: equipmentRarity[item.rarity],
 		adjective: "Keen",

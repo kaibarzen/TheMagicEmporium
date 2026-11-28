@@ -19,7 +19,7 @@ Within each tier, the weight is split across different sub-templates to have a l
 - **Slot Layouts** Secondary slots are stronger than primary slots, templates have a trade of between the amount of slots available.
 - **Base Modifier Luck / Total Amount of Slots** Trade of between the strength of modifiers and the total amount of modifiers.
 - **Background Eligibility** Higher rarities have a higher chance to have a background (`appearance.modifierBackground`)
-- **Theme Chance** Higher rarities have a higher chance to roll a theme from a theme pack (`appearance.theme`)
+- **Theme Chance** Every rarity can roll a theme (`appearance.theme`). Higher rarities roll them more often and get stronger ones, see [Themes](Themes.md)
 
 # The Pull - Levers
 A base 1% chance seems quite low. However, unlike normal gacha a one to one pull system is not used.
