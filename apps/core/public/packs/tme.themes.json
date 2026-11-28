@@ -935,6 +935,194 @@
 					"gleam": ["SWEEP", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.BLOODBATH_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Bloodstained {base}",
+				"{rarity} Blood-Spattered {base}",
+				"{rarity} Gore-Flecked {base}",
+				"{rarity} Bloodied {base}",
+				"{rarity} Crimson-Stained {base}",
+				"{rarity} Blood-Damp {base}",
+				"{rarity} {adjective} {base} of Spilled Blood",
+				"{rarity} {adjective} {base} of the Shambles"
+			],
+			"description": [
+				"Rust-brown stains are soaked deep into it. They come back a day after every scrubbing.",
+				"It smells of copper and wet iron, like a butcher's block.",
+				"It is always faintly damp, and it leaves pink smudges on anything it rests on.",
+				"A single bead of fresh blood forms on it every morning and rolls off before noon.",
+				"Flies find it within minutes, wherever it is kept.",
+				"It was fished out of a puddle on a battlefield. Rain that runs off it still comes away pink.",
+				"It was taken off a body in a ditch. The stains on it turn tacky again in warm weather.",
+				"Dried blood flakes off it in small dark scabs and leaves no mark behind.",
+				"Dogs growl at it, then try to lick it clean.",
+				null
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",
+						"{backgroundPath}/themes/bloodbath/bloodbathPools.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTopHelmet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomPost.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomGauntlet.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BLOODBATH_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Blood-Soaked {base}",
+				"{rarity} Gore-Drenched {base}",
+				"{rarity} Blood-Spattered {base}",
+				"{rarity} Crimson-Soaked {base}",
+				"{rarity} Dripping {base}",
+				"{rarity} Sodden {base}",
+				"{rarity} {adjective} {base} of the Slaughter",
+				"{rarity} {adjective} {base} of Spilled Blood",
+				"{rarity} {adjective} {base} of the Red Pool"
+			],
+			"description": [
+				"It is soaked through with blood that never dries. Squeeze it and blood runs between the fingers, and a moment later it is just as wet.",
+				"Fresh red blood keeps seeping out over the old black crust, so it is always wet on top and dry underneath.",
+				"Small pools of blood gather wherever it is set down. By morning they are gone and the floor is spotless.",
+				"It is warm like a fresh wound and throbs faintly in time with its owner's heart.",
+				"It was dragged up from the bottom of a slaughter pit. Every rain washes more blood out of it, and there is always more.",
+				"It was picked up off the floor of a feast hall after a massacre. It still drips at the hour the doors were barred.",
+				"Blood wells up through it like water through sand whenever someone nearby is cut.",
+				"Blood beads on it like dew in the cold, and the beads creep upward when nobody is watching.",
+				"Its owner wakes with red hands every morning, though nothing else in the room is stained.",
+				"It was washed in a river once. The river ran red for a mile, and it came out wetter than it went in."
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",
+						"{backgroundPath}/themes/bloodbath/bloodbathPools.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTopHelmet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomPost.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomGauntlet.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["BLACK", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BLOODBATH_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Gore-Drenched {base}",
+				"{rarity} Blood-Drowned {base}",
+				"{rarity} Ever-Bleeding {base}",
+				"{rarity} Slaughter-Soaked {base}",
+				"{rarity} Bloodbathed {base}",
+				"{rarity} {adjective} {base} of the Bloodbath",
+				"{rarity} {adjective} {base} of a Thousand Wounds",
+				"{rarity} {adjective} {base} of the Red Tide",
+				"{rarity} {adjective} {base} of the Crimson Flood"
+			],
+			"description": [
+				"It has never once been dry. Blood pours off it faster than any body could hold and pools at its owner's feet.",
+				"It was pulled from a field where two armies died to the last soldier. All of their blood still runs off it, a little at a time.",
+				"Blood rises from it in slow, heavy waves that crest and sink back in without spilling a drop.",
+				"Every drop that falls from it crawls back across the floor and soaks in again.",
+				"It lay at the bottom of a sacrificial basin for a hundred years. It came up red, warm and heavier than it went in.",
+				"Whoever carries it hears a crowd screaming far away and smells a battlefield after rain.",
+				"The blood on it is years deep. Scratch the surface and it is wet and red all the way down.",
+				"Rooms it rests in grow warm and close, and their walls begin to weep red.",
+				"It drinks every drop of blood spilled near it and turns a shade darker each time."
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",
+						"{backgroundPath}/themes/bloodbath/bloodbathPools.jpg"
+					],
+					"blur": ["WOBBLE", "WOBBLE", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathTopHelmet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomPost.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bloodbath/bloodbathBottomGauntlet.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

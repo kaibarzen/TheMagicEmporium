@@ -296,5 +296,73 @@
 		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
 		"detail": null,
 		"subject": "Exactly one thick crude iron bar hanging down from the top border and bending into a big rough hook about halfway down, an old rusty horseshoe and a crude iron ring hanging from the hook; the bar starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, nothing floating loose"
+	},
+	"bloodbath": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbath.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark stone floor seen close up, flooded with a deep still pool of blood along the bottom: a blood-soaked steel helmet and a tangle of drenched chainmail lie half sunk in it, rings of ripples spreading around them, thick drops of blood falling from above into the pool; older dried blood crusts the stones under the fresh blood; the upper half stays mostly dark open space",
+		"palette": "deep oxblood and near-black clotted blood, streaky bright scarlet and crimson highlights where the blood is wet, a few pale pink glints on ripples, dark maroon-black stone in the shadows"
+	},
+	"bloodbathPools": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathPools.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "Blood over blood seen close up: thick sheets and runnels of fresh blood pour down from the top over a wall caked with older, darker dried blood, and spill into overlapping pools along the bottom, a sodden blood-soaked cloth lying crumpled in the pools, splashes and ripples where the streams land; the middle of the image stays mostly dark open space",
+		"palette": "deep oxblood and near-black clotted blood, streaky bright scarlet and crimson highlights where the blood is wet, a few pale pink glints on ripples, dark maroon-black stone in the shadows"
+	},
+	"bloodbathTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bloodbath/bloodbath.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"detail": null,
+		"subject": "Exactly three thick runs of blood dripping down from the top border, of different lengths, the longest reaching about two thirds of the way down, each run swelling into a heavy fat drop at its lower end that is still attached, darker dried blood under the fresh wet runs; every run starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, no loose drops"
+	},
+	"bloodbathTopHelmet.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathTopHelmet.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/bloodbath/bloodbath.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "blood-drenched dull steel and dark weathered wood, thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"detail": null,
+		"subject": "Exactly one iron chain hanging straight down from the top border, about halfway down a dented steel helmet hangs upside down from it by its leather strap, the helmet overflowing with blood that pours out of it in one thick heavy stream reaching about two thirds of the way down, blood running down the chain and the outside of the helmet; the stream stays attached to the helmet; the chain starts AT the very top border and is cut off only by it, no ceiling, no beam, no bar or slab along the top border, no stump or flat cut anywhere else, no loose drops"
+	},
+	"bloodbathBottomPost.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathBottomPost.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bloodbath/bloodbath.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "blood-drenched dull steel and dark weathered wood, thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"detail": null,
+		"subject": "Exactly one tall crooked wooden post rising from the bottom border to about two thirds of the way up, a torn tabard completely soaked through with blood draped over its upper part and hanging heavy and sodden, a dented steel helmet set on top of the post, blood running down the helmet, the tabard and the wood in thick strands that stay attached; no ground, no mound, no pool along the border, no weapons, no loose drops"
+	},
+	"bloodbathBottomGauntlet.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathBottomGauntlet.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bloodbath/bloodbath.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "blood-drenched dull steel and dark weathered wood, thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"detail": null,
+		"subject": "Exactly one empty steel armored gauntlet and its vambrace reaching straight up out of the bottom border, fingers spread and slightly curled, reaching about two thirds of the way up, the whole gauntlet drenched in blood, thick blood streaming down the fingers and the arm in heavy strands that stay attached; no ground, no mound, no pool along the border, no weapons, no loose drops"
 	}
 }

@@ -4,7 +4,8 @@ import {
 } from "@tme/library/src/forge/itemName";
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { equipmentRarity } from "@tme/library/src/item/equipment/equipment.adjectives";
-import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
+import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
+import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import type { Rarity } from "@tme/library/src/item/item.types";
 import { Theme } from "@tme/library/src/themes/Theme";
 import themesPack from "../../../../../apps/core/public/packs/tme.themes.json";
@@ -26,19 +27,22 @@ const loadShippedTheme = (identifier: string): Theme => {
 };
 
 /**
- * A greatsword of the given rarity themed by one of the shipped themes, the
- * same way the forge themes an item. Every call rolls the theme's pools
+ * An item of the given base and rarity themed by one of the shipped themes,
+ * the same way the forge themes an item. Every call rolls the theme's pools
  * again, so the look and name change between calls just like between forged
- * items.
+ * items. Pick a base the theme can roll on: a greatsword for weapon themes,
+ * a breastplate for themes that leave weapons out.
  */
-export const themedWeaponFixture = (
+export const themedItemFixture = (
 	identifier: string,
 	rarity: Rarity,
+	base: Equipment,
 ): AbstractItem => {
 	const theme = loadShippedTheme(identifier);
+	const details = equipmentDetails[base];
 	const item = new AbstractItem();
 	item.rarity = rarity;
-	item.base = Equipment.Greatsword;
+	item.base = base;
 	item.currency = 3600;
 	item.primary = [
 		{ modifier: uniqueBloodthirstyFixture, float: 0.6 },
@@ -50,8 +54,8 @@ export const themedWeaponFixture = (
 	const pattern = theme.applyTo(item);
 	item.name = formatItemName(pattern ?? DEFAULT_NAME_PATTERN, {
 		rarity: equipmentRarity[item.rarity],
-		adjective: "Keen",
-		base: "Greatsword",
+		adjective: details.adjectives[0],
+		base: details.title,
 	});
 	return item;
 };

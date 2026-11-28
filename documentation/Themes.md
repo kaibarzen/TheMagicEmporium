@@ -156,6 +156,7 @@ Before writing, decide what each strength shows. It escalates, the same way the 
 | Forest Wisps | The forest has started reclaiming it: moss, roots, one faint light | Wisps live in it, and they were once lost travelers | Fey-haunted, and the whole forest reaches for it |
 | Witchfire | Soot, warmth and the smell of a pyre, one faint sigil | The ash and sigils of burned witches and mages are in it, and they still stir | The fire never went out, and the burned want the ones who lit it |
 | Iron | Plain crude iron, heavy, rusty and still marked by the hammer | Cold iron of folklore: the forge, the fey and the dead still feel it | (none) |
+| Bloodbath | Stains that won't wash out, the smell of copper, a drop or two | Soaked through, fresh blood over old, never dry | It bleeds without end, and blood pools and floods wherever it rests |
 
 Pick two or three directions for the family first, write a sample line for each, and choose the arc from those. Mixing two directions often works best: Forest Wisps combines "reclaimed by the forest" with "lost souls".
 
@@ -165,7 +166,7 @@ Pick two or three directions for the family first, write a sample line for each,
 - **Every line is different.** Vary the material and the opening words. Ten lines that all start with "The grip is..." read like one line said ten times.
 - **No names.** People stay unnamed and in the background ("a traveler", "a lost child"). A named person or place fits only one item.
 - **Flavor, not rules.** The behavior may have a mild feel ("has to be pried loose, sucker by sucker") but nothing quantifiable and nothing that affects anyone besides the item and its wielder.
-- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt; Iron is plain and earthy, a village smithy with a little folklore. Keep each family's tone distinct, so two themes never read alike.
+- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt; Iron is plain and earthy, a village smithy with a little folklore; Bloodbath is the wet, sticky aftermath of a slaughter. Keep each family's tone distinct, so two themes never read alike.
 
 Pool size: nine or ten lines per strength. QUIET adds one `null`, so now and then a common item has no description.
 
@@ -201,6 +202,7 @@ The built-in families. The placeholder families are disabled (`weight: 0`) until
 | `FOREST_WISPS` |   ✓   |    ✓     |  ✓   | active   |
 | `WITCHFIRE`    |   ✓   |    ✓     |  ✓   | active   |
 | `IRON`         |   ✓   | rare only |      | active   |
+| `BLOODBATH`    |   ✓   |    ✓     |  ✓   | active   |
 
 ### Theme Art
 
@@ -210,7 +212,7 @@ Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` an
 "edge": [{ "side": "BOTTOM", "image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png" }]
 ```
 
-The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky). A theme that fits all but a few items leaves them out with `blacklistedBy` instead: `IRON` (crude bars, chains, tongs and an anvil) makes the item out of iron, which suits weapons, armor and trinkets but not clothes, so it blacklists `ARMOR_CLOTHES`.
+The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky). A theme that fits all but a few items leaves them out with `blacklistedBy` instead: `IRON` (crude bars, chains, tongs and an anvil) makes the item out of iron, which suits weapons, armor and trinkets but not clothes, so it blacklists `ARMOR_CLOTHES`. `BLOODBATH` (pools of blood and blood-drenched gear: a helmet hanging from a chain, a tabard and helmet on a post, a gauntlet reaching up) soaks gear in blood: it is meant for everything but weapons, so it blacklists `WEAPON` and rolls on armor, clothes and accessories.
 
 ### Themes Never Change Colours
 
@@ -296,7 +298,7 @@ Weigh smoke toward the plain `BLACK`/`WHITE` style on LOUD: `_FULL` smoke drifts
 
 ### 5. Add Stories and Check the Cards
 
-Add a story per strength to `packages/ui/src/components/item/stories/themes/Themes.stories.tsx` (`themedWeaponFixture("TME.<FAMILY>_<STRENGTH>", <rarity>)`), then look at every strength in Storybook. Every reload rolls the pools again, so reload a few times per story. Check that:
+Add a story per strength to `packages/ui/src/components/item/stories/themes/Themes.stories.tsx` (`themedItemFixture("TME.<FAMILY>_<STRENGTH>", <rarity>, <base>)`, with a base the theme can roll on: `Equipment.Greatsword` for weapon themes, `Equipment.Breastplate` for themes that leave weapons out), then look at every strength in Storybook. Every reload rolls the pools again, so reload a few times per story. Check that:
 
 - every image request returns 200
 - no card shows art along both its top and bottom edge
