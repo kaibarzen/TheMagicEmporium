@@ -126,10 +126,34 @@
     "palette": "luminous pink-violet crystal, dark bronze mount, teal accents; background of dark teal and deep emerald green strokes"
   },
   "melee/martial/greatsword": {
-    "method": "recompose",
+    "method": "generate",
     "seed": 42,
-    "pose": "the sword points down, the blade running toward the bottom border; the whole hilt, guard and pommel sit in the upper part of the frame",
-    "notes": "Older icon with no generate prompt on record. Recomposed point-down from the diagonal original so only the blade leaves the image, at the bottom."
+    "item": "A greatsword with a wide, plain, brilliant white-silver steel blade and a dark iron crossguard and pommel. One single THICK purple tentacle grows out from under the crossguard and coils twice around the upper blade, its big round suckers facing outward, its tip curling free beside the blade. The tentacle is big, bold, solid and clearly readable. Composition: close crop, the sword points straight DOWN, tilted about 15 degrees from vertical, the hilt in the upper part of the frame and the blade running down off the bottom. The WHOLE hilt, both crossguard tips and the pommel are inside the image with clear background around them: nothing touches the top, left or right border. The ONLY part leaving the image is the lower blade, which runs off the BOTTOM border. The hilt and upper blade are the hero: big and bold, filling most of the frame. Grounded and believable in shape, NOT cartoonish, NOT a toy: real greatsword proportions, a wide heavy blade, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "brilliant white-silver blade, dark iron hilt, deep purple and magenta tentacle with pale pink suckers; background of deep teal and sea-green strokes",
+    "notes": "Kraken tentacle coiling up the blade, point-down so only the blade leaves the image at the bottom. Replaces the gold greatsword (kept as an alternate).",
+    "alternates": {
+      "antler": {
+        "seed": 42,
+        "item": "A greatsword with a wide, plain, bright steel blade whose crossguard is a huge pair of bone-white STAG ANTLERS: two big, thick, branching antlers spreading wide to either side of the grip and sweeping up, with a few chunky tines each. Dark leather-wrapped grip and a plain bone pommel. Composition: close crop, the sword points straight DOWN, tilted about 15 degrees from vertical, the hilt in the upper part of the frame and the blade running down off the bottom. The WHOLE hilt, both crossguard tips and the pommel are inside the image with clear background around them: nothing touches the top, left or right border. The ONLY part leaving the image is the lower blade, which runs off the BOTTOM border. The hilt and upper blade are the hero: big and bold, filling most of the frame. Grounded and believable in shape, NOT cartoonish, NOT a toy: real greatsword proportions, a wide heavy blade, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+        "palette": "bone-white and cream antlers, bright white-silver blade, dark leather; background of deep crimson and rust strokes",
+        "files": "tools/comfy/icons/alternates/melee/martial/greatsword.antler.jpg",
+        "notes": "Runner-up design kept for a future magic item."
+      },
+      "meteor": {
+        "seed": 42,
+        "item": "A greatsword whose wide blade is one rough, dark, pitted lump of METEORITE iron hammered into a blade shape: black-brown, cratered, with a few big pits, and its cutting edges glowing white-hot fading to orange, like it just fell from the sky. Plain dark iron crossguard, dark leather-wrapped grip and a plain iron pommel. The glow stays tight on the edge, solid and opaque, no loose sparks, flames or smoke. Composition: close crop, the sword points straight DOWN, tilted about 15 degrees from vertical, the hilt in the upper part of the frame and the blade running down off the bottom. The WHOLE hilt, both crossguard tips and the pommel are inside the image with clear background around them: nothing touches the top, left or right border. The ONLY part leaving the image is the lower blade, which runs off the BOTTOM border. The hilt and upper blade are the hero: big and bold, filling most of the frame. Grounded and believable in shape, NOT cartoonish, NOT a toy: real greatsword proportions, a wide heavy blade, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+        "palette": "black-brown meteor iron, white-hot to orange glowing edge, dark iron and leather; background of deep royal blue and cyan strokes",
+        "files": "tools/comfy/icons/alternates/melee/martial/greatsword.meteor.jpg",
+        "notes": "Runner-up design kept for a future magic item."
+      },
+      "gold": {
+        "method": "recompose",
+        "seed": 42,
+        "pose": "the sword points down, the blade running toward the bottom border; the whole hilt, guard and pommel sit in the upper part of the frame",
+        "notes": "Older icon with no generate prompt on record. Recomposed point-down from the diagonal original so only the blade leaves the image, at the bottom. The original gold greatsword, replaced by the kraken design; a frozen copy is also the style reference tools/comfy/styles/greatsword.jpg.",
+        "files": "tools/comfy/icons/alternates/melee/martial/greatsword.gold.jpg"
+      }
+    }
   },
   "melee/martial/lance": {
     "method": "generate",
@@ -200,7 +224,23 @@
     "method": "repaint",
     "seed": 42,
     "instruction": "(1) Keep the club's exact outline. Paint it in ONLY two materials: the whole head, the spikes, the bands and the two diamond inlays are dark forged iron with a few bold cool steel highlights; the handle is plain dark leather wrap. No wood, no brass, no gold. (2) VERY ROUGH, LOW DETAIL: paint it exactly as loosely as the original, with big flat planes of colour blocked in with a few chunky dry-brush strokes. No wood grain, no fine texture, no small scratches, no rivets, no clean edges, no polished rendering. (3) Recolour the whole background so it contrasts strongly with the dark iron: fill the ENTIRE frame edge to edge with bright mint green and pale teal brush strokes, with NO maroon, purple or dark areas left in the background.",
-    "notes": "Repainted from the original club.jpg. The original's maroon item on a maroon background broke the cutout; the mint background fixed it. A first try with wood and brass came out far too detailed, hence the explicit VERY ROUGH block."
+    "notes": "Repainted from the original club.jpg. The original's maroon item on a maroon background broke the cutout; the mint background fixed it. A first try with wood and brass came out far too detailed, hence the explicit VERY ROUGH block.",
+    "alternates": {
+      "toadstool": {
+        "seed": 42,
+        "item": "A club of thick, gnarled dark wood whose head is one big TOADSTOOL growing out of the top: a broad, domed, bright red cap with a few fat round cream-white spots, pale cream gills visible on its underside, and a short thick cream stem merging into the wood. Just wood and mushroom, nothing else. Composition: close crop, the club stands UPRIGHT, tilted about 20 degrees from vertical, the head in the upper part of the frame and the handle running straight down toward the bottom. The WHOLE head is inside the image with clear background around it: nothing touches the top, left or right border. The ONLY part leaving the image is the lower handle, which runs off the BOTTOM border. The head is the hero: big and bold, filling the upper two thirds of the frame. Grounded and believable, NOT cartoonish, NOT a toy: real weapon proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+        "palette": "bright red cap, cream-white spots, gills and stem, dark brown wood; background of deep teal and cyan strokes",
+        "files": "tools/comfy/icons/alternates/melee/simple/club.toadstool.jpg",
+        "notes": "Runner-up design kept for a future magic item."
+      },
+      "bell": {
+        "seed": 42,
+        "item": "A club whose head is a heavy bronze BELL: a real cast church-style bell, mouth facing up and away, mounted on top of a thick dark wooden handle with a plain iron collar where they join. The bell is big, round-shouldered and flared at the lip, with a dented, battered rim. Just bronze, wood and iron, nothing else. Composition: close crop, the club stands UPRIGHT, tilted about 20 degrees from vertical, the head in the upper part of the frame and the handle running straight down toward the bottom. The WHOLE head is inside the image with clear background around it: nothing touches the top, left or right border. The ONLY part leaving the image is the lower handle, which runs off the BOTTOM border. The head is the hero: big and bold, filling the upper two thirds of the frame. Grounded and believable, NOT cartoonish, NOT a toy: real weapon proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+        "palette": "warm bronze with bright gold highlights, dark brown wood, dark iron collar; background of deep royal blue and navy strokes",
+        "files": "tools/comfy/icons/alternates/melee/simple/club.bell.jpg",
+        "notes": "Runner-up design kept for a future magic item. Reads as a goblet with the mouth up; flip it rim-down (hand bell) if regenerated."
+      }
+    }
   },
   "melee/simple/dagger": {
     "method": "generate",

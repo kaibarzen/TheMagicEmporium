@@ -252,7 +252,7 @@ Always look at the preview sheet: the cutout on the checkerboard and the 40px ic
 
 #### item-icon
 
-1. **Style references** load the base style `rough-brush.jpg` (from [`styles/`](styles)) and the two roughest finished icons, `warhammer.jpg` and `greatsword.jpg` (from `apps/core/public/icons/melee/martial/`). Avoid polished icons such as `plate.jpg` as references, because they pull the result towards fine detail.
+1. **Style references** load the base style `rough-brush.jpg` (from [`styles/`](styles)) and copies of the two roughest finished icons, `warhammer.jpg` and `greatsword.jpg` (also in `styles/`, frozen so redesigning those icons doesn't change the style of every later generation). Avoid polished icons such as `plate.jpg` as references, because they pull the result towards fine detail.
 2. **Nano Banana 2.1** paints the item as a rough, low-detail concept sketch, as a close crop of its most recognisable part filling 80–90% of the frame, on a burst of saturated strokes that fills the whole background.
 3. **SaveImage** writes the icon; **Recraft Remove Background** cuts the same image out and a second **SaveImage** writes the cutout.
 
@@ -314,6 +314,8 @@ The reference images that define this style are kept in [`styles/`](styles):
 | File | Source |
 | --- | --- |
 | `styles/rough-brush.jpg` | `backgrounds/tertiary/unendingSelfImmolation.jpg` |
+| `styles/warhammer.jpg` | `icons/melee/martial/warhammer.jpg` (original item icon) |
+| `styles/greatsword.jpg` | `icons/melee/martial/greatsword.jpg` (original item icon) |
 
 The style reference is only used for rendering. The prompt explicitly tells the model not to copy its subject or composition, so the subject comes entirely from the description.
 

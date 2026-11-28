@@ -14,7 +14,7 @@
       "image": "warhammer.jpg"
     },
     "_meta": {
-      "title": "Style reference 2 (apps/core/public/icons/melee/martial/warhammer.jpg)"
+      "title": "Style reference 2 (tools/comfy/styles/warhammer.jpg)"
     }
   },
   "3": {
@@ -23,7 +23,7 @@
       "image": "greatsword.jpg"
     },
     "_meta": {
-      "title": "Style reference 3 (apps/core/public/icons/melee/martial/greatsword.jpg)"
+      "title": "Style reference 3 (tools/comfy/styles/greatsword.jpg)"
     }
   },
   "4": {

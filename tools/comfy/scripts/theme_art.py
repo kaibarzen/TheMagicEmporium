@@ -76,8 +76,8 @@ SERVER = "http://127.0.0.1:8188"
 ROUGH_BRUSH = COMFY_DIR / "styles/rough-brush.jpg"
 ICON_REFS = {
     "1": ROUGH_BRUSH,
-    "2": REPO / "apps/core/public/icons/melee/martial/warhammer.jpg",
-    "3": REPO / "apps/core/public/icons/melee/martial/greatsword.jpg",
+    "2": COMFY_DIR / "styles/warhammer.jpg",
+    "3": COMFY_DIR / "styles/greatsword.jpg",
 }
 LOW_DETAIL = (
     "Keep detail LOW: big simple shapes and flat planes of colour, blocked in with a few confident strokes. "

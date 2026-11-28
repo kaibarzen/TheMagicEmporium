@@ -59,8 +59,8 @@ SERVER = "http://127.0.0.1:8188"
 
 GENERATE_REFS = {
     "1": COMFY_DIR / "styles/rough-brush.jpg",
-    "2": ICONS / "melee/martial/warhammer.jpg",
-    "3": ICONS / "melee/martial/greatsword.jpg",
+    "2": COMFY_DIR / "styles/warhammer.jpg",
+    "3": COMFY_DIR / "styles/greatsword.jpg",
 }
 
 
