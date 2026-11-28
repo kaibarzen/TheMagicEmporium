@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
+import { AbstractItem } from "../item/AbstractItem";
 import { Rarity } from "../item/item.types";
 import { Tag } from "../item/tag.types";
 import { Theme } from "./Theme";
@@ -162,5 +163,71 @@ describe("Theme", () => {
 
 		// ASSERT
 		expect(pattern).toBeNull();
+	});
+
+	it("describes the item with a description from its pool", () => {
+		// ARRANGE
+		const theme = createTheme({
+			description: ["Warm to the touch.", "Smells faintly of smoke."],
+		});
+		const item = new AbstractItem();
+		spyOn(Math, "random").mockReturnValue(0.9);
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.description).toBe("Smells faintly of smoke.");
+	});
+
+	it("keeps the item's own description when it picks null", () => {
+		// ARRANGE
+		const theme = createTheme({ description: [null] });
+		const item = new AbstractItem();
+		item.description = "Glows gently.";
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.description).toBe("Glows gently.");
+	});
+
+	it("leaves the description alone without descriptions", () => {
+		// ARRANGE
+		const theme = createTheme();
+		const item = new AbstractItem();
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.description).toBeNull();
+	});
+
+	it("never touches the lore", () => {
+		// ARRANGE
+		const theme = createTheme({ description: ["Warm to the touch."] });
+		const item = new AbstractItem();
+		item.lore = "Carried by Captain Maren until the Gull went down.";
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.lore).toBe(
+			"Carried by Captain Maren until the Gull went down.",
+		);
+	});
+
+	it("rejects a single description where a pool is expected", () => {
+		// ARRANGE
+		const invalid = definition({ description: "Warm to the touch." });
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
 	});
 });

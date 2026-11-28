@@ -40,13 +40,14 @@ const rollPools = (pools: object): Record<string, unknown> => {
 
 /**
  * A curated card look the forge may roll onto an item: an appearance and
- * optional name patterns, each value picked from a pool so themed items
+ * optional name patterns and descriptions, each value picked from a pool so themed items
  * still differ from each other.
  */
 export class Theme {
 	public readonly identifier: string;
 	public readonly application: ThemeApplication;
 	private readonly name: Pool<string> | null;
+	private readonly description: Pool<string> | null;
 	private readonly appearance: ThemeAppearance;
 
 	/**
@@ -77,6 +78,7 @@ export class Theme {
 		this.identifier = definition.identifier;
 		this.application = definition.application;
 		this.name = definition.name ?? null;
+		this.description = definition.description ?? null;
 		this.appearance = definition.appearance;
 	}
 
@@ -112,14 +114,27 @@ export class Theme {
 	};
 
 	/**
-	 * Themes the item: records the theme and lays a freshly rolled appearance
-	 * over the item's own. Returns the name pattern the theme picked, or null
-	 * to keep the default name.
+	 * Themes the item: records the theme, lays a freshly rolled appearance
+	 * over the item's own and describes it if the theme picked a description.
+	 * Returns the name pattern the theme picked, or null to keep the default
+	 * name.
 	 */
 	public applyTo = (item: AbstractItem): string | null => {
 		item.theme = this.identifier;
 		item.appearance = merge(item.appearance, this.rollAppearance());
+		const description = this.rollDescription();
+		if (description !== null) {
+			item.description = description;
+		}
 		return this.rollNamePattern();
+	};
+
+	/** Picks a description, or null to keep the item's own */
+	public rollDescription = (): string | null => {
+		if (this.description === null) {
+			return null;
+		}
+		return pickRandom(this.description);
 	};
 
 	/** Picks a name pattern, or null to keep the default name */

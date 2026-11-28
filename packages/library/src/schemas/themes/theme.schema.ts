@@ -32,6 +32,11 @@ export interface ThemeSchema {
 	 */
 	name?: Pool<string>;
 	/**
+	 * Descriptions the forge picks one from. A null entry keeps the item's own
+	 * description. Leave out to never describe. See documentation/ItemText.md
+	 */
+	description?: Pool<string>;
+	/**
 	 * Fields set here replace the item's appearance. Fields left out keep
 	 * whatever the item already has (the modifier background, or AUTO)
 	 */
@@ -54,6 +59,7 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 				"{rarity} {adjective} {base} of Cinders",
 				null,
 			],
+			description: ["Warm to the touch.", "Smells faintly of smoke.", null],
 			appearance: {
 				background: { image: ["{backgroundPath}/fireSpirits.jpg"] },
 				effects: { embers: ["FIRE", "BRIGHT"], smoke: ["BLACK", null] },
@@ -106,6 +112,13 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 		name: {
 			description:
 				"Name patterns, one is picked at random; null keeps the default name. Placeholders: {rarity}, {adjective}, {base}",
+			type: "array",
+			minItems: 1,
+			items: { type: ["string", "null"] },
+		},
+		description: {
+			description:
+				"Descriptions of the item's properties, one is picked at random; null keeps the item's own description. Describe how it looks, feels or behaves, never anything quantifiable or anything that fits only one item",
 			type: "array",
 			minItems: 1,
 			items: { type: ["string", "null"] },

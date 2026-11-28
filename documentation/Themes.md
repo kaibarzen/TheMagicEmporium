@@ -6,7 +6,7 @@ A reference for writing item themes. What a theme is, how the forge applies it, 
 
 ## What a Theme Is
 
-A theme is a hand-picked look for a card: background art, effects, decoration and optionally a new name. The forge rolls a theme onto random items, so two items with the same modifiers can still look different.
+A theme is a hand-picked look for a card: background art, effects, decoration and optionally a new name and description. The forge rolls a theme onto random items, so two items with the same modifiers can still look different.
 
 Themes live in pack files under `themes`, next to `modifiers` and `templates`. The built-in ones are in `apps/core/public/packs/tme.themes.json`.
 
@@ -20,6 +20,7 @@ Themes live in pack files under `themes`, next to `modifiers` and `templates`. T
 		"blacklistedBy": []
 	},
 	"name": ["{rarity} Infernal {base}", "{rarity} {adjective} {base} of Cinders"],
+	"description": ["Warm to the touch.", "Smells faintly of smoke.", null],
 	"appearance": {
 		"background": { "image": ["{backgroundPath}/fireSpirits.jpg"], "blur": ["PARTIAL"] },
 		"effects": { "smoke": ["BLACK", null] }
@@ -33,7 +34,8 @@ Themes live in pack files under `themes`, next to `modifiers` and `templates`. T
 2. Among the themes whose `application` fits the item (its rarity and tags), the forge picks one by `weight`.
 3. The theme's appearance is laid over the item's own. Fields the theme leaves out keep what the item already has, such as the background of its modifiers or `AUTO`.
 4. If the theme has `name` patterns, one of them names the item.
-5. The rolled look and name are stored on the item, along with the theme's identifier. Changing a theme later only affects items forged afterwards, so never rename or delete art a shipped theme points at: forged items keep its path.
+5. If the theme has `description`s, one of them describes the item.
+6. The rolled look, name and description are stored on the item, along with the theme's identifier. Changing a theme later only affects items forged afterwards, so never rename or delete art a shipped theme points at: forged items keep its path.
 
 Themes roll after modifiers, so tags a modifier adds through `applies` count for `whitelistedBy` and `blacklistedBy`.
 
@@ -52,6 +54,12 @@ Every appearance value is a list, and the forge picks one entry at random. A `nu
 | `{base}`      | The equipment name or one of its alt titles      |
 
 Start every pattern with `{rarity}`, like the default name. Cards show the rarity on its own line and drop the rarity word from the name.
+
+### Descriptions
+
+`description` is a pool of short lines about the item's properties, shown under its name. `null` keeps the item's own description, and forged items have none, so a `null` entry means "no description this time". Leave the pool out and the theme never describes an item.
+
+Themes only set the description, never the lore: a theme rolls onto many items, and lore belongs to one. Follow the [description rules](ItemText.md#description): how the item looks, feels or behaves, nothing quantifiable, nothing that fits only one item. Every description has to suit every base the theme can roll on, so describe the material or the magic rather than the shape ("Damp to the touch", not "The blade drips").
 
 ---
 
@@ -190,6 +198,8 @@ Lay out the pools by the [rarity rules](#the-higher-the-rarity-the-more-a-theme-
 The escalation is what makes a theme feel right. Higher rarities show more of the theme at once, so the card gets busier and messier the rarer it is, while a common card usually shows a piece or two.
 
 Names: seven to nine patterns per strength, all themed, no `null`. The stronger strengths reuse a few of the weaker names and add grander ones (Tentacled QUIET: "Slimy", "Squirming"; LOUD: "Devouring", "Kraken-Hilted", "{adjective} {base} of a Thousand Arms").
+
+Descriptions: optional. If a theme has them, the stronger strengths describe more boldly ("Faintly damp" on QUIET, "Something stirs beneath the surface" on LOUD) and may add a `null` or two on QUIET so not every item is described.
 
 Weigh smoke toward the plain `BLACK`/`WHITE` style on LOUD: `_FULL` smoke drifts over the whole card and hides the edges.
 
