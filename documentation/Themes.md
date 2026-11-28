@@ -111,13 +111,14 @@ A family doesn't need all three strengths, but the strength it has must match it
 
 The built-in families. The placeholder families are disabled (`weight: 0`) until they're reworked to the rules above:
 
-| Family       | QUIET | MODERATE | LOUD | Status   |
-|--------------|:-----:|:--------:|:----:|----------|
-| `SPECTRAL`   |   ✓   |    ✓     |  ✓   | disabled |
-| `INFERNAL`   |   ✓   |    ✓     |  ✓   | disabled |
-| `BLOODBOUND` |   ✓   |    ✓     |  ✓   | disabled |
-| `GILDED`     |   ✓   |    ✓     |  ✓   | disabled |
-| `TENTACLED`  |   ✓   |    ✓     |  ✓   | active   |
+| Family         | QUIET | MODERATE | LOUD | Status   |
+|----------------|:-----:|:--------:|:----:|----------|
+| `SPECTRAL`     |   ✓   |    ✓     |  ✓   | disabled |
+| `INFERNAL`     |   ✓   |    ✓     |  ✓   | disabled |
+| `BLOODBOUND`   |   ✓   |    ✓     |  ✓   | disabled |
+| `GILDED`       |   ✓   |    ✓     |  ✓   | disabled |
+| `TENTACLED`    |   ✓   |    ✓     |  ✓   | active   |
+| `FOREST_WISPS` |   ✓   |    ✓     |  ✓   | active   |
 
 ### Theme Art
 
@@ -127,7 +128,7 @@ Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` an
 "bottom": { "image": ["{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"] }
 ```
 
-The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items.
+The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist.
 
 ### Themes Never Change Colours
 

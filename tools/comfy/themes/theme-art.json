@@ -71,5 +71,78 @@
 		"detail": null,
 		"subject": "Exactly two thick black slime tentacles hanging down from the top border, one bending into a big hook, the other twisting into a loose loop, both reaching about two thirds of the way down, with a few heavy strands of slime stretched between them that stay attached to the tentacles, no falling drops; both tentacles start AT the very top border and are cut off only by it, no third tentacle, no stump or flat cut anywhere else",
 		"note": "Seed 42 drew a third tentacle starting with a flat cut below the top border; seed 7 with the stricter subject fixed it."
+	},
+	"forestWisps": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark ancient forest at night seen close up, gnarled mossy roots and curling ferns crowd along the bottom, a handful of glowing will-o'-wisps drift low among them like soft floating lanterns, dark tree trunks rise at the sides; the upper half stays mostly dark open space",
+		"palette": "deep moss green and blue-black forest, wisps glowing pale cyan-teal and soft lime, faint teal mist"
+	},
+	"forestWispsCanopy": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsCanopy.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark forest seen from below at night, heavy mossy branches and hanging vines reach down from the top, twisted roots rise from the bottom, a cluster of glowing will-o'-wisps gathers inside a hollow at the base of a huge old tree; the middle of the image stays mostly dark open space",
+		"palette": "deep moss green and blue-black forest, wisps glowing pale cyan-teal and soft lime, faint teal mist"
+	},
+	"forestWispsBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"detail": null,
+		"subject": "A tangle of thick gnarled mossy roots rising from the bottom border, twisting upward and splitting into a few curling tendrils, with clusters of big round glowing wisp-like mushroom caps growing directly on the roots, every glow solid and attached to the wood; no ground, no mound, no loose floating lights"
+	},
+	"forestWispsBottomFern.9x16": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsBottomFern.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"detail": null,
+		"subject": "Exactly three huge fern fronds rising from the bottom border, of different heights, the tallest reaching about two thirds of the way up, each tip curled into a tight spiral that holds one big glowing wisp like a lantern, the glow solid and attached to the frond; no ground, no mound, no loose floating lights",
+		"crop": {
+			"height": 1100
+		},
+		"note": "Cropped to 1100px tall to cut away the dark mound the three stems merge into along the bottom border."
+	},
+	"forestWispsTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"detail": null,
+		"subject": "Exactly four long separate mossy vines hanging down from the top border, of different lengths, the longest reaching about two thirds of the way down, with wide gaps of empty space between them, a few ragged tufts of moss along each vine and one big glowing wisp cradled in a loop near the tip of each of the two longest vines, every glow solid and attached to its vine; every vine starts AT the very top border and is cut off only by it, no block or curtain of moss, no flat-topped mass, no stump or flat cut anywhere else, no loose floating lights",
+		"note": "Seed 42 with a moss-curtain subject drew a solid flat-topped block of moss that did not reach the top border; four separate vines with gaps fixed it."
+	},
+	"forestWispsTopBranch.9x16": {
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsTopBranch.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"detail": null,
+		"subject": "Exactly one huge gnarled mossy tree branch reaching down from the top border and bending into a big crooked hook, a few thick roots and moss strands dangling from it, with three big glowing wisps resting in the crooks of the branch, every glow solid and attached to the wood; the branch starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, no loose floating lights"
 	}
 }

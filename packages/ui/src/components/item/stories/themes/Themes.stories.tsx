@@ -98,3 +98,20 @@ export const TentacledModerate: Story = {
 export const TentacledLoud: Story = {
 	args: { item: themedWeaponFixture("TME.TENTACLED_LOUD", Rarity.Legendary) },
 };
+
+/** Forest wisps, quiet (common): always a new name; roots or ferns at the bottom, vines or a branch at the top and the forest art are each only a chance. */
+export const ForestWispsQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.FOREST_WISPS_QUIET", Rarity.Common) },
+};
+
+/** Forest wisps, moderate (rare): always roots or ferns at the bottom; good chances for the forest art, vines or a branch at the top, pale mist and mild sparkles. */
+export const ForestWispsModerate: Story = {
+	args: { item: themedWeaponFixture("TME.FOREST_WISPS_MODERATE", Rarity.Rare) },
+};
+
+/** Forest wisps, loud (legendary): everything at once: parallax forest art, edges at top and bottom, drifting wisps, pale mist and a strong tilt. */
+export const ForestWispsLoud: Story = {
+	args: {
+		item: themedWeaponFixture("TME.FOREST_WISPS_LOUD", Rarity.Legendary),
+	},
+};

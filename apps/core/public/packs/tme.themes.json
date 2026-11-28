@@ -394,6 +394,141 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.FOREST_WISPS_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"]
+			},
+			"name": [
+				"{rarity} Mossy {base}",
+				"{rarity} Wisp-Lit {base}",
+				"{rarity} Glimmering {base}",
+				"{rarity} Overgrown {base}",
+				"{rarity} Fernbound {base}",
+				"{rarity} {adjective} {base} of the Glade",
+				"{rarity} {adjective} {base} of Wisplight"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
+						"{backgroundPath}/themes/forestWisps/forestWispsCanopy.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png",
+							"NONE",
+							"NONE",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png",
+							"NONE"
+						]
+					}
+				}
+			}
+		},
+		{
+			"identifier": "TME.FOREST_WISPS_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"]
+			},
+			"name": [
+				"{rarity} Wisp-Lit {base}",
+				"{rarity} Overgrown {base}",
+				"{rarity} Will-o'-Wisp {base}",
+				"{rarity} Wildwood {base}",
+				"{rarity} Lantern-Bearing {base}",
+				"{rarity} Root-Wrapped {base}",
+				"{rarity} {adjective} {base} of the Deep Wood",
+				"{rarity} {adjective} {base} of Wandering Lights",
+				"{rarity} {adjective} {base} of Wisplight"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
+						"{backgroundPath}/themes/forestWisps/forestWispsCanopy.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.FOREST_WISPS_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Will-o'-Wisp {base}",
+				"{rarity} Wildwood {base}",
+				"{rarity} Elderwood {base}",
+				"{rarity} Fey-Haunted {base}",
+				"{rarity} Lantern-Bearing {base}",
+				"{rarity} {adjective} {base} of the Wandering Lights",
+				"{rarity} {adjective} {base} of the Thousand Wisps",
+				"{rarity} {adjective} {base} of the Elder Glade",
+				"{rarity} {adjective} {base} of the Lost Path"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
+						"{backgroundPath}/themes/forestWisps/forestWispsCanopy.jpg"
+					],
+					"blur": ["PARALLAX", "PARALLAX", "PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsTop.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsTopBranch.9x16.png"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/forestWisps/forestWispsBottom.9x16.png",
+							"{backgroundPath}/themes/forestWisps/forestWispsBottomFern.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"embers": ["WISPS"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }
