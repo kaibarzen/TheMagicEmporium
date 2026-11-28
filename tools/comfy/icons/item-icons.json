@@ -173,13 +173,9 @@
   "melee/martial/shortsword": {
     "method": "generate",
     "seed": 42,
-    "item": "A magical shortsword, close crop on the hilt and blade, diagonal with the blade pointing to the upper right: where the blade meets the dark silver crossguard, a small black hole is socketed into the sword, a pitch-black sphere ringed by a thin, bright glowing ring of light. The blade is made of glowing electric blue magical energy that pours out of the black hole and is visibly warped by it: bent, twisted and swirling around the socket before straightening into a short, sharp-pointed blade. Dark wrapped grip and pommel below. The energy blade is bold, solid and opaque like the rest of the sword, with no loose glow or particles around it",
-    "palette": "glowing electric blue and white energy, pitch-black sphere, dark silver hilt; background of deep magenta and hot orange strokes",
-    "notes": "Generated diagonal, then recomposed point-down so only the blade leaves the image, at the bottom (replaces the earlier hand crop). A grounded steel-gladius redesign was worse.",
-    "recompose": {
-      "seed": 42,
-      "pose": "the sword points down, the blade running toward the bottom border; the whole hilt, guard and pommel sit in the upper part of the frame"
-    }
+    "item": "A shortsword whose blade is one single long ICICLE: a bold, solid, clear pale-cyan shaft of ice set straight into the hilt, thick and frosted white at the base where it meets the guard, becoming clearer toward a sharp tapering point, with a few broad facets catching white light. A thin crust of white frost creeps from the blade onto the crossguard. Warm bronze crossguard and pommel, dark leather-wrapped grip. The ice is bold, solid and opaque with a strong white edge, clearly part of the sword, with no loose glow, mist or particles around it. Composition: the sword points DOWN, tilted about 30 degrees from vertical, the hilt in the upper left part of the frame and the blade running down toward the lower right. The WHOLE hilt, both crossguard tips and the pommel are inside the image with clear background around them: nothing touches the top, left or right border. The ONLY part leaving the image is the lower blade, which runs off the BOTTOM border. The hilt and upper blade are the hero: big and bold, filling most of the frame. Grounded and believable in shape, NOT cartoonish, NOT a toy: real weapon proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "pale cyan and white ice with a bright white edge, warm bronze hilt, dark leather; background of ember orange and deep red strokes",
+    "notes": "Icicle blade on a warm bronze hilt, generated point-down. Replaces the black-hole energy blade, whose swirl read as a blur at small sizes."
   },
   "melee/martial/trident": {
     "method": "generate",
