@@ -152,6 +152,11 @@ export const themeAppearanceSchema = section(
 				...HEADER_DECOS,
 			]),
 		}),
+		icon: section("Art on the item's icon", {
+			frame: pool(
+				'Square frame image laid over the item icon, "AUTO" or "NONE". Supports {backgroundPath} for module images',
+			),
+		}),
 		corners: pool("Corner ornaments", ["AUTO", ...CORNER_STYLES]),
 		effects: section("Card effects", {
 			tilt: pool("Hover tilt", ["AUTO", "NONE", ...INTENSITIES]),

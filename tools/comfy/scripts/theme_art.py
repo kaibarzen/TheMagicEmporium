@@ -1,4 +1,4 @@
-"""Generate theme art (backgrounds and top/bottom edges) with ComfyUI.
+"""Generate theme art (backgrounds, top/bottom edges and icon frames) with ComfyUI.
 
 Each image's prompt lives in tools/comfy/themes/theme-art.json, keyed by its
 file name without the extension:
@@ -26,6 +26,17 @@ file name without the extension:
         "crop": {"height": 1236}          # optional: keep only the top N pixels of the result
     }
 
+    "tentacledFrame": {
+        "file": "apps/core/public/backgrounds/themes/tentacled/tentacledFrame.png",
+        "workflow": "icon-frame",         # a square frame for the item icon, saved as its transparent cutout
+        "aspect": "1:1",
+        "resolution": "1K",
+        "seed": 42,
+        "subject": "...",                 # same fields as an edge, without "edge" and "crop"
+        "palette": "...",
+        "detail": null                    # no styleReference: frames use the item icon references
+    }
+
 styleReference replaces the two item icon references of background-edge with
 the given image, keeping rough-brush.jpg as the second reference, so an edge
 matches the art it sits on instead of the item icons.
@@ -36,7 +47,9 @@ Usage (from the repo root, ComfyUI running on 127.0.0.1:8188):
     python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16 --seed 7
 
 It overwrites the entry's file, backs up the previous one and keeps the raw
-painting in tools/comfy/out/theme-art/. Every run spends partner credits
+painting in tools/comfy/out/theme-art/. An icon frame is also checked: it
+reports how much of the middle the frame covers and writes a 130px preview
+over two item icons to tools/comfy/out/previews/<key>.png. Every run spends partner credits
 (Nano Banana, plus Recraft for edges).
 """
 
@@ -105,7 +118,8 @@ def replace_sentence(prompt: str, old: str, new: str) -> str:
 
 
 def edge_workflow(key: str, entry: dict, seed: int) -> dict:
-    wf = json.loads((COMFY_DIR / "workflows/background-edge.api.json").read_text())
+    """A background-edge or icon-frame run; both paint a subject on white and cut it out."""
+    wf = json.loads((COMFY_DIR / f"workflows/{entry['workflow']}.api.json").read_text())
     if entry.get("styleReference"):
         refs = {"1": REPO / entry["styleReference"], "2": ROUGH_BRUSH}
         del wf["3"]
@@ -116,7 +130,8 @@ def edge_workflow(key: str, entry: dict, seed: int) -> dict:
         wf[node]["inputs"]["image"] = upload(ref)
 
     prompt = wf["4"]["inputs"]["prompt"]
-    prompt = replace_line(prompt, "Edge:", entry["edge"])
+    if "edge" in entry:
+        prompt = replace_line(prompt, "Edge:", entry["edge"])
     prompt = replace_line(prompt, "Subject:", entry["subject"])
     prompt = replace_line(prompt, "Use following color palette:", entry["palette"])
     detail = LOW_DETAIL if entry.get("detail") is None else MODERATE_DETAIL.format(detail=entry["detail"])
@@ -188,6 +203,41 @@ def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
     return target
 
 
+# How much of a frame's middle (the central three fifths) may be opaque: curl tips
+# reaching in are fine, anything more covers the item icon
+FRAME_CENTRE_LIMIT = 0.1
+FRAME_PREVIEW_ICONS = [
+    REPO / "apps/core/public/icons/melee/martial/greatsword.jpg",
+    REPO / "apps/core/public/icons/melee/martial/warhammer.jpg",
+]
+FRAME_PREVIEW_SIZE = 130
+
+
+def check_frame(key: str, target: Path) -> None:
+    """Measures how much of the frame covers the icon and previews it at pull card size."""
+    frame = Image.open(target).convert("RGBA")
+    alpha = frame.getchannel("A")
+    fifth_w, fifth_h = frame.width // 5, frame.height // 5
+    centre = alpha.crop((fifth_w, fifth_h, frame.width - fifth_w, frame.height - fifth_h))
+    pixels = list(centre.getdata())
+    covered = sum(1 for value in pixels if value > 128) / len(pixels)
+
+    size = FRAME_PREVIEW_SIZE
+    preview = Image.new("RGBA", (size * len(FRAME_PREVIEW_ICONS) + 10 * (len(FRAME_PREVIEW_ICONS) + 1), size + 20), (7, 9, 26, 255))
+    small = frame.resize((size, size), Image.LANCZOS)
+    for index, icon_path in enumerate(FRAME_PREVIEW_ICONS):
+        icon = Image.open(icon_path).convert("RGBA").resize((size, size), Image.LANCZOS)
+        icon.alpha_composite(small)
+        preview.paste(icon, (10 + index * (size + 10), 10))
+    path = OUT / "previews" / f"{key}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    preview.save(path)
+
+    print(f"frame centre covered: {covered:.0%} (limit {FRAME_CENTRE_LIMIT:.0%}); preview at {FRAME_PREVIEW_SIZE}px in {path.relative_to(REPO)}")
+    if covered > FRAME_CENTRE_LIMIT:
+        print("WARNING: the frame covers the middle of the icon. Look for an object painted in the middle or a shape reaching too far in, and retry with a new seed.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("key", help="entry in theme-art.json, e.g. tentacledBottom.9x16")
@@ -200,7 +250,7 @@ def main() -> None:
         sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
     seed = args.seed or entry["seed"]
 
-    if entry["workflow"] == "background-edge":
+    if entry["workflow"] in ("background-edge", "icon-frame"):
         outputs = run(edge_workflow(args.key, entry, seed), args.key)
         painted = urllib.request.urlopen(outputs["5"][0]).read()
         final = urllib.request.urlopen(outputs["7"][0]).read()
@@ -212,6 +262,8 @@ def main() -> None:
         sys.exit(f"Unknown workflow {entry['workflow']!r} for {args.key!r}")
 
     target = save(entry, args.key, painted, final)
+    if entry["workflow"] == "icon-frame":
+        check_frame(args.key, target)
     print(f"ok: {target.relative_to(REPO)} (seed {seed}); raw painting in {(OUT / 'theme-art').relative_to(REPO)}/")
 
 

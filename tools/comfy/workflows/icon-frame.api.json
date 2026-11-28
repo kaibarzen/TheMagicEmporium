@@ -1,0 +1,94 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "rough-brush.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 1 (tools/comfy/styles/rough-brush.jpg)"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "warhammer.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 2 (apps/core/public/icons/melee/martial/warhammer.jpg)"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "greatsword.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 3 (apps/core/public/icons/melee/martial/greatsword.jpg)"
+    }
+  },
+  "4": {
+    "class_type": "GeminiNanoBanana2V2",
+    "inputs": {
+      "prompt": "Using the reference images only as a STYLE guide, paint a new image. Do not copy their subjects, composition or backgrounds. The style is a ROUGH, QUICK CONCEPT ART SKETCH, like the references: bold, loose dry-brush strokes, visible bristle texture, chunky angular brushwork. Keep detail LOW: big simple shapes and flat planes of colour, blocked in with a few confident strokes. Suggest surface details such as suckers, scales, cracks or veins with a handful of broken strokes instead of drawing every one. Edges may be rough and painterly. No polished rendering, no fine linework, no smooth gradients.\n\nSubject: Thick black slime tentacles creeping in from the borders and corners of the image and coiling along them\nUse following color palette: near-black slime, streaky violet and acid-green highlights, deep indigo shadows\n\nComposition: this image is a square decorative frame laid over a square picture of an item, so the item must stay visible through its middle. The subject runs around the outside of the image: it grows in from the four borders and corners, where the borders cut it off, and coils along them. Make the frame ASYMMETRIC: never mirror it left to right or top to bottom; the shapes differ in size and length and start at different corners, like one big shape and one smaller one. It stays within the outer fifth of the image on every side, reaching a little further in only at one or two corners. The whole middle of the image, the central three fifths in both directions, stays completely empty: plain background, no part of the subject crossing it. Do NOT paint an item, weapon, key, tool or any other object there or anywhere else: the references show the style only, and the item is added later underneath this frame. The frame is shown tiny, about 130 pixels wide, over an item icon painted in the same rough style as the references, so paint it like those icons: only a few big, thick, chunky shapes, blocked in with broad strokes, that stay readable at that size. No thin parts, no small details, no fine strands: anything thinner than a finger at full size disappears. Strong value and colour contrast against the background.\n\nBackground: perfectly flat, plain, solid pure white, including the empty middle, with no brush strokes, no texture, no splatter, no paint specks, no shadow, no ground, no horizon. Nothing else in the image: no second subject, no water, no bubbles, no particles, no text, no drawn border line, no picture frame moulding.",
+      "model": "Gemini Nano Banana 2.1",
+      "model.aspect_ratio": "1:1",
+      "model.resolution": "1K",
+      "model.thinking_level": "MEDIUM",
+      "model.images.image_1": [
+        "1",
+        0
+      ],
+      "model.images.image_2": [
+        "2",
+        0
+      ],
+      "model.images.image_3": [
+        "3",
+        0
+      ],
+      "seed": 42,
+      "response_modalities": "IMAGE"
+    },
+    "_meta": {
+      "title": "Edge (Nano Banana 2.1)"
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "tme/frame"
+    },
+    "_meta": {
+      "title": "Save painted edge"
+    }
+  },
+  "6": {
+    "class_type": "RecraftRemoveBackgroundNode",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Recraft Remove Background"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "tme/frame_cutout"
+    },
+    "_meta": {
+      "title": "Save cutout (transparent PNG)"
+    }
+  }
+}

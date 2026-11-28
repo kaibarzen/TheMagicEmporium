@@ -205,6 +205,62 @@ describe("resolveAppearance", () => {
 		expect(appearance.background.top).toBeNull();
 	});
 
+	it("looks for no AUTO icon frame without background art", () => {
+		// ARRANGE & ACT
+		const appearance = resolveAppearance(new AbstractItem());
+
+		// ASSERT
+		expect(appearance.icon.frame).toBeNull();
+	});
+
+	it("looks for an AUTO icon frame next to the background art", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { background: { image: "art/cave.jpg" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.icon.frame).toEqual({
+			image: "art/cave.frame.png",
+			guess: true,
+		});
+	});
+
+	it("lays the chosen frame over the icon", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			background: { image: "art/cave.jpg" },
+			icon: { frame: "art/frame.png" },
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.icon.frame).toEqual({
+			image: "art/frame.png",
+			guess: false,
+		});
+	});
+
+	it("drops the icon frame when set to NONE, even with background art", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			background: { image: "art/cave.jpg" },
+			icon: { frame: "NONE" },
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.icon.frame).toBeNull();
+	});
+
 	it("looks for a cut-out of the base icon as header art by default", () => {
 		// ARRANGE
 		const item = new AbstractItem();

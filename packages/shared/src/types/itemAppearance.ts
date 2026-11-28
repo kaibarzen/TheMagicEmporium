@@ -200,6 +200,18 @@ export interface ItemAppearance {
 		/** AUTO shows puffy clouds on rare and better cards and a bare line below. Defaults to AUTO */
 		deco?: "AUTO" | HeaderDeco;
 	};
+	icon?: {
+		/**
+		 * Square image laid over the item's icon wherever the icon shows on its
+		 * own, such as the pull cards: art around the borders with a clear
+		 * centre, so the item still shows through. Themes use it to mark a
+		 * themed item before it is opened. AUTO looks for a *.frame.png next to
+		 * the background image (`cave.jpg` → `cave.frame.png`) and shows it if
+		 * it exists; without a background image there is nothing to look for.
+		 * NONE turns the frame off. Defaults to AUTO
+		 */
+		frame?: "AUTO" | AppearanceImage;
+	};
 	/** AUTO uses fret corners that grow more elaborate with rarity. Defaults to AUTO */
 	corners?: "AUTO" | CornerStyle;
 	effects?: {

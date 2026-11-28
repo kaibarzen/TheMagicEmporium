@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
+import { Rarity } from "@tme/library/src/item/item.types";
 import { commonFixture } from "../../../fixtures/items/commonFixture";
 import { legendarySkulltakerFixture } from "../../../fixtures/items/legendarySkulltakerFixture";
 import { rareFixture } from "../../../fixtures/items/rareFixture";
+import { themedItemFixture } from "../../../fixtures/items/themedItemFixture";
 import type { VignetteStage } from "../content/Vignette";
 import { PullItem } from "./PullItem";
 
@@ -130,6 +133,70 @@ export const Revealed: Story = {
 				revealed={true}
 				revealDelay={0.15}
 			/>
+		</div>
+	),
+};
+
+/** A Themed card: its theme, rarity and base */
+interface ThemedCard {
+	theme: string;
+	rarity: Rarity;
+	base: Equipment;
+}
+
+const themedCards: ThemedCard[] = [
+	{
+		theme: "TME.TENTACLED_LOUD",
+		rarity: Rarity.Legendary,
+		base: Equipment.Greatsword,
+	},
+	{
+		theme: "TME.FOREST_WISPS_MODERATE",
+		rarity: Rarity.Rare,
+		base: Equipment.Greatsword,
+	},
+	{
+		theme: "TME.WITCHFIRE_LOUD",
+		rarity: Rarity.Legendary,
+		base: Equipment.Greatsword,
+	},
+	{
+		theme: "TME.IRON_MODERATE",
+		rarity: Rarity.Rare,
+		base: Equipment.Greatsword,
+	},
+	{
+		theme: "TME.BLOODBATH_MODERATE",
+		rarity: Rarity.Rare,
+		base: Equipment.Breastplate,
+	},
+];
+
+/**
+ * A plain item next to an item of every theme with icon frames: the theme's
+ * frame lies over the icon, so a themed item shows before it is opened.
+ * Reloading rolls different frames.
+ */
+export const Themed: Story = {
+	render: () => (
+		<div
+			className="dark"
+			style={{
+				padding: "40px",
+				background: "#07091a",
+				display: "flex",
+				flexWrap: "wrap",
+				gap: "20px",
+			}}
+		>
+			<PullItem item={rareFixture} visibility={4} />
+			{themedCards.map((card) => (
+				<PullItem
+					key={card.theme}
+					item={themedItemFixture(card.theme, card.rarity, card.base)}
+					visibility={4}
+				/>
+			))}
 		</div>
 	),
 };

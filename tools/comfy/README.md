@@ -9,9 +9,9 @@ tools/comfy/
 ├── workflows/   ComfyUI workflows (*.api.json)
 ├── styles/      style reference images, uploaded to ComfyUI's input folder
 ├── icons/       clean source icons, their render scripts, and item-icons.json (every item icon's prompt)
-├── themes/      theme-art.json (every theme background's and edge's prompt)
+├── themes/      theme-art.json (every theme background's, edge's and icon frame's prompt)
 ├── scripts/     item_icon.py: generate or repaint an item icon and its cutout in one command;
-│               theme_art.py: generate a theme background or edge from theme-art.json
+│               theme_art.py: generate a theme background, edge or icon frame from theme-art.json
 └── out/         script output: previews, backups, filled-in workflows (git-ignored)
 ```
 
@@ -90,6 +90,8 @@ Backgrounds (`armor-background`) use the `description`, `palette` and `aspect` (
 
 Keep theme edges at LOW detail (`detail: null`) even at 9:16: the background art they sit on is rough too.
 
+Icon frames (`icon-frame`) take the same fields as a theme edge, without `edge` and `crop`, at `1:1`. See [Recipe for icon frames](#recipe-for-icon-frames).
+
 Rock-like subjects (crystals, ice) tend to grow out of a solid mound or band along the edge, which looks bad on the card. Crop it off so the shards run straight off the border, or add "no ground, no mound, no base" to the subject.
 
 ##### Recipe for theme art
@@ -107,6 +109,7 @@ This is what produced the Tentacled set; start new themes from its entries in `t
 - "… in heavy strands that stay attached, no loose drops": anything dripping or stretching must stay connected to the subject
 - for top edges: "start AT the very top border and are cut off only by it, no stump or flat cut anywhere else". Without it, a tentacle can start from a flat cut in mid-air
 - say "exactly two" when the count matters; the model likes to add a third
+- never symmetrical: describe parts of different sizes and lengths ("one huge … and one much smaller …", "of different heights"), never a mirrored or evenly spaced pair. The workflow asks for an asymmetric composition too; lopsided art looked much better than balanced art on every frame and edge compared
 
 **Edge `style`.** Use the Tentacled sentence as is:
 
@@ -124,10 +127,51 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 | A solid band or puddle along its own border | Measure where the band starts and set `crop` (Tentacled bottom: `{"height": 1236}`) |
 | A dark outline around the shape, smooth gloss, neat round details | Missing `styleReference`, or gloss words in the prompt |
 | Small floating drops, specks or strands | Fine if few; Recraft drops most. Add "no loose drops" if they're big |
+| A mirrored or evenly balanced arrangement | New seed; give the parts different sizes and lengths in the subject |
 
 Judge edges on the art they'll sit on, not on white: paste the cutout over the theme's background (or check it in the story) before accepting it.
 
 Retries spend credits too. A theme's art has a budget of 120 credits, retries included: keep a tally and ask before any run that would go past it. See [Credit budget](../../documentation/Themes.md#credit-budget-120-per-theme).
+
+##### Recipe for icon frames
+
+An icon frame is a square laid over the item icon on the pull cards, where it is only **130px wide**. Every frame in `theme-art.json` (`tentacledFrame`, `forestWispsFrameBranch`, `witchfireFrameFlames`, `ironFrame`, `bloodbathFrameRun`, …) was made with this recipe; copy one of their entries and change only the `subject` and `palette`.
+
+**Style: like an item icon, not like the theme's art.** Leave out `styleReference` and `style`, so the frame is painted with the item icon references, and keep `detail: null`. The first Tentacled frame used the background as `styleReference`: it looked great at full size but was far too detailed at 130px, with thin strands and lots of suckers that turned to noise next to the rough icon.
+
+**Never symmetrical.** Every frame is lopsided: one big shape and one much smaller one, starting at different corners and running different lengths. Mirrored pairs (two tentacles hanging down both sides) and equal pairs from opposite corners were all redone: they looked stiff next to the lopsided ones. The workflow asks for an asymmetric frame, but say it in the subject too.
+
+**At least two frames per theme family, each a different composition.** All strengths of the family share them. Pick from these, so frames differ in silhouette and not only in the seed:
+
+| Composition | Example `subject` start |
+| --- | --- |
+| One big shape along one border, one small one in the opposite corner | Tentacled: "One very thick black slime tentacle, hugging the borders closely and staying within the outer fifth of the image, creeping in from the top-left corner and curling along the top border, ending in one big simple curl near the top-right corner; and one much shorter, thick tentacle curling up out of the bottom-right corner into a small curl" |
+| One big shape down one side border, one small tip in the far corner | Tentacled: "One very thick black slime tentacle, hugging …, hanging down from the top-right corner along the right border to about two thirds of the way down, its tip curling inward into one big simple curl; and one much smaller tentacle tip poking in from the bottom-left corner" |
+| One shape wrapping three sides | Tentacled: "Exactly one very thick black slime tentacle, hugging …, rising from the bottom-left corner, running up along the left border, across the top border and curling down into one big simple curl near the top-right corner" |
+| One big shape round a corner, one small object in the far corner | Iron: "One heavy crude iron chain made of a few big, chunky, uneven hand-forged links, hugging …, hanging from the top-left corner, sagging along the top border and dangling down the right border to about halfway, ending in one big crude rusty hook; and one small thick crude iron ring lying in the bottom-left corner, cut off by the borders" |
+
+**`subject`.** Name the exact count ("exactly two"), the corner or border each shape starts at and which borders it runs along. Then add these guards, each of which fixes a flaw a Tentacled run had:
+
+- "one … and one much smaller …": keeps the frame lopsided
+- "very thick" and "one big simple curl": a few chunky shapes stay readable at 130px; anything thinner than a finger disappears
+- "with no twigs or side branches" for branches and roots: Forest Wisps came out twiggy, and the twigs vanished at 130px
+- "slim, no wider than a fifth of the image" for soft shapes like flames: the first Witchfire flame swelled over a third of the icon
+- name what must not appear ("no wood, no logs, no rope" for flames, "no splatter, no specks" for blood): the model likes to add the theme's props
+- "just a few broad blobs suggest suckers" (or the theme's surface detail): a row of small details turns into noise
+- "hugging the borders closely and staying within the outer fifth of the image" for any shape that runs along more than one border: without it, the wrapping tentacle swung far into the middle
+- "every tentacle starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no dripping strands": the same stump guard as for edges, and strands are too thin to survive the downscale
+
+The workflow already forbids painting any object in the empty middle. Keep that sentence if you edit its prompt: the item icon references make the model fill the middle with an item (two Tentacled runs painted a key and a dagger there).
+
+**Check every result.** `theme_art.py` checks each icon frame after the run. It prints how much of the middle (the central three fifths) is opaque, warns above 10%, and writes a 130px preview over two item icons to `tools/comfy/out/previews/<key>.png`. Accepted frames cover 0–9%; rejected runs covered 14–36%. A result a little over 10% can still be fine when it is only a curl tip or a glow beside the icon: the warning means look closely, not reject. Look at the preview, not at the full-size painting: the frame has to read at card size. Then retry right away with a new seed if it shows one of these:
+
+| Flaw | Fix |
+| --- | --- |
+| An item or object in the middle (warning above 10%) | New seed; check the workflow's "Do NOT paint an item" sentence is still there |
+| A shape swinging into the middle (warning above 10%) | New seed; add "hugging the borders closely and staying within the outer fifth" |
+| Thin strands, small suckers, fine detail in the preview | Missing guard words, or a `styleReference` was set |
+| A shape starting from a flat cut away from the border | New seed; add the "starts AT a border" guard |
+| A mirrored or evenly balanced pair | New seed; make one shape "much smaller" and start it at a different corner |
 
 #### Aspect ratio
 

@@ -20,6 +20,7 @@ import { autoCloud } from "../clouds/autoCloud";
 import { CloudVariant } from "../clouds/CloudDecoration";
 import { CornerVariant, DEFAULT_CORNER_VARIANT } from "../corners/CardCorners";
 import { CornerDetail, RARITY_CORNER_DETAIL } from "../corners/cornerDetail";
+import { getFrameUrl } from "../icon/frameUrl";
 import { type Metal, metalFromColor } from "../metal/metal";
 import {
 	emberAmount,
@@ -35,6 +36,15 @@ import { type CardColors, rarityColors } from "./colors";
 export interface ResolvedEdge {
 	image: string;
 	blur: EdgeBlur;
+	/**
+	 * True when the image is only a guess (AUTO looks next to the background
+	 * art), so check it loads before showing it.
+	 */
+	guess: boolean;
+}
+
+export interface ResolvedFrame {
+	image: string;
 	/**
 	 * True when the image is only a guess (AUTO looks next to the background
 	 * art), so check it loads before showing it.
@@ -64,6 +74,10 @@ export interface ResolvedAppearance {
 		image: string | null;
 		/** Cloud design on the golden line, or null for a bare line */
 		deco: CloudVariant | null;
+	};
+	icon: {
+		/** Square frame laid over the item icon, or null for none */
+		frame: ResolvedFrame | null;
 	};
 	/** Corner ornaments, or null for bare corners */
 	corners: {
@@ -208,6 +222,24 @@ const resolveEdge = (
 	return { image: resolved, blur, guess: false };
 };
 
+const resolveFrame = (
+	frame: "AUTO" | AppearanceImage | undefined,
+	background: string | null,
+): ResolvedFrame | null => {
+	if (frame === undefined || frame === "AUTO") {
+		// AUTO looks for a matching frame next to the background art
+		if (background === null) {
+			return null;
+		}
+		return { image: getFrameUrl(background), guess: true };
+	}
+	const resolved = resolveImage(frame);
+	if (resolved === null) {
+		return null;
+	}
+	return { image: resolved, guess: false };
+};
+
 const resolveHeaderImage = (item: AbstractItem): string | null => {
 	const image = item.appearance.header?.image;
 	if (image === undefined || image === "AUTO") {
@@ -309,6 +341,9 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 		header: {
 			image: resolveHeaderImage(item),
 			deco: resolveDeco(item),
+		},
+		icon: {
+			frame: resolveFrame(appearance.icon?.frame, backgroundImage),
 		},
 		corners: resolveCorners(item),
 		effects: {

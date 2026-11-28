@@ -72,6 +72,39 @@
 		"subject": "Exactly two thick black slime tentacles hanging down from the top border, one bending into a big hook, the other twisting into a loose loop, both reaching about two thirds of the way down, with a few heavy strands of slime stretched between them that stay attached to the tentacles, no falling drops; both tentacles start AT the very top border and are cut off only by it, no third tentacle, no stump or flat cut anywhere else",
 		"note": "Seed 42 drew a third tentacle starting with a flat cut below the top border; seed 7 with the stricter subject fixed it."
 	},
+	"tentacledFrame": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledFrame.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "One very thick black slime tentacle, hugging the borders closely and staying within the outer fifth of the image, creeping in from the top-left corner and curling along the top border, ending in one big simple curl near the top-right corner; and one much shorter, thick tentacle curling up out of the bottom-right corner into a small curl; just a few broad blobs suggest suckers; every tentacle starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
+	},
+	"tentacledFrameWrap": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledFrameWrap.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 7,
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly one very thick black slime tentacle, hugging the borders closely and staying within the outer fifth of the image, rising from the bottom-left corner, running up along the left border, across the top border and curling down into one big simple curl near the top-right corner; just a few broad blobs suggest suckers along its inner side; every tentacle starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no dripping strands",
+		"note": "Seed 42 painted an item in the empty middle; the workflow now forbids any object, and seed 7 was used."
+	},
+	"tentacledFrameCurl": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledFrameCurl.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "One very thick black slime tentacle, hugging the borders closely and staying within the outer fifth of the image, hanging down from the top-right corner along the right border to about two thirds of the way down, its tip curling inward into one big simple curl; and one much smaller tentacle tip poking in from the bottom-left corner and curling up; just a few broad blobs suggest suckers; every tentacle starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
+	},
 	"forestWisps": {
 		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWisps.jpg",
 		"workflow": "armor-background",
@@ -364,5 +397,90 @@
 		"palette": "blood-drenched dull steel and dark weathered wood, thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
 		"detail": null,
 		"subject": "Exactly one empty steel armored gauntlet and its vambrace reaching straight up out of the bottom border, fingers spread and slightly curled, reaching about two thirds of the way up, the whole gauntlet drenched in blood, thick blood streaming down the fingers and the arm in heavy strands that stay attached; no ground, no mound, no pool along the border, no weapons, no loose drops"
+	},
+	"forestWispsFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsFrame.png",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"subject": "One very thick gnarled mossy root with no twigs, hugging the borders closely and staying within the outer fifth of the image, running along the bottom border from the bottom-left corner, curling up near the bottom-right corner into one big simple curl that holds one big glowing wisp like a lantern; and one much smaller, thick fern frond curling in from the top-left corner with one small glowing wisp in its spiral; every glow solid and attached; just a few broad tufts suggest moss; every root and frond starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
+	},
+	"forestWispsFrameBranch": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 7,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/forestWisps/forestWispsFrameBranch.png",
+		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
+		"subject": "One very thick gnarled mossy branch with no twigs or side branches, hugging the borders closely and staying within the outer fifth of the image, reaching in from the top-right corner, running along the top border and bending a short way down the right border, ending in one big simple curl that holds one big glowing wisp like a lantern; and one much shorter, very thick mossy root curling up out of the bottom-left corner with one medium glowing wisp on its tip; every glow solid and attached; just a few broad tufts suggest moss; every branch and root starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Seed 42 came out twiggy with thin side branches and a tiny wisp that vanished at 130px; 'very thick', 'no twigs' and seed 7 fixed it."
+	},
+	"witchfireFrameFlames": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 7,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireFrameFlames.png",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"subject": "One tall, slim swirling tongue of flame, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, rising from the bottom-left corner up along the left border and curling over like a breaking wave into one big simple curl near the top-left corner; and one much smaller flame licking in from the bottom-right corner along the bottom border; each flame one bold solid shape with a molten orange core, no sparks, no embers, no smoke, no wood, no logs, no rope; every flame starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Seed 42 painted a flame swelling over the left third plus a pile of charred logs (14% covered); 'slim', 'no wood, no logs' and seed 7 fixed it."
+	},
+	"witchfireFrameWrap": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireFrameWrap.png",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"subject": "Exactly one very thick length of scorched frayed rope, hugging the borders closely and staying within the outer fifth of the image, rising from the bottom-left corner, running up along the left border, across the top border and curling down into one big simple curl near the top-right corner, chunky swirling flames burning along it as bold solid shapes attached to the rope, no sparks, no embers, no smoke; every rope starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands"
+	},
+	"ironFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/iron/ironFrame.png",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
+		"subject": "One heavy crude iron chain made of a few big, chunky, uneven hand-forged links, hugging the borders closely and staying within the outer fifth of the image, hanging from the top-left corner, sagging along the top border and dangling down the right border to about halfway, ending in one big crude rusty hook; and one small thick crude iron ring lying in the bottom-left corner, cut off by the borders; every chain starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
+	},
+	"ironFrameWrap": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/iron/ironFrameWrap.png",
+		"palette": "dark charcoal and blue-black crude iron, streaky cold grey highlights, flaking rusty orange-brown patches, deep soot-black shadows",
+		"subject": "Exactly one very thick crude rough-hammered iron bar, hugging the borders closely and staying within the outer fifth of the image, rising from the bottom-left corner, bent up along the left border, across the top border and bent down into one big rough hook near the top-right corner, pitted with a few broad rust patches; every bar starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands"
+	},
+	"bloodbathFrameRun": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathFrameRun.png",
+		"palette": "thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"subject": "One very thick run of blood, hugging the borders closely and staying within the outer fifth of the image, pouring in from the top-right corner along the top border and down the right border, swelling into one heavy fat drop about two thirds of the way down that is still attached; and one much smaller pool of blood seeping in from the bottom-left corner; darker dried blood under the fresh blood, one bold solid shape each, no splatter, no specks; every run and pool of blood starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands"
+	},
+	"bloodbathFrameCorners": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/bloodbath/bloodbathFrameCorners.png",
+		"palette": "thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
+		"subject": "One very thick smear of blood, hugging the borders closely and staying within the outer fifth of the image, soaking in from the top-left corner along the top border, with three fat drips of different lengths hanging off it that stay attached; and one much smaller smear of blood seeping in from the bottom-right corner; darker dried blood under the fresh blood, one bold solid shape each, no splatter, no specks; every smear of blood starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
+		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
 	}
 }

@@ -154,6 +154,23 @@ describe("Theme", () => {
 		expect(appearance.background?.image).not.toContain("{backgroundPath}");
 	});
 
+	it("frames the item icon with a frame from its pool", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				icon: { frame: ["{backgroundPath}/themes/test/testFrame.png"] },
+			},
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.icon?.frame).toEndWith(
+			"/backgrounds/themes/test/testFrame.png",
+		);
+	});
+
 	it("shows a top edge and turns the bottom edge off", () => {
 		// ARRANGE
 		const theme = createTheme({

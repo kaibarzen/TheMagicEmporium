@@ -107,6 +107,20 @@ Put every top and bottom image of the family into the one pool, so either side c
 
 Give every piece of art at least two images, so two cards with the same theme rarely look alike.
 
+#### Every Strength Frames the Icon
+
+`icon.frame` is a square image laid over the item's icon on the pull cards, art around the borders with a clear centre. It is how a player tells a themed item apart before opening it, so it is **guaranteed at every strength**: never pad its pool with `null`. Every theme family needs **at least two frames**, shared by all its strengths, so two themed items rarely carry the same one. Give them different compositions, never symmetrical, painted as rough as the item icons they sit on, not as detailed as the background art. Follow [Recipe for icon frames](../tools/comfy/README.md#recipe-for-icon-frames) to get them right on the first run.
+
+```json
+"icon": {
+	"frame": [
+		"{backgroundPath}/themes/tentacled/tentacledFrame.png",
+		"{backgroundPath}/themes/tentacled/tentacledFrameWrap.png",
+		"{backgroundPath}/themes/tentacled/tentacledFrameCurl.png"
+	]
+}
+```
+
 Leave `header.deco` and `corners` out of themes. They belong to the card's frame, which stays the same on every card. Custom ones were tried and clashed with it.
 
 #### Names Are Always Themed
@@ -240,17 +254,18 @@ Write the theme as one concrete image, not a mood: "a magic weapon whose grip ha
 
 ### 2. Plan the Art Set
 
-A full theme needs six images, two of every piece, so cards with the same theme rarely look alike:
+A full theme needs at least eight images: two of every card piece and at least two icon frames, so cards with the same theme rarely look alike:
 
 | Piece       | Count | Format                         | Tentacled                                                 |
 |-------------|:-----:|--------------------------------|-----------------------------------------------------------|
 | Background  |   2   | 2:3 jpg                        | a sword swallowed by tentacles; an abyss of tentacles     |
 | Bottom edge |   2   | 9:16 transparent png           | two tentacles twisted like a grip; one coiled tentacle    |
 | Top edge    |   2   | 9:16 transparent png           | three dripping tentacles; a hook and a loop               |
+| Icon frame  |  2+   | 1:1 transparent png            | one along the top; one down the side; one wrapping        |
 
 Make both top and bottom edges even though a card only ever shows one of them: it keeps cards with the same theme varied.
 
-Vary the composition between the two images of a piece (one subject against two, a spiral against hooks), not only the seed.
+Vary the composition between the two images of a piece (one subject against two, a spiral against hooks), not only the seed. Never make an edge or frame symmetrical: no mirrored pairs and no evenly spaced rows. Give the parts different sizes and lengths. Lopsided art looked much better on every card compared.
 
 Use big 9:16 edges at every strength. A small edge, such as a 1:1 knot padded to a strip, looks lost and ugly on the card. Edges are always dimmed behind the text, so a big one doesn't hurt readability.
 
@@ -263,13 +278,14 @@ Follow [Theme art](../tools/comfy/README.md#theme-art) in the ComfyUI README. In
 1. Add every image's entry to `tools/comfy/themes/theme-art.json` first.
 2. Generate **one background first** and review it. It is the style anchor: every edge uses it as its `styleReference`, so edges are painted in the same brushwork.
 3. Generate the edges and the second background one at a time, reviewing each result before the next run.
-4. A full art set costs about six partner runs at 1K, plus a retry or two for results with obvious flaws.
+4. Generate at least two icon frames with the [icon frame recipe](../tools/comfy/README.md#recipe-for-icon-frames). They do **not** use the background as `styleReference`: they sit on the item icon at 130px, so they are painted in the icon style. Check each one's 130px preview before the next run.
+5. A full art set costs about nine partner runs at 1K, plus a retry or two for results with obvious flaws.
 
 #### Credit Budget: 120 per Theme
 
 Every partner run spends Comfy credits, so a new theme's art has a hard budget of **120 credits**, retries included.
 
-- **Before the first run**, note the account's credit balance and what one run of each workflow costs, so the six images plus retries can be planned against the budget.
+- **Before the first run**, note the account's credit balance and what one run of each workflow costs, so the eight or more images plus retries can be planned against the budget.
 - **Keep a running tally** after every run: what it cost and what is left of the 120.
 - **Stop and ask before any run that would go past 120.** Say how much is spent, what is still missing and roughly how much more it needs. Never go over on your own, not even for a "last quick retry".
 - **When the budget runs low, retry less.** Accept a result with small flaws that cropping or the card's dimming hides, and save the credits for images that are clearly wrong.

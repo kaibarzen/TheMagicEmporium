@@ -287,6 +287,13 @@
 				null
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/tentacled/tentacledFrame.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameWrap.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameCurl.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/tentacled/tentacled.jpg",
@@ -350,6 +357,13 @@
 				"A tentacle is wound through the handle, cold and wet. It flinches from fire."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/tentacled/tentacledFrame.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameWrap.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameCurl.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/tentacled/tentacled.jpg",
@@ -411,6 +425,13 @@
 				"More of it is flesh than steel. Its wounds weep black ink that never washes out."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/tentacled/tentacledFrame.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameWrap.png",
+						"{backgroundPath}/themes/tentacled/tentacledFrameCurl.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/tentacled/tentacled.jpg",
@@ -471,6 +492,12 @@
 				null
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestWisps/forestWispsFrame.png",
+						"{backgroundPath}/themes/forestWisps/forestWispsFrameBranch.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
@@ -533,6 +560,12 @@
 				"Ferns and tiny white flowers grow from its cracks, even indoors."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestWisps/forestWispsFrame.png",
+						"{backgroundPath}/themes/forestWisps/forestWispsFrameBranch.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
@@ -594,6 +627,12 @@
 				"Faint laughter drifts from it on quiet nights, and wisps answer from the trees."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestWisps/forestWispsFrame.png",
+						"{backgroundPath}/themes/forestWisps/forestWispsFrameBranch.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/forestWisps/forestWisps.jpg",
@@ -655,6 +694,12 @@
 				null
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/witchfire/witchfireFrameFlames.png",
+						"{backgroundPath}/themes/witchfire/witchfireFrameWrap.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/witchfire/witchfire.jpg",
@@ -717,6 +762,12 @@
 				"Small, slender fingerprints of soot appear on it overnight, as if someone held it in the dark."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/witchfire/witchfireFrameFlames.png",
+						"{backgroundPath}/themes/witchfire/witchfireFrameWrap.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/witchfire/witchfire.jpg",
@@ -777,6 +828,12 @@
 				"A length of rope from a witch's stake hangs from it, burning at the frayed end. It never gets any shorter."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/witchfire/witchfireFrameFlames.png",
+						"{backgroundPath}/themes/witchfire/witchfireFrameWrap.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/witchfire/witchfire.jpg",
@@ -840,6 +897,12 @@
 				null
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/iron/ironFrame.png",
+						"{backgroundPath}/themes/iron/ironFrameWrap.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/iron/iron.jpg",
@@ -904,6 +967,12 @@
 				"Nails, filings and loose coins creep toward it across a table."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/iron/ironFrame.png",
+						"{backgroundPath}/themes/iron/ironFrameWrap.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/iron/iron.jpg",
@@ -967,6 +1036,12 @@
 				null
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameRun.png",
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameCorners.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",
@@ -1031,6 +1106,12 @@
 				"It was washed in a river once. The river ran red for a mile, and it came out wetter than it went in."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameRun.png",
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameCorners.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",
@@ -1093,6 +1174,12 @@
 				"It drinks every drop of blood spilled near it and turns a shade darker each time."
 			],
 			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameRun.png",
+						"{backgroundPath}/themes/bloodbath/bloodbathFrameCorners.png"
+					]
+				},
 				"background": {
 					"image": [
 						"{backgroundPath}/themes/bloodbath/bloodbath.jpg",

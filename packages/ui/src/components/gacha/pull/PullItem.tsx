@@ -4,7 +4,12 @@ import { Rarity } from "@tme/library/src/item/item.types";
 import { generateIconUrl } from "@tme/library/src/misc/generateIconUrl";
 import type { AppliedModifier } from "@tme/library/src/modifiers/Modifier";
 import { AnimatePresence, motion } from "framer-motion";
-import type { JSX } from "react";
+import { type JSX, useMemo } from "react";
+import {
+	type ResolvedFrame,
+	resolveAppearance,
+} from "../../item/appearance/resolveAppearance";
+import { useImageExists } from "../../item/breakout/useImageExists";
 import type { VignetteStage } from "../content/Vignette";
 import styles from "./PullItem.module.css";
 import { PipRow } from "./pips/PipRow";
@@ -74,6 +79,17 @@ export const PullItem = (props: PullItemProps): JSX.Element => {
 	const delay = props.delay ?? 0;
 	const revealDelay = props.revealDelay ?? 0;
 	const spring = raritySpring[props.item.rarity];
+	const resolvedFrame = useMemo((): ResolvedFrame | null => {
+		return resolveAppearance(props.item).icon.frame;
+	}, [props.item]);
+	// AUTO frames are guesses next to the background art; only show them once they load
+	const frameExists = useImageExists(
+		resolvedFrame?.guess ? resolvedFrame.image : null,
+	);
+	const frame =
+		resolvedFrame === null || (resolvedFrame.guess && !frameExists)
+			? null
+			: resolvedFrame.image;
 
 	const traceRgb = showRarity ? rarityTraceRgb[props.item.rarity] : goldRgb;
 	const glowStroke = `rgba(${traceRgb}, 0.4)`;
@@ -222,6 +238,18 @@ export const PullItem = (props: PullItemProps): JSX.Element => {
 							</motion.div>
 						)}
 					</AnimatePresence>
+					{showImage && frame !== null && (
+						<motion.img
+							className={styles.frame}
+							src={frame}
+							alt=""
+							aria-hidden="true"
+							data-icon-frame=""
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.6, ease: "easeOut" }}
+						/>
+					)}
 				</div>
 
 				<div className={styles.dividerRow}>
