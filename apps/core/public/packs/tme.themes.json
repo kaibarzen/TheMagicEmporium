@@ -7,7 +7,7 @@
 		{
 			"identifier": "TME.SPECTRAL_QUIET",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["common", "uncommon"]
 			},
 			"name": [
@@ -25,7 +25,7 @@
 		{
 			"identifier": "TME.SPECTRAL_MODERATE",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["rare", "veryRare"]
 			},
 			"name": ["{rarity} Spectral {base}", "{rarity} Ghostly {base}", null],
@@ -45,7 +45,7 @@
 		{
 			"identifier": "TME.SPECTRAL_LOUD",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["veryRare", "legendary"]
 			},
 			"name": [
@@ -70,7 +70,7 @@
 		{
 			"identifier": "TME.INFERNAL_QUIET",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["common", "uncommon"]
 			},
 			"name": ["{rarity} Smoldering {base}", "{rarity} Scorched {base}", null],
@@ -83,7 +83,7 @@
 		{
 			"identifier": "TME.INFERNAL_MODERATE",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["rare", "veryRare"]
 			},
 			"name": [
@@ -110,7 +110,7 @@
 		{
 			"identifier": "TME.INFERNAL_LOUD",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["veryRare", "legendary"]
 			},
 			"name": [
@@ -139,7 +139,7 @@
 		{
 			"identifier": "TME.BLOODBOUND_QUIET",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["common", "uncommon"]
 			},
 			"name": [
@@ -157,7 +157,7 @@
 		{
 			"identifier": "TME.BLOODBOUND_MODERATE",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["rare", "veryRare"]
 			},
 			"name": [
@@ -178,7 +178,7 @@
 		{
 			"identifier": "TME.BLOODBOUND_LOUD",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["veryRare", "legendary"]
 			},
 			"name": [
@@ -201,7 +201,7 @@
 		{
 			"identifier": "TME.GILDED_QUIET",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["common", "uncommon"]
 			},
 			"name": ["{rarity} Gilt {base}", null],
@@ -215,7 +215,7 @@
 		{
 			"identifier": "TME.GILDED_MODERATE",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["rare", "veryRare"]
 			},
 			"name": [
@@ -237,7 +237,7 @@
 		{
 			"identifier": "TME.GILDED_LOUD",
 			"application": {
-				"weight": 1024,
+				"weight": 0,
 				"rarities": ["veryRare", "legendary"]
 			},
 			"name": [
@@ -255,6 +255,143 @@
 					"embers": ["GOLDEN"],
 					"gleam": ["SWEEP", "HOLO"],
 					"sparkles": ["MILD", "MEDIUM"]
+				}
+			}
+		},
+		{
+			"identifier": "TME.TENTACLED_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Writhing {base}",
+				"{rarity} Slick-Gripped {base}",
+				"{rarity} Slimy {base}",
+				"{rarity} Squirming {base}",
+				"{rarity} Clinging {base}",
+				"{rarity} {adjective} {base} of Tendrils",
+				"{rarity} {adjective} {base} of the Slick Grip"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/tentacled/tentacled.jpg",
+						"{backgroundPath}/themes/tentacled/tentacledAbyss.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png",
+							"NONE",
+							"NONE",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png",
+							"NONE"
+						]
+					}
+				}
+			}
+		},
+		{
+			"identifier": "TME.TENTACLED_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Writhing {base}",
+				"{rarity} Black-Bound {base}",
+				"{rarity} Tendril-Hilted {base}",
+				"{rarity} Coiling {base}",
+				"{rarity} Living {base}",
+				"{rarity} Oozing {base}",
+				"{rarity} {adjective} {base} of the Deep Grip",
+				"{rarity} {adjective} {base} of Black Ooze",
+				"{rarity} {adjective} {base} of Tendrils"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/tentacled/tentacled.jpg",
+						"{backgroundPath}/themes/tentacled/tentacledAbyss.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"smoke": ["BLACK", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.TENTACLED_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": ["WEAPON"]
+			},
+			"name": [
+				"{rarity} Abyssal {base}",
+				"{rarity} Black-Bound {base}",
+				"{rarity} Devouring {base}",
+				"{rarity} Kraken-Hilted {base}",
+				"{rarity} Living {base}",
+				"{rarity} {adjective} {base} of the Grasping Deep",
+				"{rarity} {adjective} {base} of a Thousand Arms",
+				"{rarity} {adjective} {base} of the Writhing Dark",
+				"{rarity} {adjective} {base} of Black Ooze"
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/tentacled/tentacled.jpg",
+						"{backgroundPath}/themes/tentacled/tentacledAbyss.jpg"
+					],
+					"blur": ["WOBBLE", "WOBBLE", "PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledTop.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledTopHook.9x16.png"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png",
+							"{backgroundPath}/themes/tentacled/tentacledBottomCoil.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"embers": ["BLACK"],
+					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
+					"tilt": ["STRONG", null]
 				}
 			}
 		}

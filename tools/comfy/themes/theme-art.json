@@ -1,0 +1,75 @@
+{
+	"tentacled": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacled.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark abyss seen close up, where a writhing mass of black slime tentacles coils upward from the bottom and wraps around the hilt of a lone sword in the centre, its grip swallowed by the tentacles; the upper half stays mostly dark open space",
+		"palette": "glossy black tentacles with oily violet and acid-green sheen, deep indigo and dark violet background"
+	},
+	"tentacledAbyss": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledAbyss.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A cavernous dark abyss seen close up, huge black slime tentacles hang down from the top and rise from the bottom, dripping thick slime, reaching toward each other around a faint violet glow; the middle of the image stays mostly dark open space",
+		"palette": "glossy black tentacles with oily violet and acid-green sheen, deep indigo and dark violet background"
+	},
+	"tentacledBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/tentacled/tentacled.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "Two huge black slime tentacles rising from the bottom border, twisted tightly around each other like the wrapped grip of a giant weapon, then splitting apart in the upper half and curling outward into loose hooks near their tips, a few suckers along their inner sides; thick slime coats them and sags between them in heavy strands that stay attached, no loose drops",
+		"crop": {
+			"height": 1236
+		},
+		"note": "Cropped to 1236px tall to cut away the solid slime puddle along the bottom border."
+	},
+	"tentacledBottomCoil.9x16": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledBottomCoil.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/tentacled/tentacled.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"subject": "One single huge black slime tentacle rising from the bottom border, first coiling tightly around itself like the wrapped grip of a weapon, then rising higher and curling over into one big open spiral near its tip, a few suckers along its inner side; thick slime drips off it in heavy strands that stay attached, no loose drops",
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null
+	},
+	"tentacledTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/tentacled/tentacled.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "Three black slime tentacles hanging down from the top border like the roots of something living above the card, of different lengths, the longest reaching about two thirds of the way down, their tips curling, thick slime dripping off them in heavy strands that stay attached to the tentacles, no falling drops"
+	},
+	"tentacledTopHook.9x16": {
+		"file": "apps/core/public/backgrounds/themes/tentacled/tentacledTopHook.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/tentacled/tentacled.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "near-black slime, streaky violet and acid-green highlights, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly two thick black slime tentacles hanging down from the top border, one bending into a big hook, the other twisting into a loose loop, both reaching about two thirds of the way down, with a few heavy strands of slime stretched between them that stay attached to the tentacles, no falling drops; both tentacles start AT the very top border and are cut off only by it, no third tentacle, no stump or flat cut anywhere else",
+		"note": "Seed 42 drew a third tentacle starting with a flat cut below the top border; seed 7 with the stricter subject fixed it."
+	}
+}

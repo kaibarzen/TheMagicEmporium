@@ -83,3 +83,18 @@ export const GildedModerate: Story = {
 export const GildedLoud: Story = {
 	args: { item: themedWeaponFixture("TME.GILDED_LOUD", Rarity.Legendary) },
 };
+
+/** Tentacled, quiet (common): always a new name; tentacles at the bottom, at the top and the tentacle art are each only a chance. */
+export const TentacledQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.TENTACLED_QUIET", Rarity.Common) },
+};
+
+/** Tentacled, moderate (rare): always tentacles at the bottom; good chances for the tentacle art, tentacles at the top and black smoke. */
+export const TentacledModerate: Story = {
+	args: { item: themedWeaponFixture("TME.TENTACLED_MODERATE", Rarity.Rare) },
+};
+
+/** Tentacled, loud (legendary): everything at once: wobbling tentacle art, tentacles at top and bottom, black embers and smoke. */
+export const TentacledLoud: Story = {
+	args: { item: themedWeaponFixture("TME.TENTACLED_LOUD", Rarity.Legendary) },
+};

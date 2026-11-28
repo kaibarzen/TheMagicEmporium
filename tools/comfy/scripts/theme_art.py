@@ -1,0 +1,219 @@
+"""Generate theme art (backgrounds and top/bottom edges) with ComfyUI.
+
+Each image's prompt lives in tools/comfy/themes/theme-art.json, keyed by its
+file name without the extension:
+
+    "tentacledAbyss": {
+        "file": "apps/core/public/backgrounds/themes/tentacled/tentacledAbyss.jpg",
+        "workflow": "armor-background",   # a 2:3 background, no cutout
+        "aspect": "2:3",
+        "seed": 42,
+        "description": "...",             # the prompt's "Description:" line
+        "palette": "..."                  # the prompt's colour palette line
+    }
+    "tentacledBottom.9x16": {
+        "file": "apps/core/public/backgrounds/themes/tentacled/tentacledBottom.9x16.png",
+        "workflow": "background-edge",    # an edge, saved as its transparent cutout
+        "edge": "bottom",
+        "aspect": "9:16",
+        "resolution": "1K",
+        "seed": 42,
+        "subject": "...",                 # the prompt's "Subject:" line
+        "palette": "...",
+        "detail": null,                   # MODERATE-detail sentence, or null for the LOW-detail base prompt
+        "styleReference": "apps/...",     # optional: paint in the brushwork of this image, usually the theme's background
+        "style": "...",                   # optional: sentence added after the LOW-detail style block
+        "crop": {"height": 1236}          # optional: keep only the top N pixels of the result
+    }
+
+styleReference replaces the two item icon references of background-edge with
+the given image, keeping rough-brush.jpg as the second reference, so an edge
+matches the art it sits on instead of the item icons.
+
+Usage (from the repo root, ComfyUI running on 127.0.0.1:8188):
+
+    python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16
+    python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16 --seed 7
+
+It overwrites the entry's file, backs up the previous one and keeps the raw
+painting in tools/comfy/out/theme-art/. Every run spends partner credits
+(Nano Banana, plus Recraft for edges).
+"""
+
+import argparse
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+from PIL import Image
+
+REPO = Path(__file__).resolve().parents[3]
+COMFY_DIR = REPO / "tools/comfy"
+OUT = COMFY_DIR / "out"
+PROMPTS = COMFY_DIR / "themes/theme-art.json"
+COMFY = os.environ.get("COMFY_BIN") or shutil.which("comfy") or str(Path.home() / ".local/share/uv/tools/comfy-mcp/bin/comfy")
+SERVER = "http://127.0.0.1:8188"
+
+ROUGH_BRUSH = COMFY_DIR / "styles/rough-brush.jpg"
+ICON_REFS = {
+    "1": ROUGH_BRUSH,
+    "2": REPO / "apps/core/public/icons/melee/martial/warhammer.jpg",
+    "3": REPO / "apps/core/public/icons/melee/martial/greatsword.jpg",
+}
+LOW_DETAIL = (
+    "Keep detail LOW: big simple shapes and flat planes of colour, blocked in with a few confident strokes. "
+    "Suggest surface details such as suckers, scales, cracks or veins with a handful of broken strokes instead of "
+    "drawing every one. Edges may be rough and painterly. No polished rendering, no fine linework, no smooth gradients."
+)
+MODERATE_DETAIL = (
+    "Keep detail MODERATE, only a little above a quick sketch: big simple shapes and broad planes of colour, blocked "
+    "in with confident strokes, plus a simple light side and shadow side to give the form some volume. {detail} Most "
+    "of the surface stays flat, loose brushwork. Edges may be rough and painterly. No polished rendering, no fine "
+    "linework, no smooth gradients, no texture covering the whole surface."
+)
+
+
+def upload(path: Path) -> str:
+    name = "tme_ref_" + path.name
+    subprocess.run(
+        ["curl", "-sf", "-F", f"image=@{path};filename={name}", "-F", "overwrite=true", f"{SERVER}/upload/image"],
+        check=True,
+        capture_output=True,
+    )
+    return name
+
+
+def replace_line(prompt: str, prefix: str, value: str) -> str:
+    lines = prompt.split("\n")
+    hits = [i for i, line in enumerate(lines) if line.startswith(prefix)]
+    if len(hits) != 1:
+        sys.exit(f"Expected exactly one line starting with {prefix!r} in the workflow prompt")
+    lines[hits[0]] = f"{prefix} {value}"
+    return "\n".join(lines)
+
+
+def replace_sentence(prompt: str, old: str, new: str) -> str:
+    if prompt.count(old) != 1:
+        sys.exit("The workflow's LOW-detail sentences changed; update LOW_DETAIL in theme_art.py")
+    return prompt.replace(old, new)
+
+
+def edge_workflow(key: str, entry: dict, seed: int) -> dict:
+    wf = json.loads((COMFY_DIR / "workflows/background-edge.api.json").read_text())
+    if entry.get("styleReference"):
+        refs = {"1": REPO / entry["styleReference"], "2": ROUGH_BRUSH}
+        del wf["3"]
+        del wf["4"]["inputs"]["model.images.image_3"]
+    else:
+        refs = ICON_REFS
+    for node, ref in refs.items():
+        wf[node]["inputs"]["image"] = upload(ref)
+
+    prompt = wf["4"]["inputs"]["prompt"]
+    prompt = replace_line(prompt, "Edge:", entry["edge"])
+    prompt = replace_line(prompt, "Subject:", entry["subject"])
+    prompt = replace_line(prompt, "Use following color palette:", entry["palette"])
+    detail = LOW_DETAIL if entry.get("detail") is None else MODERATE_DETAIL.format(detail=entry["detail"])
+    if entry.get("style"):
+        detail = f"{detail} {entry['style']}"
+    prompt = replace_sentence(prompt, LOW_DETAIL, detail)
+
+    wf["4"]["inputs"].update({
+        "prompt": prompt,
+        "seed": seed,
+        "model.aspect_ratio": entry["aspect"],
+        "model.resolution": entry["resolution"],
+    })
+    wf["5"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}"
+    wf["7"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}_cutout"
+    return wf
+
+
+def background_workflow(key: str, entry: dict, seed: int) -> dict:
+    wf = json.loads((COMFY_DIR / "workflows/armor-background.api.json").read_text())
+    wf["2"]["inputs"]["image"] = upload(ROUGH_BRUSH)
+    prompt = wf["4"]["inputs"]["prompt"]
+    prompt = replace_line(prompt, "Description:", entry["description"])
+    prompt = replace_line(prompt, "Use following color palette:", entry["palette"])
+    wf["4"]["inputs"].update({"prompt": prompt, "seed": seed, "model.aspect_ratio": entry["aspect"]})
+    wf["5"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}"
+    return wf
+
+
+def run(wf: dict, key: str) -> dict:
+    path = OUT / "workflows" / f"theme-art_{key}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(wf, indent=2))
+    # --where local: with a stored API key comfy-cli otherwise routes the run to Comfy Cloud.
+    proc = subprocess.run(
+        [COMFY, "run", "--workflow", str(path), "--where", "local", "--wait", "--allow-spend",
+         "--no-notify", "--no-watch", "--timeout", "600", "--json"],
+        capture_output=True,
+        text=True,
+    )
+    envelopes = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{") and '"envelope"' in line]
+    if not envelopes:
+        sys.exit(f"comfy run produced no result:\n{proc.stdout}\n{proc.stderr}")
+    env = envelopes[-1]
+    if not env["ok"]:
+        sys.exit(f"comfy run failed: {env['error']['message']}\n{env['error'].get('hint', '')}")
+    return env["data"]["outputs_by_node"]
+
+
+def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
+    raw = OUT / "theme-art" / f"{key}.png"
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.write_bytes(painted)
+
+    target = REPO / entry["file"]
+    if target.exists():
+        backup = OUT / "backups" / time.strftime("%Y%m%d-%H%M%S") / target.relative_to(REPO)
+        backup.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(target, backup)
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    image = Image.open(io.BytesIO(final))
+    if "crop" in entry:
+        image = image.crop((0, 0, image.width, entry["crop"]["height"]))
+    if target.suffix == ".jpg":
+        image.convert("RGB").save(target, quality=90)
+    else:
+        image.save(target, optimize=True)
+    return target
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("key", help="entry in theme-art.json, e.g. tentacledBottom.9x16")
+    parser.add_argument("--seed", type=int, help="override the seed from theme-art.json")
+    args = parser.parse_args()
+
+    entries = json.loads(PROMPTS.read_text())
+    entry = entries.get(args.key)
+    if entry is None:
+        sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
+    seed = args.seed or entry["seed"]
+
+    if entry["workflow"] == "background-edge":
+        outputs = run(edge_workflow(args.key, entry, seed), args.key)
+        painted = urllib.request.urlopen(outputs["5"][0]).read()
+        final = urllib.request.urlopen(outputs["7"][0]).read()
+    elif entry["workflow"] == "armor-background":
+        outputs = run(background_workflow(args.key, entry, seed), args.key)
+        painted = urllib.request.urlopen(outputs["5"][0]).read()
+        final = painted
+    else:
+        sys.exit(f"Unknown workflow {entry['workflow']!r} for {args.key!r}")
+
+    target = save(entry, args.key, painted, final)
+    print(f"ok: {target.relative_to(REPO)} (seed {seed}); raw painting in {(OUT / 'theme-art').relative_to(REPO)}/")
+
+
+if __name__ == "__main__":
+    main()

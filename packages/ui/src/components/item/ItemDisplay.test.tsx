@@ -415,6 +415,20 @@ describe("ItemDisplay", () => {
 		expect(view.container.querySelector("[data-blur]")).toBeNull();
 	});
 
+	it("dims edge images on a card without background art", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { background: { bottom: { image: "art/rubble.png" } } };
+
+		// ACT
+		const view = render(<ItemDisplay item={item} hideFrame />);
+
+		// ASSERT
+		const edge = view.container.querySelector('[data-edge="BOTTOM"]');
+		const layers = Array.from(edge?.parentElement?.children ?? []);
+		expect(layers.indexOf(edge as Element)).toBe(layers.length - 2);
+	});
+
 	it("follows the pointer for a parallax background on a card that does not tilt", () => {
 		// ARRANGE
 		const item = new AbstractItem();

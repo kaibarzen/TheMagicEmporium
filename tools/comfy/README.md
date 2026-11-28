@@ -9,7 +9,9 @@ tools/comfy/
 ├── workflows/   ComfyUI workflows (*.api.json)
 ├── styles/      style reference images, uploaded to ComfyUI's input folder
 ├── icons/       clean source icons, their render scripts, and item-icons.json (every item icon's prompt)
-├── scripts/     item_icon.py: generate or repaint an item icon and its cutout in one command
+├── themes/      theme-art.json (every theme background's and edge's prompt)
+├── scripts/     item_icon.py: generate or repaint an item icon and its cutout in one command;
+│               theme_art.py: generate a theme background or edge from theme-art.json
 └── out/         script output: previews, backups, filled-in workflows (git-ignored)
 ```
 
@@ -71,7 +73,59 @@ Use following color palette: deep violet and magenta skin, pale pink suckers, a 
 
 Every example edge's prompt lines are kept in [`edges/background-edges.json`](edges/background-edges.json), keyed by its file name next to the stories: `edge`, `aspect`, `resolution`, `seed`, `subject`, `palette`, and `detail`, the subject-specific sentence of the moderate-detail block below (`null` for the base, low-detail prompt). A `postprocess` note records any manual fix made after generation. A `composition` field replaces the prompt's whole `Composition:` paragraph, for subjects that aren't one shape growing from the edge (the eyes swarm: densest along the edge, thinning out, every eye a bold solid shape so Recraft keeps it).
 
+#### Theme art
+
+Theme art (the backgrounds and edges a theme in `tme.themes.json` points at) lives in `apps/core/public/backgrounds/themes/<family>/`. Every image's prompt is kept in [`themes/theme-art.json`](themes/theme-art.json), keyed by file name, with the `file` it is saved to and the `workflow` that makes it. [`scripts/theme_art.py`](scripts/theme_art.py) runs one entry and writes its file, backing up the old one:
+
+```sh
+python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16            # rerun from theme-art.json
+python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16 --seed 7   # same prompt, new variation
+```
+
+Backgrounds (`armor-background`) use the `description`, `palette` and `aspect` (2:3, the size of the other backgrounds) lines. Edges (`background-edge`) use the same fields as `background-edges.json`, plus:
+
+- **`styleReference`**: paint the edge in the brushwork of this image, normally the theme's own background. It replaces the two item icon references (rough-brush.jpg stays as the second one). Always set it for theme edges: with the item icons as references, edges come out as clean outlined stickers that don't match the loose background art behind them.
+- **`style`**: a sentence added after the LOW-detail style block. The Tentacled edges ask to match the first reference's brushwork and to draw no outline, letting the shape's edge break up into dry-brush strokes while the body stays opaque for the cutout.
+- **`crop`**: `{"height": N}` keeps only the top N pixels, to cut away a solid band the subject grew out of (see below).
+
+Keep theme edges at LOW detail (`detail: null`) even at 9:16: the background art they sit on is rough too.
+
 Rock-like subjects (crystals, ice) tend to grow out of a solid mound or band along the edge, which looks bad on the card. Crop it off so the shards run straight off the border, or add "no ground, no mound, no base" to the subject.
+
+##### Recipe for theme art
+
+This is what produced the Tentacled set; start new themes from its entries in `theme-art.json`.
+
+**Order.** Generate one background first and review it, then point every edge's `styleReference` at it. The background is the style anchor, so a weak background means weak edges.
+
+**Background `description`.** One concrete scene seen close up, with the subject pushed to the top and/or bottom and the middle left as "mostly dark open space": the card's modifier text sits there. Tentacled: "A dark abyss seen close up, where a writhing mass of black slime tentacles coils upward from the bottom and wraps around the hilt of a lone sword in the centre, its grip swallowed by the tentacles; the upper half stays mostly dark open space".
+
+**`palette`.** Name the subject's colour, its highlight colours and the background's colour. A dark subject needs coloured highlights to read on the dark card: "near-black slime, streaky violet and acid-green highlights, deep indigo shadows". Ask for *streaky* highlights, not *glossy* ones: "glossy" turns into smooth, cartoon shine.
+
+**Edge `subject`.** One or two big shapes, described by their silhouette and how they move ("twisted tightly around each other like the wrapped grip of a giant weapon, then splitting apart in the upper half and curling outward into loose hooks"), followed by guards against what Recraft can't cut out:
+
+- "… in heavy strands that stay attached, no loose drops": anything dripping or stretching must stay connected to the subject
+- for top edges: "start AT the very top border and are cut off only by it, no stump or flat cut anywhere else". Without it, a tentacle can start from a flat cut in mid-air
+- say "exactly two" when the count matters; the model likes to add a third
+
+**Edge `style`.** Use the Tentacled sentence as is:
+
+```
+Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.
+```
+
+Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a fat rounded bulge" in the subject or detail pull the result back towards clean sticker art.
+
+**Review every result before the next run**, then retry right away with a new seed (and a guard in the subject) if it shows one of these:
+
+| Flaw | Fix |
+| --- | --- |
+| A part starts from a flat cut away from its border (a stump) | New seed; add the "start AT the border" guard |
+| A solid band or puddle along its own border | Measure where the band starts and set `crop` (Tentacled bottom: `{"height": 1236}`) |
+| A dark outline around the shape, smooth gloss, neat round details | Missing `styleReference`, or gloss words in the prompt |
+| Small floating drops, specks or strands | Fine if few; Recraft drops most. Add "no loose drops" if they're big |
+
+Judge edges on the art they'll sit on, not on white: paste the cutout over the theme's background (or check it in the story) before accepting it.
 
 #### Aspect ratio
 
@@ -87,7 +141,7 @@ Don't use **1:8**: the subject turns into a thin, unusable sliver.
 
 #### More detail for large edges
 
-The base prompt keeps detail LOW, which suits 1:1 but looks a bit too rough on 9:16 and 1:4. For those, replace the prompt's `Keep detail LOW: … no smooth gradients.` sentences with this (the 9:16 and 1:4 tentacle examples use it, seeds 7 and 42):
+The base prompt keeps detail LOW, which suits 1:1 but looks a bit too rough on 9:16 and 1:4 for the example edges. (Theme edges are the exception: they stay LOW to match their rough background, see [Recipe for theme art](#recipe-for-theme-art).) For those, replace the prompt's `Keep detail LOW: … no smooth gradients.` sentences with this (the 9:16 and 1:4 tentacle examples use it, seeds 7 and 42):
 
 ```
 Keep detail MODERATE, only a little above a quick sketch: big simple shapes and broad planes of colour, blocked in with confident strokes, plus a simple light side and shadow side to give the form some volume. Paint the suckers as simple rings with a dark centre, a few strokes each, and hint at a couple of skin folds with single strokes. Most of the surface stays flat, loose brushwork. Edges may be rough and painterly. No polished rendering, no fine linework, no smooth gradients, no texture covering the whole surface.

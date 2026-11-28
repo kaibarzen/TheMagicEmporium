@@ -186,7 +186,8 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 		const blur = appearance.background.blur;
 
 		// The edges sit in front of the art but under the filter, so they take
-		// the same dimming; as siblings of the art they stay put while it moves
+		// the same dimming, with or without art behind them; as siblings of the
+		// art they stay put while it moves
 		return (
 			<div className={styles.background} data-blur={bg ? blur : undefined}>
 				{bg && backgroundArt(blur, bg, props.item.name)}
@@ -200,7 +201,7 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 						blur={bottom.blur}
 					/>
 				)}
-				{bg && <div className={styles.backgroundFilter} />}
+				<div className={styles.backgroundFilter} />
 			</div>
 		);
 	}, [appearance.background, top, bottom, props.item.name]);
