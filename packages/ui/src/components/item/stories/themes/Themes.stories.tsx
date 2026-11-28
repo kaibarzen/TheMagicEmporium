@@ -115,3 +115,18 @@ export const ForestWispsLoud: Story = {
 		item: themedWeaponFixture("TME.FOREST_WISPS_LOUD", Rarity.Legendary),
 	},
 };
+
+/** Witchfire, quiet (common): always a new name; a stake or flames at the bottom, burning ropes or a beam at the top and the pyre art are each only a chance. */
+export const WitchfireQuiet: Story = {
+	args: { item: themedWeaponFixture("TME.WITCHFIRE_QUIET", Rarity.Common) },
+};
+
+/** Witchfire, moderate (rare): always a stake or flames at the bottom; good chances for the pyre art, burning ropes or a beam at the top and black smoke. */
+export const WitchfireModerate: Story = {
+	args: { item: themedWeaponFixture("TME.WITCHFIRE_MODERATE", Rarity.Rare) },
+};
+
+/** Witchfire, loud (legendary): everything at once: wobbling pyre art, edges at top and bottom, fire embers, black smoke and a strong tilt. */
+export const WitchfireLoud: Story = {
+	args: { item: themedWeaponFixture("TME.WITCHFIRE_LOUD", Rarity.Legendary) },
+};

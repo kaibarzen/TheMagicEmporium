@@ -599,6 +599,176 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.WITCHFIRE_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"]
+			},
+			"name": [
+				"{rarity} Scorched {base}",
+				"{rarity} Charred {base}",
+				"{rarity} Soot-Stained {base}",
+				"{rarity} Smouldering {base}",
+				"{rarity} Pyre-Touched {base}",
+				"{rarity} Ash-Marked {base}",
+				"{rarity} {adjective} {base} of the Stake",
+				"{rarity} {adjective} {base} of Embers"
+			],
+			"description": [
+				"Soot comes off on every hand that holds it, however often it is scrubbed.",
+				"It smells of woodsmoke and pitch, most strongly at dusk.",
+				"It is always warm, like a hearthstone the morning after a fire.",
+				"A charred knot of rope is tied around it. It can only be cut, never untied, and it is back by morning.",
+				"A faint violet sigil shows on it in firelight and fades again in the dark.",
+				"It was raked out of the ashes of a pyre. Flakes of ash still drift off it when it moves.",
+				"It was found at the foot of a burned stake. Rain hisses where it lands on it.",
+				"Candle flames lean toward it whenever it is near.",
+				"Faint scorch marks spread over it in the shape of slender fingers.",
+				null
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/witchfire/witchfire.jpg",
+						"{backgroundPath}/themes/witchfire/witchfireAshes.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png",
+							"NONE",
+							"NONE",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png",
+							"NONE"
+						]
+					}
+				}
+			}
+		},
+		{
+			"identifier": "TME.WITCHFIRE_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"]
+			},
+			"name": [
+				"{rarity} Smouldering {base}",
+				"{rarity} Pyre-Touched {base}",
+				"{rarity} Witchfire {base}",
+				"{rarity} Hexburnt {base}",
+				"{rarity} Sigil-Seared {base}",
+				"{rarity} Pyre-Bound {base}",
+				"{rarity} {adjective} {base} of the Pyre",
+				"{rarity} {adjective} {base} of the Burned",
+				"{rarity} {adjective} {base} of Embers"
+			],
+			"description": [
+				"Violet sigils are burned into it in a hand nobody can read. They glow whenever its owner is afraid.",
+				"Ash from a witch's pyre is worked into it. On cold nights it is warm enough to sleep beside.",
+				"It burned at the stake along with the mage who carried it. The fire never touched it.",
+				"Embers smoulder deep inside it and never quite go out. Blow on it and they brighten.",
+				"It hums a low chant in a voice like crackling wood.",
+				"The rope from a witch's stake is wound around it. It tightens whenever a crowd starts to shout.",
+				"Smoke curls out of it in still air and always drifts toward the nearest temple.",
+				"Every torch in the room gutters when it is brought in, then flares up hotter than before.",
+				"It was raked from the ashes of a coven's pyre. The ash on it still whispers about the ones who lit the fire.",
+				"Small, slender fingerprints of soot appear on it overnight, as if someone held it in the dark."
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/witchfire/witchfire.jpg",
+						"{backgroundPath}/themes/witchfire/witchfireAshes.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png",
+							"NONE",
+							"NONE"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"smoke": ["BLACK", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.WITCHFIRE_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Witchfire {base}",
+				"{rarity} Hexburnt {base}",
+				"{rarity} Pyre-Born {base}",
+				"{rarity} Unburnt {base}",
+				"{rarity} Ash-Wreathed {base}",
+				"{rarity} {adjective} {base} of the Burned Coven",
+				"{rarity} {adjective} {base} of the Last Pyre",
+				"{rarity} {adjective} {base} of a Hundred Pyres",
+				"{rarity} {adjective} {base} of the Unquenched"
+			],
+			"description": [
+				"The fire that burned its makers never went out. It smoulders inside, waiting for the ones who lit it.",
+				"A whole coven burned on one pyre, and their ashes were pressed into it. Sometimes it speaks in all their voices at once.",
+				"Flames crawl over it without burning it. They take the shapes of hands, reaching out.",
+				"Violet sigils blaze across it and rewrite themselves every night into a curse nobody has read to the end.",
+				"Ash falls from it like snow, endlessly, and never piles up.",
+				"Screams crackle out of it like wood in a fire. They stop the moment anyone listens closely.",
+				"Whoever carries it smells smoke in every crowd and hears a far-off chant whenever a torch is lit.",
+				"It was pulled from the last pyre of a witch hunt. The hunters' village burned the night after.",
+				"A length of rope from a witch's stake hangs from it, burning at the frayed end. It never gets any shorter."
+			],
+			"appearance": {
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/witchfire/witchfire.jpg",
+						"{backgroundPath}/themes/witchfire/witchfireAshes.jpg"
+					],
+					"blur": ["WOBBLE", "WOBBLE", "PARTIAL"],
+					"top": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireTop.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireTopBeam.9x16.png"
+						]
+					},
+					"bottom": {
+						"image": [
+							"{backgroundPath}/themes/witchfire/witchfireBottom.9x16.png",
+							"{backgroundPath}/themes/witchfire/witchfireBottomFlames.9x16.png"
+						]
+					}
+				},
+				"effects": {
+					"embers": ["FIRE", "BRIGHT"],
+					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

@@ -140,6 +140,7 @@ Before writing, decide what each strength shows. It escalates, the same way the 
 |---|---|---|---|
 | Tentacled | Only the grip is flesh, and it barely moves | The flesh is winning over the metal | More creature than weapon, and the rest of the creature wants it back |
 | Forest Wisps | The forest has started reclaiming it: moss, roots, one faint light | Wisps live in it, and they were once lost travelers | Fey-haunted, and the whole forest reaches for it |
+| Witchfire | Soot, warmth and the smell of a pyre, one faint sigil | The ash and sigils of burned witches and mages are in it, and they still stir | The fire never went out, and the burned want the ones who lit it |
 
 Pick two or three directions for the family first, write a sample line for each, and choose the arc from those. Mixing two directions often works best: Forest Wisps combines "reclaimed by the forest" with "lost souls".
 
@@ -149,7 +150,7 @@ Pick two or three directions for the family first, write a sample line for each,
 - **Every line is different.** Vary the material and the opening words. Ten lines that all start with "The grip is..." read like one line said ten times.
 - **No names.** People stay unnamed and in the background ("a traveler", "a lost child"). A named person or place fits only one item.
 - **Flavor, not rules.** The behavior may have a mild feel ("has to be pried loose, sucker by sucker") but nothing quantifiable and nothing that affects anyone besides the item and its wielder.
-- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore. Keep each family's tone distinct, so two themes never read alike.
+- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt. Keep each family's tone distinct, so two themes never read alike.
 
 Pool size: nine or ten lines per strength. QUIET adds one `null`, so now and then a common item has no description.
 
@@ -181,6 +182,7 @@ The built-in families. The placeholder families are disabled (`weight: 0`) until
 | `GILDED`       |   ✓   |    ✓     |  ✓   | disabled |
 | `TENTACLED`    |   ✓   |    ✓     |  ✓   | active   |
 | `FOREST_WISPS` |   ✓   |    ✓     |  ✓   | active   |
+| `WITCHFIRE`    |   ✓   |    ✓     |  ✓   | active   |
 
 ### Theme Art
 
@@ -190,7 +192,7 @@ Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` an
 "bottom": { "image": ["{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png"] }
 ```
 
-The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist.
+The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky).
 
 ### Themes Never Change Colours
 

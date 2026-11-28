@@ -144,5 +144,81 @@
 		"palette": "dark mossy green and blue-black bark, streaky moss-green highlights, wisps glowing pale cyan-teal and soft lime with a white-hot core",
 		"detail": null,
 		"subject": "Exactly one huge gnarled mossy tree branch reaching down from the top border and bending into a big crooked hook, a few thick roots and moss strands dangling from it, with three big glowing wisps resting in the crooks of the branch, every glow solid and attached to the wood; the branch starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, no loose floating lights"
+	},
+	"witchfire": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfire.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A burning witch's pyre at night seen close up from below: a charred wooden stake rises from a heap of burning bundled sticks at the bottom, frayed scorched rope still coiled around the empty stake, great swirling flames curl upward around it like breaking waves with embers drifting, faint violet sigils glow on the blackened wood; the upper half stays mostly dark open space of indigo night sky",
+		"palette": "swirling coral-red, scarlet and hot-pink flames with molten orange cores, charred black wood, deep ultramarine and indigo night sky, a few faint glowing violet sigil lines"
+	},
+	"witchfireAshes": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireAshes.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "The smouldering ground after many pyres at night seen close up: broken charred stakes lean in from both sides, a bed of red-hot coals and ash runs along the bottom with swirling coral flames licking up from it, embers drift upward, curls of smoke with faint violet sigils inside hang down from the top; the middle of the image stays mostly dark open space",
+		"palette": "swirling coral-red, scarlet and hot-pink flames with molten orange cores, charred black wood, deep ultramarine and indigo night sky, a few faint glowing violet sigil lines"
+	},
+	"witchfireBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/witchfire/witchfire.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly one tall charred wooden stake rising from the bottom border, scorched frayed rope wound tightly around its lower half, big swirling tongues of flame curling up around the stake like breaking waves and ending in a few curling flame tips near its top, a few faint violet sigils carved into the blackened wood; every flame stays attached to the stake, no ground, no mound, no heap of logs, no loose sparks",
+		"crop": {
+			"height": 1290
+		},
+		"note": "Cropped to 1290px tall: the subject faded out above the bottom border and looked like it was floating."
+	},
+	"witchfireBottomFlames.9x16": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireBottomFlames.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/witchfire/witchfire.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly three huge tongues of swirling flame rising from the bottom border, of different heights, the tallest reaching about two thirds of the way up, each curling over at its tip into a spiral like a breaking wave, a faint violet sigil glowing inside the tallest flame; no ground, no mound, no logs, no loose sparks",
+		"crop": {
+			"height": 1318
+		},
+		"note": "Cropped to 1318px tall: the subject faded out above the bottom border and looked like it was floating."
+	},
+	"witchfireTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/witchfire/witchfire.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly three lengths of scorched frayed rope hanging down from the top border, of different lengths, the longest reaching about two thirds of the way down, a few charred knots along each rope, each one burning at its frayed lower end with a curling flame attached to the rope; every rope starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, no loose sparks"
+	},
+	"witchfireTopBeam.9x16": {
+		"file": "apps/core/public/backgrounds/themes/witchfire/witchfireTopBeam.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/witchfire/witchfire.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "charred black wood and scorched brown rope, streaky coral-red, scarlet and hot-pink flames with molten orange and white-hot cores, faint glowing violet sigils, deep indigo shadows",
+		"detail": null,
+		"subject": "Exactly one charred wooden crossbeam of a pyre stake reaching down diagonally from the top border, its splintered lower end burning with swirling flames, a loop of scorched rope hanging from it with one burning frayed end; the beam starts AT the very top border and is cut off only by it, no other stump or flat cut anywhere, no loose sparks"
 	}
 }
