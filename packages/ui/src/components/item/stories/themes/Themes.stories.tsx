@@ -309,3 +309,36 @@ export const BloodbathLoud: Story = {
 		),
 	},
 };
+
+/** Hoard, quiet (common): always a new name; a coin heap or dragon claw at the bottom or a hanging amulet at the top, and the hoard art, are each only a chance. */
+export const HoardQuiet: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HOARD_QUIET",
+			Rarity.Common,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Hoard, moderate (rare): always a coin heap or dragon claw at the bottom or a hanging amulet at the top; good chances for the hoard art, a sweeping gleam and mild sparkles. */
+export const HoardModerate: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HOARD_MODERATE",
+			Rarity.Rare,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Hoard, loud (legendary): everything at once: parallax hoard art, an edge at the top or bottom, golden embers, a holo or sweeping gleam, sparkles and a strong tilt. */
+export const HoardLoud: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HOARD_LOUD",
+			Rarity.Legendary,
+			Equipment.Greatsword,
+		),
+	},
+};

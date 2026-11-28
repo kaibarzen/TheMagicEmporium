@@ -482,5 +482,80 @@
 		"palette": "thick oxblood and near-black clotted blood, streaky bright scarlet and crimson wet highlights, a few pale pink glints, deep maroon-black shadows",
 		"subject": "One very thick smear of blood, hugging the borders closely and staying within the outer fifth of the image, soaking in from the top-left corner along the top border, with three fat drips of different lengths hanging off it that stay attached; and one much smaller smear of blood seeping in from the bottom-right corner; darker dried blood under the fresh blood, one bold solid shape each, no splatter, no specks; every smear of blood starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands",
 		"note": "Redone asymmetric (one big shape, one small one); the earlier version was a symmetrical pair."
+	},
+	"hoard": {
+		"file": "apps/core/public/backgrounds/themes/hoard/hoard.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dragon's lair seen close up: a mountain of gold coins heaped along the bottom, a toppled jewelled goblet, a crown and the jewelled hilt of a buried sword sticking out of the gold, coins sliding down its slopes, torchlight glinting off it; the upper half stays mostly dark open cavern space",
+		"palette": "heaps of rich gold and warm amber coins, streaky bright yellow-gold highlights where the torchlight catches, a few deep ruby red and emerald green jewel accents, deep warm brown-black cavern shadows"
+	},
+	"hoardDragon": {
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardDragon.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A sleeping dragon's hoard seen close up: the dragon's huge scaled tail coils over a heap of gold coins along the bottom, its tip resting across a jewelled chest spilling coins, a few thin streams of coins trickling down from piles above at the top; the middle of the image stays mostly dark open space",
+		"palette": "heaps of rich gold and warm amber coins, dark bronze-green dragon scales with streaky gold highlights, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black cavern shadows"
+	},
+	"hoardTopAmulet.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/hoard/hoard.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "rich gold and warm amber coins and metal, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black shadows",
+		"detail": null,
+		"subject": "Exactly two heavy gold chains of big chunky links hanging down from the top border, one long and one much shorter: the long chain reaches about two thirds of the way down and ends in one big gold amulet set with a large ruby, the short chain ends in a small emerald pendant about a third of the way down; both chains start AT the very top border and are cut off only by it, no ceiling, no beam, no bar along the top border, no stump or flat cut anywhere else, no loose coins",
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardTopAmulet.9x16.png"
+	},
+	"hoardBottom.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/hoard/hoard.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "rich gold and warm amber coins and metal, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black shadows",
+		"detail": null,
+		"subject": "Exactly one tall, narrow, lopsided heap of gold coins rising from the bottom border to a peak about two thirds of the way up, a jewelled gold goblet tipped over on its side near the top spilling coins down the slope, a small gold crown leaning against the lower side of the heap; the coins form one solid connected shape; no ground, no floor, no wide band along the border, no loose coins",
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardBottom.9x16.png"
+	},
+	"hoardBottomClaw.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/hoard/hoard.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "dark bronze-green dragon scales with streaky gold highlights, glossless black talons, deep glowing ruby red, rich gold coins with bright yellow-gold highlights, deep warm brown-black shadows",
+		"detail": null,
+		"subject": "Exactly one huge scaled dragon claw reaching straight up out of the bottom border, about two thirds of the way up, its thick curved black talons curled tightly around one big glowing ruby the size of a fist, a short thick stream of gold coins pouring out between the talons and running down the scaled wrist, staying attached; no ground, no mound, no pile along the border, no loose coins",
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardBottomClaw.9x16.png"
+	},
+	"hoardFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardFrame.png",
+		"palette": "rich gold and warm amber coins and metal, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black shadows",
+		"subject": "One very thick heavy gold rope chain of a few big chunky links, hugging the borders closely and staying within the outer fifth of the image, hanging from the top-left corner, sagging along the top border and dangling down the right border to about halfway, ending in one big gold pendant set with a large ruby; and one much smaller pile of a few big gold coins in the bottom-left corner, cut off by the borders; one bold solid shape each, no small coins scattered, no specks; every chain and pile starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
+	},
+	"hoardFrameCoins": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/hoard/hoardFrameCoins.png",
+		"palette": "rich gold and warm amber coins and metal, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black shadows",
+		"subject": "One thick, dense cascade of gold coins, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, pouring in from the top-right corner and running down along the right border to about two thirds of the way down, one connected solid stream of big overlapping coins; and one much smaller jewelled gold goblet tipped over in the bottom-left corner, cut off by the borders, a few big coins spilling from it; no loose coins, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
 	}
 }

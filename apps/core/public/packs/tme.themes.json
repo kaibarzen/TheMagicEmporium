@@ -1210,6 +1210,203 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.HOARD_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Gilt {base}",
+				"{rarity} Gold-Flecked {base}",
+				"{rarity} Coin-Crusted {base}",
+				"{rarity} Glittering {base}",
+				"{rarity} Gold-Leafed {base}",
+				"{rarity} Hoarded {base}",
+				"{rarity} {adjective} {base} of the Coin Heap",
+				"{rarity} {adjective} {base} of Buried Gold"
+			],
+			"description": [
+				"Flecks of real gold leaf cling to it. Rub them off and they are back by morning.",
+				"One old gold coin has fused to it, stamped with a face nobody recognises.",
+				"It smells of cold metal and old coins, like the inside of a moneylender's chest.",
+				"It glints like a heap of treasure whenever a candle is lit nearby.",
+				"It was dug out from under a pile of coins in a collapsed cave. Gold dust still sifts out of it when it is shaken.",
+				"Magpies and crows follow its owner for miles, eyeing it.",
+				"It jingles faintly when carried, like a purse that is never empty.",
+				"It was found at the bottom of a looted treasure chest. It still smells faintly of smoke and old gold.",
+				"Whoever carries it catches themselves counting coins in their sleep.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/hoard/hoardFrame.png",
+						"{backgroundPath}/themes/hoard/hoardFrameCoins.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/hoard/hoard.jpg",
+						"{backgroundPath}/themes/hoard/hoardDragon.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/hoard/hoardTopAmulet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottomClaw.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.HOARD_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Hoarded {base}",
+				"{rarity} Gilded {base}",
+				"{rarity} Dragon-Kept {base}",
+				"{rarity} Gold-Encrusted {base}",
+				"{rarity} Treasure-Laden {base}",
+				"{rarity} Wyrm-Hoarded {base}",
+				"{rarity} {adjective} {base} of the Wyrm's Bed",
+				"{rarity} {adjective} {base} of the Golden Heap",
+				"{rarity} {adjective} {base} of Stolen Crowns"
+			],
+			"description": [
+				"It lay for a century in a dragon's hoard. Gold has crept over it like moss, and fresh coins keep budding out of it.",
+				"Coins stick to it like burrs. Set it on a table and loose change slides toward it.",
+				"It is always warm, like something that has slept under a dragon's belly.",
+				"Rubies and emeralds bead up on it like dew and turn to worthless glass at sunrise.",
+				"Strangers stare at it a moment too long and offer far more than it is worth.",
+				"It was pried from a dragon's bed of gold. Great claw marks still run across it.",
+				"A trickle of gold dust runs out of it whenever it is turned over, and it never runs dry.",
+				"It hums with a low, greedy warmth whenever gold is near.",
+				"It was buried with a king's treasure. A few gold coins turn up wherever it rests overnight.",
+				"Its owner wakes some nights clutching it, sure that someone just tried to take it."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/hoard/hoardFrame.png",
+						"{backgroundPath}/themes/hoard/hoardFrameCoins.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/hoard/hoard.jpg",
+						"{backgroundPath}/themes/hoard/hoardDragon.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/hoard/hoardTopAmulet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottomClaw.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.HOARD_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Dragon-Hoarded {base}",
+				"{rarity} Wyrmgold {base}",
+				"{rarity} Gold-Drowned {base}",
+				"{rarity} Dragon-Kept {base}",
+				"{rarity} Hoard-Born {base}",
+				"{rarity} {adjective} {base} of the Wyrm's Bed",
+				"{rarity} {adjective} {base} of the Dragon's Greed",
+				"{rarity} {adjective} {base} of a Thousand Crowns",
+				"{rarity} {adjective} {base} of the Sleeping Wyrm"
+			],
+			"description": [
+				"Small gold scales have started to grow over it. They are warm, and they flex when it is touched.",
+				"It was the favourite piece of a dragon's hoard. Far away, something huge has woken and is searching for it.",
+				"Coins pour from it in a slow, steady trickle and pile up wherever it rests.",
+				"Its owner hears a slow, enormous heartbeat at night, coming from somewhere deep underground.",
+				"It smells of brimstone and hot gold, and the air around it shimmers like a dragon's breath.",
+				"It fell from a dragon's claws in flight. The talon marks on it still glow red at night.",
+				"Gold creeps over everything its owner carries, a little more each night.",
+				"Its owner's eyes have begun to turn gold, and they count every coin in a room without meaning to.",
+				"The shadow of great wings passes over it in broad daylight, though the sky is empty."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/hoard/hoardFrame.png",
+						"{backgroundPath}/themes/hoard/hoardFrameCoins.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/hoard/hoard.jpg",
+						"{backgroundPath}/themes/hoard/hoardDragon.jpg"
+					],
+					"blur": ["PARALLAX", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/hoard/hoardTopAmulet.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/hoard/hoardBottomClaw.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["GOLDEN"],
+					"gleam": ["HOLO", "SWEEP"],
+					"sparkles": ["MEDIUM", "MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }
