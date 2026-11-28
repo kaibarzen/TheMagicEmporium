@@ -22,6 +22,8 @@ const meta = {
 				rarity={props.rarity}
 				base={props.base}
 				currency={props.currency}
+				description={props.description}
+				lore={props.lore}
 			/>
 		</div>
 	),
@@ -87,5 +89,39 @@ export const Legendary: Story = {
 		rarity: Rarity.Legendary,
 		base: Equipment.Greatsword,
 		currency: 50000,
+	},
+};
+
+/** A short description between the divider and the base and price. */
+export const WithDescription: Story = {
+	args: {
+		name: "Stormcaller Bow",
+		rarity: Rarity.Rare,
+		base: Equipment.Longbow,
+		currency: 500,
+		description: "The string thrums before every storm.",
+	},
+};
+
+/** Lore on a plate that closes the header. */
+export const WithLore: Story = {
+	args: {
+		name: "Dawnbreaker",
+		rarity: Rarity.Legendary,
+		base: Equipment.Greatsword,
+		currency: 50000,
+		lore: "Forged on the first morning after the long night, it has never once been sheathed in darkness.",
+	},
+};
+
+/** Both a description and lore. */
+export const WithDescriptionAndLore: Story = {
+	args: {
+		name: "Dawnbreaker",
+		rarity: Rarity.Legendary,
+		base: Equipment.Greatsword,
+		currency: 50000,
+		description: "A gilded blade that hums softly when drawn.",
+		lore: "Forged on the first morning after the long night, it has never once been sheathed in darkness.",
 	},
 };

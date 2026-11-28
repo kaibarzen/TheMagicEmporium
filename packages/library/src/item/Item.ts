@@ -142,6 +142,8 @@ export class Item {
 					base: this.abstractItem.base,
 					appearance: this.abstractItem.appearance,
 					theme: this.abstractItem.theme,
+					description: this.abstractItem.description,
+					lore: this.abstractItem.lore,
 					primary: this.exportModifiers(this.abstractItem.primary),
 					secondary: this.exportModifiers(this.abstractItem.secondary),
 					tertiary: this.exportModifiers(this.abstractItem.tertiary),

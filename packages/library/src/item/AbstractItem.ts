@@ -33,6 +33,18 @@ export class AbstractItem {
 	/** Identifier of the theme the forge rolled, or null for none */
 	public theme: string | null = null;
 
+	/**
+	 * The item's properties, shown under its name, or null for none. Can be
+	 * shared by many items; see documentation/ItemText.md
+	 */
+	public description: string | null = null;
+
+	/**
+	 * The story of this one item, shown on a plate below the header, or null
+	 * for none. Only for custom or unique items; see documentation/ItemText.md
+	 */
+	public lore: string | null = null;
+
 	public primary: AppliedModifier[] = [];
 	public secondary: AppliedModifier[] = [];
 	public tertiary: AppliedModifier[] = [];
@@ -60,6 +72,8 @@ export class AbstractItem {
 		item.name = document.name;
 		item.appearance = data.appearance ?? {};
 		item.theme = data.theme ?? null;
+		item.description = data.description ?? null;
+		item.lore = data.lore ?? null;
 		item.rarity = document.system.rarity as Rarity;
 
 		if (document.system.price.denomination === "gp") {

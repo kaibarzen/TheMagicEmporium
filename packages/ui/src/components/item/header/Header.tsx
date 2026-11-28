@@ -16,6 +16,10 @@ export interface HeaderProps {
 	rarity: Rarity;
 	base: Equipment;
 	currency: number;
+	/** Short line about the item, set between the divider and the base and price */
+	description?: string | null;
+	/** The item's backstory, set on a plate that closes the header */
+	lore?: string | null;
 	/** Overrides the rarity's accent and metal */
 	colors?: CardColors;
 }
@@ -197,6 +201,10 @@ export const Header = (props: HeaderProps): ReactElement => {
 
 			<Divider count={RARITY_RANK[props.rarity]} fill={color} />
 
+			{props.description && (
+				<p className={styles.description}>{props.description}</p>
+			)}
+
 			<div className={styles.meta}>
 				<span className={styles.metaText}>
 					{equipmentDetails[props.base].title}
@@ -233,6 +241,8 @@ export const Header = (props: HeaderProps): ReactElement => {
 					</span>
 				</span>
 			</div>
+
+			{props.lore && <p className={styles.lore}>{props.lore}</p>}
 		</div>
 	);
 };

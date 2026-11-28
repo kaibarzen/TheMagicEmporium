@@ -108,6 +108,48 @@
 	animation: sweep 4.5s ease-in-out infinite;
 }
 
+/* Short line about the item, read together with the base and price below it */
+.description {
+	margin: 0;
+	max-width: 340px;
+	font-family: "Cormorant Garamond", serif;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 15px;
+	line-height: 1.35;
+	text-wrap: balance;
+	color: #d8cfba;
+}
+
+/* The item's backstory on a dim band that closes the header, edged in the card's metal */
+.lore {
+	align-self: stretch;
+	margin: 6px 0 0;
+	padding: 10px 22px;
+	font-family: "Cormorant Garamond", serif;
+	font-style: italic;
+	font-weight: 500;
+	font-size: 14.5px;
+	line-height: 1.4;
+	text-wrap: balance;
+	color: var(--metal-text);
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(5, 7, 20, 0.55) 20%,
+		rgba(5, 7, 20, 0.55) 80%,
+		transparent
+	);
+	border-block: 1px solid;
+	border-image: linear-gradient(
+			90deg,
+			transparent,
+			color-mix(in srgb, var(--metal) 60%, transparent),
+			transparent
+		)
+		1;
+}
+
 .meta {
 	display: inline-flex;
 	align-items: center;

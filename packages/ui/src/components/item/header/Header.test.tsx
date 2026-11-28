@@ -134,4 +134,77 @@ describe("Header", () => {
 		expect(root.style.getPropertyValue("--rarity-color")).toBe("#3fd0c9");
 		expect(root.style.getPropertyValue("--metal")).toBe("#7f9bb8");
 	});
+
+	it("shows the description when one is given", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="Ring"
+				rarity={Rarity.Rare}
+				base={Equipment.Relic}
+				currency={0}
+				description="Cold as a winter well."
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getByText("Cold as a winter well.")).toBeInTheDocument();
+	});
+
+	it("shows the lore when it is given", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="Ring"
+				rarity={Rarity.Rare}
+				base={Equipment.Relic}
+				currency={0}
+				lore="Lost by a queen, found by a thief."
+			/>,
+		);
+
+		// ASSERT
+		expect(
+			screen.getByText("Lost by a queen, found by a thief."),
+		).toBeInTheDocument();
+	});
+
+	it("places the description before the base and price, and the lore after", () => {
+		// ARRANGE & ACT
+		const view = render(
+			<Header
+				name="Ring"
+				rarity={Rarity.Rare}
+				base={Equipment.Relic}
+				currency={0}
+				description="Cold as a winter well."
+				lore="Lost by a queen, found by a thief."
+			/>,
+		);
+
+		// ASSERT
+		const text = view.container.textContent ?? "";
+		const description = text.indexOf("Cold as a winter well.");
+		const base = text.indexOf("Relic");
+		const lore = text.indexOf("Lost by a queen, found by a thief.");
+		expect(description).toBeLessThan(base);
+		expect(base).toBeLessThan(lore);
+	});
+
+	it("leaves out the description and lore when neither is set", () => {
+		// ARRANGE & ACT
+		const view = render(
+			<Header
+				name="Ring"
+				rarity={Rarity.Rare}
+				base={Equipment.Relic}
+				currency={0}
+				description={null}
+				lore={null}
+			/>,
+		);
+
+		// ASSERT
+		expect(view.container.querySelectorAll("p")).toHaveLength(0);
+	});
 });

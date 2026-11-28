@@ -69,3 +69,14 @@ export const baseRarePerfectFixture = withAppearance({});
 baseRarePerfectFixture.primary = maxRolls(baseRareFixture.primary);
 baseRarePerfectFixture.secondary = maxRolls(baseRareFixture.secondary);
 baseRarePerfectFixture.tertiary = maxRolls(baseRareFixture.tertiary);
+
+/** The base rare item with the given description and lore */
+export const withHeaderText = (
+	description: string | null,
+	lore: string | null,
+): AbstractItem => {
+	const item = withAppearance({});
+	item.description = description;
+	item.lore = lore;
+	return item;
+};

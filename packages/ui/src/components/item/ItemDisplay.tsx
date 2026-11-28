@@ -282,6 +282,8 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 							rarity={props.item.rarity}
 							base={props.item.base}
 							currency={props.item.currency}
+							description={props.item.description}
+							lore={props.item.lore}
 							colors={appearance.colors}
 						/>
 						<Section tier={SectionTier.Mortal} modifiers={props.item.primary} />

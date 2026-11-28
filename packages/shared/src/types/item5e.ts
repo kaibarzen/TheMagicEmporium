@@ -33,6 +33,10 @@ export interface BaseItem {
 	appearance?: ItemAppearance;
 	/** Identifier of the theme the forge rolled; missing or null for none */
 	theme?: string | null;
+	/** Short line about the item, shown under the name; missing or null for none */
+	description?: string | null;
+	/** The item's backstory, shown on a plate below the header; missing or null for none */
+	lore?: string | null;
 	primary: { identifier: string; float: number }[];
 	secondary: { identifier: string; float: number }[];
 	tertiary: { identifier: string; float: number }[];
