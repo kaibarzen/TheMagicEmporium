@@ -1,0 +1,132 @@
+import type { ItemAppearance } from "@tme/shared/src/types/itemAppearance";
+import { merge } from "ts-deepmerge";
+import type { AbstractItem } from "../item/AbstractItem";
+import type { Rarity } from "../item/item.types";
+import type { Tag } from "../item/tag.types";
+import { logger } from "../logger";
+import { generateBackgroundUrl } from "../misc/generateBackgroundUrl";
+import { pickRandom } from "../misc/pickRandom";
+import {
+	type ThemeApplication,
+	type ThemeSchema,
+	validateTheme,
+} from "../schemas/themes/theme.schema";
+import type {
+	Pool,
+	ThemeAppearance,
+} from "../schemas/themes/themeAppearance.schema";
+
+/**
+ * Picks one value from every pool, walking the sections recursively. A null
+ * pick leaves the field out, and so does a section where every pick was null.
+ */
+const rollPools = (pools: object): Record<string, unknown> => {
+	const rolled: Record<string, unknown> = {};
+	for (const [key, value] of Object.entries(pools)) {
+		if (Array.isArray(value)) {
+			const picked: unknown = pickRandom(value);
+			if (typeof picked === "string") {
+				rolled[key] = generateBackgroundUrl(picked);
+			}
+		} else if (typeof value === "object" && value !== null) {
+			const rolledSection = rollPools(value);
+			if (Object.keys(rolledSection).length > 0) {
+				rolled[key] = rolledSection;
+			}
+		}
+	}
+	return rolled;
+};
+
+/**
+ * A curated card look the forge may roll onto an item: an appearance and
+ * optional name patterns, each value picked from a pool so themed items
+ * still differ from each other.
+ */
+export class Theme {
+	public readonly identifier: string;
+	public readonly application: ThemeApplication;
+	private readonly name: Pool<string> | null;
+	private readonly appearance: ThemeAppearance;
+
+	/**
+	 * Validates a theme definition. A theme from a disabled pack still loads,
+	 * so items that rolled it keep resolving, but its weight drops to 0.
+	 */
+	public static create = (
+		definition: unknown,
+		enabled: boolean,
+	): Theme | null => {
+		if (!validateTheme(definition)) {
+			logger.notification.gm.error("Invalid theme definition, skipping entry", {
+				definition,
+				errors: validateTheme.errors,
+			});
+			return null;
+		}
+		if (enabled) {
+			return new Theme(definition);
+		}
+		return new Theme({
+			...definition,
+			application: { ...definition.application, weight: 0 },
+		});
+	};
+
+	constructor(definition: ThemeSchema) {
+		this.identifier = definition.identifier;
+		this.application = definition.application;
+		this.name = definition.name ?? null;
+		this.appearance = definition.appearance;
+	}
+
+	/** Whether the theme may roll on an item with these tags and rarity */
+	public canApply = (tags: Tag[], rarity: Rarity): boolean => {
+		const application = this.application;
+		if (
+			application.rarities.length > 0 &&
+			!application.rarities.includes(rarity)
+		) {
+			return false;
+		}
+		if (
+			application.whitelistedBy.length > 0 &&
+			!application.whitelistedBy.some((tag) => tags.includes(tag))
+		) {
+			return false;
+		}
+		if (application.blacklistedBy.some((tag) => tags.includes(tag))) {
+			return false;
+		}
+		return true;
+	};
+
+	/**
+	 * Picks one value per field. The result holds only the fields the theme
+	 * changes, ready to merge over the item's appearance.
+	 */
+	public rollAppearance = (): ItemAppearance => {
+		// The schema allows only values that fit their ItemAppearance field, so
+		// the picks have the same shape as the appearance they were drawn for
+		return rollPools(this.appearance) as ItemAppearance;
+	};
+
+	/**
+	 * Themes the item: records the theme and lays a freshly rolled appearance
+	 * over the item's own. Returns the name pattern the theme picked, or null
+	 * to keep the default name.
+	 */
+	public applyTo = (item: AbstractItem): string | null => {
+		item.theme = this.identifier;
+		item.appearance = merge(item.appearance, this.rollAppearance());
+		return this.rollNamePattern();
+	};
+
+	/** Picks a name pattern, or null to keep the default name */
+	public rollNamePattern = (): string | null => {
+		if (this.name === null) {
+			return null;
+		}
+		return pickRandom(this.name);
+	};
+}

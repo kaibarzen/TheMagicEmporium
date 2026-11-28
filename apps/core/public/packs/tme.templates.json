@@ -1,0 +1,258 @@
+{
+	"id": "tme.templates",
+	"name": "TME - Forge Templates",
+	"description": "Built-in forge templates. Their weights are shared across every rarity: Common 57% · Uncommon 27% · Rare 10% · Very Rare 4% · Legendary 2%.",
+	"enabled": true,
+	"templates": [
+		{
+			"identifier": "TME.COMMON_PRIMARY",
+			"rarity": "common",
+			"weight": 28500,
+			"slots": ["PRIMARY", "PRIMARY"],
+			"points": 0.4,
+			"luck": -0.5,
+			"gold": {
+				"min": 20,
+				"additional": 40,
+				"equipmentValueImpact": 0.25
+			},
+			"appearance": {
+				"modifierBackground": 0,
+				"theme": 0.02
+			}
+		},
+		{
+			"identifier": "TME.COMMON_SECONDARY",
+			"rarity": "common",
+			"weight": 28500,
+			"slots": ["SECONDARY"],
+			"points": 0.4,
+			"luck": -1,
+			"gold": {
+				"min": 20,
+				"additional": 40,
+				"equipmentValueImpact": 0.25
+			},
+			"appearance": {
+				"modifierBackground": 0,
+				"theme": 0.02
+			}
+		},
+		{
+			"identifier": "TME.UNCOMMON_PRIMARY",
+			"rarity": "uncommon",
+			"weight": 11880,
+			"slots": ["PRIMARY", "PRIMARY", "PRIMARY"],
+			"points": 0.8,
+			"luck": 0,
+			"gold": {
+				"min": 40,
+				"additional": 80,
+				"equipmentValueImpact": 0.25
+			},
+			"appearance": {
+				"modifierBackground": 0,
+				"theme": 0.02
+			}
+		},
+		{
+			"identifier": "TME.UNCOMMON_PRIMARY_BACKGROUND",
+			"rarity": "uncommon",
+			"weight": 1620,
+			"slots": ["PRIMARY", "PRIMARY", "PRIMARY"],
+			"points": 0.8,
+			"luck": -0.5,
+			"gold": {
+				"min": 40,
+				"additional": 80,
+				"equipmentValueImpact": 0.25
+			},
+			"appearance": {
+				"modifierBackground": 1,
+				"theme": 0.02
+			}
+		},
+		{
+			"identifier": "TME.UNCOMMON_SECONDARY",
+			"rarity": "uncommon",
+			"weight": 13500,
+			"slots": ["PRIMARY", "PRIMARY", "SECONDARY"],
+			"points": 0.8,
+			"luck": -1,
+			"gold": {
+				"min": 40,
+				"additional": 80,
+				"equipmentValueImpact": 0.25
+			},
+			"appearance": {
+				"modifierBackground": 0.12,
+				"theme": 0.02
+			}
+		},
+		{
+			"identifier": "TME.RARE_WIDE",
+			"rarity": "rare",
+			"weight": 3340,
+			"slots": [
+				"PRIMARY",
+				"PRIMARY",
+				"PRIMARY",
+				"SECONDARY",
+				"SECONDARY",
+				"SECONDARY"
+			],
+			"points": 1.2,
+			"luck": -1,
+			"gold": {
+				"min": 100,
+				"additional": 150,
+				"equipmentValueImpact": 0.5
+			},
+			"appearance": {
+				"modifierBackground": 0.2,
+				"theme": 0.08
+			}
+		},
+		{
+			"identifier": "TME.RARE_BALANCED",
+			"rarity": "rare",
+			"weight": 3340,
+			"slots": ["PRIMARY", "PRIMARY", "PRIMARY", "SECONDARY"],
+			"points": 1.2,
+			"luck": 0,
+			"gold": {
+				"min": 100,
+				"additional": 150,
+				"equipmentValueImpact": 0.5
+			},
+			"appearance": {
+				"modifierBackground": 0.2,
+				"theme": 0.08
+			}
+		},
+		{
+			"identifier": "TME.RARE_FOCUSED",
+			"rarity": "rare",
+			"weight": 3340,
+			"slots": ["PRIMARY", "SECONDARY"],
+			"points": 1.2,
+			"luck": 0.5,
+			"gold": {
+				"min": 100,
+				"additional": 150,
+				"equipmentValueImpact": 0.5
+			},
+			"appearance": {
+				"modifierBackground": 0.2,
+				"theme": 0.08
+			}
+		},
+		{
+			"identifier": "TME.VERY_RARE_WIDE",
+			"rarity": "veryRare",
+			"weight": 1334,
+			"slots": [
+				"PRIMARY",
+				"PRIMARY",
+				"PRIMARY",
+				"SECONDARY",
+				"SECONDARY",
+				"SECONDARY"
+			],
+			"points": 2.4,
+			"luck": 0,
+			"gold": {
+				"min": 200,
+				"additional": 600,
+				"equipmentValueImpact": 1
+			},
+			"appearance": {
+				"modifierBackground": 0.5,
+				"theme": 0.2
+			}
+		},
+		{
+			"identifier": "TME.VERY_RARE_FOCUSED",
+			"rarity": "veryRare",
+			"weight": 1334,
+			"slots": ["PRIMARY", "PRIMARY", "SECONDARY", "SECONDARY"],
+			"points": 2.4,
+			"luck": 1,
+			"gold": {
+				"min": 200,
+				"additional": 600,
+				"equipmentValueImpact": 1
+			},
+			"appearance": {
+				"modifierBackground": 0.5,
+				"theme": 0.2
+			}
+		},
+		{
+			"identifier": "TME.VERY_RARE_WIDE_UNLUCKY",
+			"rarity": "veryRare",
+			"weight": 1334,
+			"slots": [
+				"PRIMARY",
+				"PRIMARY",
+				"PRIMARY",
+				"SECONDARY",
+				"SECONDARY",
+				"SECONDARY"
+			],
+			"points": 2.4,
+			"luck": -0.5,
+			"gold": {
+				"min": 200,
+				"additional": 600,
+				"equipmentValueImpact": 1
+			},
+			"appearance": {
+				"modifierBackground": 0.5,
+				"theme": 0.2
+			}
+		},
+		{
+			"identifier": "TME.LEGENDARY_WIDE",
+			"rarity": "legendary",
+			"weight": 1000,
+			"slots": [
+				"PRIMARY",
+				"PRIMARY",
+				"PRIMARY",
+				"SECONDARY",
+				"SECONDARY",
+				"SECONDARY",
+				"TERTIARY"
+			],
+			"points": 4,
+			"luck": 0,
+			"gold": {
+				"min": 600,
+				"additional": 1200,
+				"equipmentValueImpact": 1
+			},
+			"appearance": {
+				"modifierBackground": 0.8,
+				"theme": 0.4
+			}
+		},
+		{
+			"identifier": "TME.LEGENDARY_FOCUSED",
+			"rarity": "legendary",
+			"weight": 1000,
+			"slots": ["PRIMARY", "PRIMARY", "SECONDARY", "SECONDARY", "TERTIARY"],
+			"points": 4,
+			"luck": 1,
+			"gold": {
+				"min": 600,
+				"additional": 1200,
+				"equipmentValueImpact": 1
+			},
+			"appearance": {
+				"modifierBackground": 0.8,
+				"theme": 0.4
+			}
+		}
+	]
+}

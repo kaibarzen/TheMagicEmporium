@@ -31,6 +31,8 @@ export interface BaseItem {
 	type: ItemType.MagicItem;
 	base: string;
 	appearance?: ItemAppearance;
+	/** Identifier of the theme the forge rolled; missing or null for none */
+	theme?: string | null;
 	primary: { identifier: string; float: number }[];
 	secondary: { identifier: string; float: number }[];
 	tertiary: { identifier: string; float: number }[];

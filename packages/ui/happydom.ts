@@ -1,5 +1,8 @@
-import { plugin } from "bun";
 import { GlobalRegistrator } from "@happy-dom/global-registrator";
+import { plugin } from "bun";
+// The shared Logger and Inventory hooks reach for Foundry VTT globals at
+// import time; inert stubs keep those side effects from throwing in tests
+import "../shared/src/testing/foundryGlobals";
 
 // This file is preloaded BEFORE test-setup.ts so that the DOM globals exist
 // before `@testing-library/dom`'s `screen` captures `document.body` at import
@@ -38,35 +41,5 @@ if (resizeObserverHost.ResizeObserver === undefined) {
 		public observe(): void {}
 		public unobserve(): void {}
 		public disconnect(): void {}
-	};
-}
-
-// The shared Logger and Inventory hooks reach for Foundry VTT globals at import
-// time, which do not exist outside Foundry. Provide inert stubs so module-load
-// side effects (e.g. Hooks.once("ready", ...)) don't throw during tests.
-const foundryGlobals = globalThis as unknown as {
-	Hooks?: unknown;
-	game?: unknown;
-	ui?: unknown;
-};
-if (foundryGlobals.Hooks === undefined) {
-	foundryGlobals.Hooks = {
-		on: () => 0,
-		off: () => undefined,
-		once: () => 0,
-		call: () => true,
-		callAll: () => true,
-	};
-}
-if (foundryGlobals.game === undefined) {
-	foundryGlobals.game = { user: null };
-}
-if (foundryGlobals.ui === undefined) {
-	foundryGlobals.ui = {
-		notifications: {
-			warn: () => undefined,
-			error: () => undefined,
-			info: () => undefined,
-		},
 	};
 }

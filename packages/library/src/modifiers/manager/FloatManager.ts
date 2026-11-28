@@ -6,10 +6,7 @@ export interface BaseBreakpoint {
 	min: number;
 }
 
-export class FloatManager<
-	Data extends BaseBreakpoint,
-> {
-
+export class FloatManager<Data extends BaseBreakpoint> {
 	/**
 	 * Sorted descended by min value
 	 * @private
@@ -36,8 +33,11 @@ export class FloatManager<
 			return 0;
 		}
 		const current = this.getBreakpoint(float);
-		return this.breakpoints.length - (this.breakpoints.findIndex(b => b.min === current.min) + 1);
-	}
+		return (
+			this.breakpoints.length -
+			(this.breakpoints.findIndex((b) => b.min === current.min) + 1)
+		);
+	};
 
 	public getBreakpoint = (float: number): Breakpoint<Data> => {
 		for (const breakpoint of this.breakpoints) {

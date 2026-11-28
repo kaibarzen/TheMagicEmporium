@@ -1,0 +1,116 @@
+import Ajv from "ajv";
+import { Rarity } from "../../item/item.types";
+import { Tag } from "../../item/tag.types";
+import {
+	type Pool,
+	type ThemeAppearance,
+	themeAppearanceSchema,
+} from "./themeAppearance.schema";
+
+// Unknown fields fail validation instead of being dropped, so a typo in a
+// theme shows up as an error rather than as a theme that silently does less
+const ajv = new Ajv({ useDefaults: true });
+
+export interface ThemeApplication {
+	/** Relative chance among the themes that pass the checks. 0 disables the theme */
+	weight: number;
+	/** Rarities this theme may roll on. Empty allows every rarity */
+	rarities: Rarity[];
+	/** Theme only rolls on items carrying at least one of these tags. Ignored if empty */
+	whitelistedBy: Tag[];
+	/** Theme never rolls on items carrying any of these tags */
+	blacklistedBy: Tag[];
+}
+
+export interface ThemeSchema {
+	/** Unique id, namespaced like modifiers: "TME.INFERNAL" */
+	identifier: string;
+	application: ThemeApplication;
+	/**
+	 * Name patterns the forge picks one from. A null entry keeps the default
+	 * name. Leave out to never rename. See NamePlaceholder for the placeholders
+	 */
+	name?: Pool<string>;
+	/**
+	 * Fields set here replace the item's appearance. Fields left out keep
+	 * whatever the item already has (the modifier background, or AUTO)
+	 */
+	appearance: ThemeAppearance;
+}
+
+export const validateTheme = ajv.compile<ThemeSchema>({
+	title: "Theme",
+	description:
+		"A curated card look the forge may roll onto an item. The template decides how often a theme rolls, the theme's application decides which themes are allowed and how likely each one is",
+	examples: [
+		{
+			identifier: "TME.INFERNAL",
+			application: {
+				weight: 1024,
+				rarities: ["rare", "veryRare", "legendary"],
+			},
+			name: [
+				"{rarity} Infernal {base}",
+				"{rarity} {adjective} {base} of Cinders",
+				null,
+			],
+			appearance: {
+				colors: { accent: ["#ff6a2b", "#e8402a"] },
+				background: { image: ["{backgroundPath}/fireSpirits.jpg"] },
+				effects: { embers: ["FIRE", "BRIGHT"], smoke: ["BLACK", null] },
+			},
+		},
+	],
+	type: "object",
+	additionalProperties: false,
+	required: ["identifier", "application", "appearance"],
+	properties: {
+		identifier: {
+			description:
+				"Unique key under which this theme is stored. Use SOURCE.SCREAMING_SNAKE_CASE convention",
+			type: "string",
+		},
+		application: {
+			description: "Controls when and how likely this theme rolls",
+			type: "object",
+			additionalProperties: false,
+			required: ["weight"],
+			properties: {
+				weight: {
+					description:
+						"Relative chance among the themes that pass the checks. Default weight is 1024, 0 disables the theme",
+					type: "number",
+					minimum: 0,
+				},
+				rarities: {
+					description: "Rarities this theme may roll on. Ignored if empty",
+					type: "array",
+					items: { type: "string", enum: Object.values(Rarity) },
+					default: [],
+				},
+				whitelistedBy: {
+					description:
+						"Theme only rolls on items that carry at least one of these tags. Themes roll after modifiers, so tags a modifier applies count too. Ignored if empty",
+					type: "array",
+					items: { type: "string", enum: Object.values(Tag) },
+					default: [],
+				},
+				blacklistedBy: {
+					description:
+						"Theme never rolls on items that carry any of these tags",
+					type: "array",
+					items: { type: "string", enum: Object.values(Tag) },
+					default: [],
+				},
+			},
+		},
+		name: {
+			description:
+				"Name patterns, one is picked at random; null keeps the default name. Placeholders: {rarity}, {adjective}, {base}",
+			type: "array",
+			minItems: 1,
+			items: { type: ["string", "null"] },
+		},
+		appearance: themeAppearanceSchema,
+	},
+});

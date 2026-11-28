@@ -8,8 +8,8 @@ import {
 	type TieredTier,
 	validateTiered,
 } from "../../schemas/modifiers/tiered.schema";
-import { FloatManager } from "../manager/FloatManager";
 import { type CreateProps, Modifier } from "../Modifier";
+import { FloatManager } from "../manager/FloatManager";
 import type { Flavor } from "../modifier.schema";
 
 /**

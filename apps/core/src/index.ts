@@ -1,5 +1,8 @@
 import { Forge } from "@tme/library/src/forge/Forge.ts";
+import { templateRegistry } from "@tme/library/src/forge/TemplateRegistry.ts";
 import { registry } from "@tme/library/src/registry/Registry.ts";
+import { registerPacks } from "@tme/library/src/registry/registerPacks.ts";
+import { themeRegistry } from "@tme/library/src/themes/ThemeRegistry.ts";
 import { namespace } from "@tme/shared/src/namespaceConfig";
 import { registerFancyModifierIcons } from "./hooks/registerFancyModifierIcons.ts";
 import { registerGacha } from "./hooks/registerGacha.ts";
@@ -16,8 +19,8 @@ Hooks.once("init", async () => {
 	const packs = await packLoader.load();
 	logger.log("Loaded packs", packs);
 
-	await registry.registerPacks(packs);
-	logger.log("Registered modifiers", registry);
+	registerPacks(packs);
+	logger.log("Registered packs", { registry, themeRegistry, templateRegistry });
 
 	/**
 	 * Grab the dev utility with
@@ -26,6 +29,8 @@ Hooks.once("init", async () => {
 	// biome-ignore lint/style/noNonNullAssertion: Required for FoundryVTT
 	game.modules.get(namespace.core.id)!.api = {
 		registry: registry,
+		themeRegistry: themeRegistry,
+		templateRegistry: templateRegistry,
 		utility: new Utility(),
 	};
 });

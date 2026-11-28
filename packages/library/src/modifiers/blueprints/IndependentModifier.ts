@@ -6,12 +6,11 @@ import {
 	type IndependentSchema,
 	validateIndependent,
 } from "../../schemas/modifiers/independent.schema";
-import { FloatManager } from "../manager/FloatManager";
 import { type CreateProps, Modifier } from "../Modifier";
+import { FloatManager } from "../manager/FloatManager";
 import type { Flavor } from "../modifier.schema";
 
 export class IndependentModifier extends Modifier<IndependentSchema> {
-
 	public readonly float = FloatManager.create<IndependentBreakpoint>();
 
 	static create(props: CreateProps): IndependentModifier | null {
@@ -67,6 +66,6 @@ export class IndependentModifier extends Modifier<IndependentSchema> {
 	};
 
 	public getBreakpointIndex = (float: number): number => {
-		return this.float.getBreakpointIndex(float)
-	}
+		return this.float.getBreakpointIndex(float);
+	};
 }

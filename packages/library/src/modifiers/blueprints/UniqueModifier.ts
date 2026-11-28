@@ -7,8 +7,8 @@ import {
 	type UniqueSchema,
 	validateUnique,
 } from "../../schemas/modifiers/unique.schema";
-import { FloatManager } from "../manager/FloatManager";
 import { type CreateProps, Modifier } from "../Modifier";
+import { FloatManager } from "../manager/FloatManager";
 import type { Flavor } from "../modifier.schema";
 
 /**

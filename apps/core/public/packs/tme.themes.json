@@ -1,0 +1,122 @@
+{
+	"id": "tme.themes",
+	"name": "TME - Item Themes",
+	"description": "Built-in card themes. A forge template decides how often an item rolls a theme; each theme picks its look from pools so themed items still differ.",
+	"enabled": true,
+	"themes": [
+		{
+			"identifier": "TME.INFERNAL",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Infernal {base}",
+				"{rarity} Hellforged {base}",
+				"{rarity} {adjective} {base} of Cinders",
+				null
+			],
+			"appearance": {
+				"colors": {
+					"accent": ["#ff6a2b", "#e8402a"],
+					"metal": ["#9a5a2a"]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/fireSpirits.jpg",
+						"{backgroundPath}/magmaLaserImpact.jpg"
+					],
+					"blur": ["WOBBLE", "PARTIAL"]
+				},
+				"header": {
+					"deco": ["WIND"]
+				},
+				"effects": {
+					"embers": ["FIRE", "BRIGHT"],
+					"smoke": ["BLACK", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BLOODBOUND",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Bloodbound {base}",
+				"{rarity} {adjective} {base} of the Crimson Pact",
+				null
+			],
+			"appearance": {
+				"colors": {
+					"accent": ["#c4162a"],
+					"metal": ["#6b1f24"]
+				},
+				"background": {
+					"image": ["{backgroundPath}/redBloodSkull.jpg"],
+					"blur": ["PARTIAL"]
+				},
+				"corners": ["ORNATE"],
+				"effects": {
+					"smoke": ["BLACK_FULL", "BLACK"],
+					"embers": ["FIRE", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.SPECTRAL",
+			"application": {
+				"weight": 1024,
+				"rarities": ["uncommon", "rare", "veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Spectral {base}",
+				"{rarity} Ghostly {base}",
+				"{rarity} {adjective} {base} of the Veil",
+				null
+			],
+			"appearance": {
+				"colors": {
+					"accent": ["#8fe3dc", "#b8a6ff"],
+					"metal": ["#a9b8c9"]
+				},
+				"background": {
+					"blur": ["LIGHT", "PARALLAX", null]
+				},
+				"effects": {
+					"smoke": ["WHITE_FULL", "WHITE"],
+					"embers": ["WISPS", null],
+					"gleam": ["HOLO", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.GILDED",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare", "legendary"]
+			},
+			"name": [
+				"{rarity} Gilded {base}",
+				"{rarity} {adjective} {base} of Kings",
+				null
+			],
+			"appearance": {
+				"colors": {
+					"accent": ["#ffd56b"],
+					"metal": ["#d4a537"]
+				},
+				"header": {
+					"deco": ["STARS", "PUFFY"]
+				},
+				"corners": ["ORNATE", "FULL"],
+				"effects": {
+					"embers": ["GOLDEN"],
+					"gleam": ["SWEEP"],
+					"sparkles": ["MILD", null]
+				}
+			}
+		}
+	]
+}

@@ -7,8 +7,8 @@ import {
 	type LinearSchema,
 	validateLinear,
 } from "../../schemas/modifiers/linear.schema";
-import { FloatManager } from "../manager/FloatManager";
 import { type CreateProps, Modifier } from "../Modifier";
+import { FloatManager } from "../manager/FloatManager";
 import type { Flavor } from "../modifier.schema";
 
 export class LinearModifier extends Modifier<LinearSchema> {

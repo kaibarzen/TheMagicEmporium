@@ -4,12 +4,15 @@ import { Equipment } from "../item/equipment/equipment.types";
 import { Rarity } from "../item/item.types";
 import { logger } from "../logger";
 import { generateBackgroundUrl } from "../misc/generateBackgroundUrl";
+import { pickRandom } from "../misc/pickRandom";
 import type { Modifier } from "../modifiers/Modifier";
 import type { Restriction } from "../modifiers/modifier.schema";
 import { registry } from "../registry/Registry";
+import type { Template } from "../schemas/forge/template.schema";
+import { themeRegistry } from "../themes/ThemeRegistry";
 import { ForgeProcess } from "./ForgeProcess";
-import { getRandomTemplate } from "./forge.templates";
-import type { Template } from "./forge.types";
+import { DEFAULT_NAME_PATTERN, formatItemName } from "./itemName";
+import { templateRegistry } from "./TemplateRegistry";
 
 export interface GachaRevealProps {
 	equipmentWhitelist: Equipment[];
@@ -32,11 +35,12 @@ export class Forge {
 		const process = new ForgeProcess();
 
 		process.setBase(equipment ?? Forge.pickRandomEquipment());
+		process.setRarity(template.rarity);
 		Forge.generateGoldValue(process, template);
 		Forge.generateModifiers(process, template);
 		Forge.generateBackground(process, template);
-		process.setRarity(template.rarity);
-		Forge.generateName(process);
+		const namePattern = Forge.generateTheme(process, template);
+		Forge.generateName(process, namePattern);
 
 		return process;
 	};
@@ -54,24 +58,25 @@ export class Forge {
 				Math.floor(Math.random() * props.equipmentWhitelist.length)
 			],
 		);
+		process.setRarity(internalTemplate.rarity);
 		Forge.generateGoldValue(process, internalTemplate);
 		Forge.generateModifiers(process, internalTemplate);
 		Forge.generateBackground(process, internalTemplate);
-		process.setRarity(internalTemplate.rarity);
-		Forge.generateName(process);
+		const namePattern = Forge.generateTheme(process, internalTemplate);
+		Forge.generateName(process, namePattern);
 
 		return process.abstractItem;
 	};
 
 	/**
-	 * Gives the item the background of its rolled modifiers when the template
-	 * allows one. Later modifiers win.
+	 * Gives the item the background of its rolled modifiers, as often as the
+	 * template's chance allows. Later modifiers win.
 	 */
 	private static generateBackground = (
 		process: ForgeProcess,
 		template: Template,
 	): void => {
-		if (!template.addBackground) {
+		if (Math.random() >= template.appearance.modifierBackground) {
 			return;
 		}
 		const item = process.abstractItem;
@@ -89,6 +94,25 @@ export class Forge {
 				return;
 			}
 		}
+	};
+
+	/**
+	 * Rolls a theme onto the item, as often as the template's chance allows,
+	 * and lays its appearance over the item's. Returns the name pattern the
+	 * theme picked, or null to keep the default name.
+	 */
+	private static generateTheme = (
+		process: ForgeProcess,
+		template: Template,
+	): string | null => {
+		if (Math.random() >= template.appearance.theme) {
+			return null;
+		}
+		const theme = themeRegistry.pick(process.tags, process.abstractItem.rarity);
+		if (theme === null) {
+			return null;
+		}
+		return theme.applyTo(process.abstractItem);
 	};
 
 	private static rarityOrder = [
@@ -110,7 +134,7 @@ export class Forge {
 		const count = extraRolls + 1;
 
 		const candidates = Array.from({ length: count }, () =>
-			getRandomTemplate(forcedRarity),
+			Forge.pickTemplate(forcedRarity),
 		);
 
 		if (count === 1) {
@@ -128,6 +152,16 @@ export class Forge {
 					? current
 					: best;
 		});
+	};
+
+	private static pickTemplate = (rarity?: Rarity): Template => {
+		const template = templateRegistry.pick(rarity);
+		if (template === null) {
+			const error = `No forge template can roll${rarity === undefined ? "" : ` for rarity ${rarity}`}, check that a template pack is enabled`;
+			logger.notification.gm.error(error);
+			throw new Error(error);
+		}
+		return template;
 	};
 
 	// ── Private generation steps ──────────────────────────────────────────────
@@ -211,19 +245,30 @@ export class Forge {
 		);
 	};
 
-	private static generateName = (process: ForgeProcess): void => {
+	/**
+	 * Names the item after a pattern, the default one unless a theme picked
+	 * another
+	 */
+	private static generateName = (
+		process: ForgeProcess,
+		pattern: string | null,
+	): void => {
 		const details = equipmentDetails[process.abstractItem.base];
-		const baseName = details.altTitles?.length
-			? details.altTitles[Math.floor(Math.random() * details.altTitles.length)]
+		const base = details.altTitles?.length
+			? pickRandom(details.altTitles)
 			: details.title;
 		const adjective = details.adjectives?.length
-			? details.adjectives[
-					Math.floor(Math.random() * details.adjectives.length)
-				]
+			? pickRandom(details.adjectives)
 			: "";
-		const rarity = equipmentRarity[process.abstractItem.rarity];
 
-		process.abstractItem.name = `${rarity} ${adjective} ${baseName}`.trim();
+		process.abstractItem.name = formatItemName(
+			pattern ?? DEFAULT_NAME_PATTERN,
+			{
+				rarity: equipmentRarity[process.abstractItem.rarity],
+				adjective,
+				base,
+			},
+		);
 	};
 
 	private static pickRandomEquipment = (): Equipment => {

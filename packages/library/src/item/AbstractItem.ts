@@ -30,6 +30,9 @@ export class AbstractItem {
 	/** Card customization; anything left out is derived from the item */
 	public appearance: ItemAppearance = {};
 
+	/** Identifier of the theme the forge rolled, or null for none */
+	public theme: string | null = null;
+
 	public primary: AppliedModifier[] = [];
 	public secondary: AppliedModifier[] = [];
 	public tertiary: AppliedModifier[] = [];
@@ -56,6 +59,7 @@ export class AbstractItem {
 		item.base = data.base as Equipment;
 		item.name = document.name;
 		item.appearance = data.appearance ?? {};
+		item.theme = data.theme ?? null;
 		item.rarity = document.system.rarity as Rarity;
 
 		if (document.system.price.denomination === "gp") {

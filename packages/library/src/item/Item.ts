@@ -141,6 +141,7 @@ export class Item {
 					type: ItemType.MagicItem,
 					base: this.abstractItem.base,
 					appearance: this.abstractItem.appearance,
+					theme: this.abstractItem.theme,
 					primary: this.exportModifiers(this.abstractItem.primary),
 					secondary: this.exportModifiers(this.abstractItem.secondary),
 					tertiary: this.exportModifiers(this.abstractItem.tertiary),

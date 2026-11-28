@@ -32,18 +32,11 @@ export class Registry {
 		INTERNAL_NON_EXISTING: new NonExistingModifier(),
 	};
 
-	/**
-	 * Registers all modifiers of a specific pack into the registry
-	 * @param packs
-	 */
-	public registerPacks = async (
-		packs: { modifiers: unknown[]; enabled: boolean }[],
-	): Promise<void> => {
-		packs.forEach((pack) => {
-			pack.modifiers.forEach((modifier) => {
-				this.loadModifier(modifier, pack.enabled);
-			});
-		});
+	/** Registers the modifier definitions of one pack */
+	public register = (definitions: unknown[], enabled: boolean): void => {
+		for (const definition of definitions) {
+			this.loadModifier(definition, enabled);
+		}
 	};
 
 	/**

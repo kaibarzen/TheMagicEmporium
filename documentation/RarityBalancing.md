@@ -1,7 +1,7 @@
 # Rarity Balancing
 
-Why the forge rarity weights in `packages/library/src/forge/forge.templates.ts`
-are set the way they are.
+Why the forge rarity weights in the template pack `apps/core/public/packs/tme.templates.json`
+are set the way they are. Template weights are shared across every rarity, so together they set the split below.
 
 ## Base Distribution
 
@@ -18,7 +18,8 @@ Per-item base rate weigh:
 Within each tier, the weight is split across different sub-templates to have a larger range of unique feeling variants. Differences between these templates include:
 - **Slot Layouts** Secondary slots are stronger than primary slots, templates have a trade of between the amount of slots available.
 - **Base Modifier Luck / Total Amount of Slots** Trade of between the strength of modifiers and the total amount of modifiers.
-- **Background Eligibility** Higher rarities have a higher chance to have a background
+- **Background Eligibility** Higher rarities have a higher chance to have a background (`appearance.modifierBackground`)
+- **Theme Chance** Higher rarities have a higher chance to roll a theme from a theme pack (`appearance.theme`)
 
 # The Pull - Levers
 A base 1% chance seems quite low. However, unlike normal gacha a one to one pull system is not used.

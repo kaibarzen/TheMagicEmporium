@@ -1,9 +1,9 @@
-import type {ActiveEffect} from "../effects/activeEffects/ActiveEffect";
-import type {Activity} from "../effects/activity/Activity";
-import type {Change} from "../effects/change/Change";
-import type {Feat} from "../effects/feats/Feat";
-import type {Application, Flavor, ModifierType} from "./modifier.schema";
-import {FloatManager} from "./manager/FloatManager";
+import type { ActiveEffect } from "../effects/activeEffects/ActiveEffect";
+import type { Activity } from "../effects/activity/Activity";
+import type { Change } from "../effects/change/Change";
+import type { Feat } from "../effects/feats/Feat";
+import type { FloatManager } from "./manager/FloatManager";
+import type { Application, Flavor, ModifierType } from "./modifier.schema";
 
 export type ModifierFactory = (props: CreateProps) => Modifier | null;
 

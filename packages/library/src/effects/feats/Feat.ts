@@ -1,3 +1,5 @@
+import { namespace } from "@tme/shared/src/namespaceConfig";
+import { ItemType } from "@tme/shared/src/types/item5e";
 import { merge } from "ts-deepmerge";
 import { Icon } from "../../item/icon";
 import { logger } from "../../logger";
@@ -10,8 +12,6 @@ import {
 	validateFeatSchema,
 } from "../../schemas/parts/feat.schema";
 import { Activity } from "../activity/Activity";
-import {namespace} from "@tme/shared/src/namespaceConfig";
-import {ItemType} from "@tme/shared/src/types/item5e";
 
 type DocumentSystem = Omit<FeatSystem, "activities"> & {
 	type: { value: "feat" };

@@ -14,30 +14,41 @@ export type AppearanceColor = string & {};
  * Cloud design on the golden line under the header art; only visible when the
  * header has an image. NONE leaves the line bare.
  */
-export type HeaderDeco =
-	| "PUFFY"
-	| "RUYI"
-	| "BAND"
-	| "WIND"
-	| "DIAMONDS"
-	| "STARS"
-	| "NONE";
+export type HeaderDeco = (typeof HEADER_DECOS)[number];
+
+/** Every HeaderDeco, for validating pack data */
+export const HEADER_DECOS = [
+	"PUFFY",
+	"RUYI",
+	"BAND",
+	"WIND",
+	"DIAMONDS",
+	"STARS",
+	"NONE",
+] as const;
 
 /**
  * Ornaments on the card's four corners. BRACKET, STUD, FULL and ORNATE are
  * the fret corners from plainest to most elaborate; DIAMOND is a separate
  * design; NONE leaves the corners bare.
  */
-export type CornerStyle =
-	| "BRACKET"
-	| "STUD"
-	| "FULL"
-	| "ORNATE"
-	| "DIAMOND"
-	| "NONE";
+export type CornerStyle = (typeof CORNER_STYLES)[number];
+
+/** Every CornerStyle, for validating pack data */
+export const CORNER_STYLES = [
+	"BRACKET",
+	"STUD",
+	"FULL",
+	"ORNATE",
+	"DIAMOND",
+	"NONE",
+] as const;
 
 /** Animation that uncovers the card when it appears; NONE shows it straight away */
-export type RevealStyle = "CIRCLE" | "NONE";
+export type RevealStyle = (typeof REVEAL_STYLES)[number];
+
+/** Every RevealStyle, for validating pack data */
+export const REVEAL_STYLES = ["CIRCLE", "NONE"] as const;
 
 /**
  * Light that plays across the card under the pointer.
@@ -45,7 +56,10 @@ export type RevealStyle = "CIRCLE" | "NONE";
  * - HOLO lays a rainbow foil over the art that shifts as the pointer moves
  * - NONE keeps the card unlit
  */
-export type GleamStyle = "SWEEP" | "HOLO" | "NONE";
+export type GleamStyle = (typeof GLEAM_STYLES)[number];
+
+/** Every GleamStyle, for validating pack data */
+export const GLEAM_STYLES = ["SWEEP", "HOLO", "NONE"] as const;
 
 /**
  * Smoke behind the text. The colour comes in two spreads: the plain style
@@ -53,7 +67,15 @@ export type GleamStyle = "SWEEP" | "HOLO" | "NONE";
  * - WHITE is a pale, ghostly violet-grey
  * - BLACK is a thick, near-black haze
  */
-export type SmokeStyle = "WHITE" | "BLACK" | "WHITE_FULL" | "BLACK_FULL";
+export type SmokeStyle = (typeof SMOKE_STYLES)[number];
+
+/** Every SmokeStyle, for validating pack data */
+export const SMOKE_STYLES = [
+	"WHITE",
+	"BLACK",
+	"WHITE_FULL",
+	"BLACK_FULL",
+] as const;
 
 /**
  * Colour of the embers that rise from the bottom edge, flicker and burn out.
@@ -63,7 +85,16 @@ export type SmokeStyle = "WHITE" | "BLACK" | "WHITE_FULL" | "BLACK_FULL";
  * - BLACK drifts up as void-black specks in a cold violet glow
  * - WISPS glow in every colour, each one slowly shifting hue
  */
-export type EmberStyle = "BRIGHT" | "FIRE" | "GOLDEN" | "BLACK" | "WISPS";
+export type EmberStyle = (typeof EMBER_STYLES)[number];
+
+/** Every EmberStyle, for validating pack data */
+export const EMBER_STYLES = [
+	"BRIGHT",
+	"FIRE",
+	"GOLDEN",
+	"BLACK",
+	"WISPS",
+] as const;
 
 /**
  * How the background art is treated.
@@ -76,15 +107,19 @@ export type EmberStyle = "BRIGHT" | "FIRE" | "GOLDEN" | "BLACK" | "WISPS";
  * - WOBBLE is PARTIAL, warping and breathing like something alive
  * - NONE keeps the art sharp everywhere
  */
-export type BackgroundBlur =
-	| "LIGHT"
-	| "PARTIAL"
-	| "FULL"
-	| "SHATTERED"
-	| "PARALLAX"
-	| "GLITCH"
-	| "WOBBLE"
-	| "NONE";
+export type BackgroundBlur = (typeof BACKGROUND_BLURS)[number];
+
+/** Every BackgroundBlur, for validating pack data */
+export const BACKGROUND_BLURS = [
+	"LIGHT",
+	"PARTIAL",
+	"FULL",
+	"SHATTERED",
+	"PARALLAX",
+	"GLITCH",
+	"WOBBLE",
+	"NONE",
+] as const;
 
 /**
  * How an edge image is softened.
@@ -92,7 +127,10 @@ export type BackgroundBlur =
  * - MEDIUM softens it noticeably, as if slightly out of focus
  * - NONE keeps it sharp
  */
-export type EdgeBlur = "LIGHT" | "MEDIUM" | "NONE";
+export type EdgeBlur = (typeof EDGE_BLURS)[number];
+
+/** Every EdgeBlur, for validating pack data */
+export const EDGE_BLURS = ["LIGHT", "MEDIUM", "NONE"] as const;
 
 /**
  * An image pinned to the top or bottom edge of the card, in front of the
@@ -114,7 +152,10 @@ export interface BackgroundEdge {
 }
 
 /** Strength of an effect, from barely there to over the top */
-export type Intensity = "MILD" | "MEDIUM" | "STRONG" | "EXTREME";
+export type Intensity = (typeof INTENSITIES)[number];
+
+/** Every Intensity, for validating pack data */
+export const INTENSITIES = ["MILD", "MEDIUM", "STRONG", "EXTREME"] as const;
 
 export interface ItemAppearance {
 	colors?: {
