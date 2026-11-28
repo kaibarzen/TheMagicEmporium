@@ -59,7 +59,7 @@ Start every pattern with `{rarity}`, like the default name. Cards show the rarit
 
 `description` is a pool of short lines about the item's properties, shown under its name. `null` keeps the item's own description, and forged items have none, so a `null` entry means "no description this time". Leave the pool out and the theme never describes an item.
 
-Themes only set the description, never the lore: a theme rolls onto many items, and lore belongs to one. Follow the [description rules](ItemText.md#description): how the item looks, feels or behaves, nothing quantifiable, nothing that fits only one item. Every description has to suit every base the theme can roll on, so describe the material or the magic rather than the shape ("Damp to the touch", not "The blade drips").
+Themes only set the description, never the lore: a theme rolls onto many items, and lore belongs to one. Follow the [description rules](ItemText.md#description) and write them as described in [Descriptions Are Vivid, Not Backstory](#descriptions-are-vivid-not-backstory).
 
 ---
 
@@ -98,6 +98,60 @@ Leave `header.deco` and `corners` out of themes. They belong to the card's frame
 #### Names Are Always Themed
 
 A themed item always gets a themed name: leave `null` out of `name`. The look and the default name side by side read as a mismatch.
+
+### Descriptions Are Vivid, Not Backstory
+
+Only one description rolls, so each one has to tell the player what is going on by itself. A line like "Faintly damp." is accurate but forgettable. Good descriptions name something concrete the item is made of or carries, then show what it does.
+
+#### Two Kinds of Line
+
+**Pure description**, at least half of every pool. What the item is and does right now, with no past at all:
+
+1. **Material.** What the item is made of or what lives in it, concretely: squid skin, a knot of tentacle, a wisp, moss.
+2. **Behavior.** What that does, something you can see, feel, smell or hear, with an unsettling or wondrous twist.
+
+**Mild origin**, at most half of every pool. One hint at where the material came from or where the item has been, then the behavior:
+
+- Keep the hint small and generic: "cut from a squid's arm", "dug out of a fairy ring", "pulled from the roots of a fallen oak".
+- Any random copy of the item could have that origin. An origin is never a whole tale with a cast and a plot; that is [lore](ItemText.md#lore).
+
+| | Line |
+|---|---|
+| Good, pure | "The grip is three octopus arms braided together. They clench when anyone else reaches for it." |
+| Good, pure | "Moss grows on it in the shapes of names. They are the names of people who went missing in the woods." |
+| Good, mild origin | "It was dug out of a fairy ring. Mushrooms push up wherever it is left overnight." |
+| Bad, a label | "Half of it is living tentacle." (says what it is without showing it) |
+| Bad, flat | "Faintly damp to the touch." (true, but nothing to picture) |
+| Bad, a tale | "A woodcutter traded his name for it at a crossroads of lights." (a story about one item, that's lore) |
+
+When the theme changes what the item is made of, the material is what makes that clear. Show it ("The pommel is a knot of tentacle tied off with wire") and the player gets it without being told.
+
+#### Don't Overdo It
+
+- **Not every line is a climax.** Most lines are a strange, quiet detail ("Moths gather on it at dusk and leave at dawn."). Save the big, grim lines for a few per pool, mostly on LOUD.
+- **One idea per line.** Two short sentences at most. If a line needs a third sentence to land, it is trying to be lore.
+- **Count the origins.** Before you finish a pool, tally the mild-origin lines. More than half means rewrite some as pure description.
+
+#### Plan an Arc Across the Strengths
+
+Before writing, decide what each strength shows. It escalates, the same way the art does:
+
+| Family | QUIET | MODERATE | LOUD |
+|---|---|---|---|
+| Tentacled | Only the grip is flesh, and it barely moves | The flesh is winning over the metal | More creature than weapon, and the rest of the creature wants it back |
+| Forest Wisps | The forest has started reclaiming it: moss, roots, one faint light | Wisps live in it, and they were once lost travelers | Fey-haunted, and the whole forest reaches for it |
+
+Pick two or three directions for the family first, write a sample line for each, and choose the arc from those. Mixing two directions often works best: Forest Wisps combines "reclaimed by the forest" with "lost souls".
+
+#### Rules
+
+- **Fit every base the theme can roll on.** A weapon-only theme can name the grip, handle, pommel or steel, which every weapon has, but never the blade. A theme for any base describes what grows on or lives in the item, never its parts.
+- **Every line is different.** Vary the material and the opening words. Ten lines that all start with "The grip is..." read like one line said ten times.
+- **No names.** People stay unnamed and in the background ("a traveler", "a lost child"). A named person or place fits only one item.
+- **Flavor, not rules.** The behavior may have a mild feel ("has to be pried loose, sucker by sucker") but nothing quantifiable and nothing that affects anyone besides the item and its wielder.
+- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore. Keep each family's tone distinct, so two themes never read alike.
+
+Pool size: nine or ten lines per strength. QUIET adds one `null`, so now and then a common item has no description.
 
 ### One Theme per Strength
 
@@ -185,6 +239,17 @@ Follow [Theme art](../tools/comfy/README.md#theme-art) in the ComfyUI README. In
 3. Generate the edges and the second background one at a time, reviewing each result before the next run.
 4. A full art set costs about six partner runs at 1K, plus a retry or two for results with obvious flaws.
 
+#### Credit Budget: 120 per Theme
+
+Every partner run spends Comfy credits, so a new theme's art has a hard budget of **120 credits**, retries included.
+
+- **Before the first run**, note the account's credit balance and what one run of each workflow costs, so the six images plus retries can be planned against the budget.
+- **Keep a running tally** after every run: what it cost and what is left of the 120.
+- **Stop and ask before any run that would go past 120.** Say how much is spent, what is still missing and roughly how much more it needs. Never go over on your own, not even for a "last quick retry".
+- **When the budget runs low, retry less.** Accept a result with small flaws that cropping or the card's dimming hides, and save the credits for images that are clearly wrong.
+
+Reworking the art of an existing theme gets the same budget, counted separately from the original.
+
 ### 4. Write the Three Strengths
 
 Lay out the pools by the [rarity rules](#the-higher-the-rarity-the-more-a-theme-changes). Tentacled's, for reference:
@@ -199,7 +264,7 @@ The escalation is what makes a theme feel right. Higher rarities show more of th
 
 Names: seven to nine patterns per strength, all themed, no `null`. The stronger strengths reuse a few of the weaker names and add grander ones (Tentacled QUIET: "Slimy", "Squirming"; LOUD: "Devouring", "Kraken-Hilted", "{adjective} {base} of a Thousand Arms").
 
-Descriptions: optional. If a theme has them, the stronger strengths describe more boldly ("Faintly damp" on QUIET, "Something stirs beneath the surface" on LOUD) and may add a `null` or two on QUIET so not every item is described.
+Descriptions: plan the arc first, then write nine or ten lines per strength following [Descriptions Are Vivid, Not Backstory](#descriptions-are-vivid-not-backstory), at most half of them with a mild origin. Tentacled QUIET: "The pommel is a knot of tentacle tied off with wire. It twitches in its sheath at night." LOUD: "It is a tentacle wearing a weapon like a shell. It breathes slowly and wetly, even when sheathed."
 
 Weigh smoke toward the plain `BLACK`/`WHITE` style on LOUD: `_FULL` smoke drifts over the whole card and hides the edges.
 

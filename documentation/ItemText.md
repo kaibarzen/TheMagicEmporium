@@ -29,6 +29,8 @@ A property may have a mild effect on play, like light to see by or a hilt you wo
 - Bad: "Sheds bright light in a 20-foot radius." (quantified, that's a modifier)
 - Bad: "Forged by Queen Ilsa for her last stand." (fits only one item, that's lore)
 
+A description may hint at where an item came from, as long as the hint is small and could be true of every copy: "It was dug out of a fairy ring" is a description, "Dug out of the fairy ring at Hollow Mere by Old Tam" is lore. Use origins sparingly. Most descriptions describe the item as it is now, see [Themes](Themes.md#descriptions-are-vivid-not-backstory).
+
 ## Lore
 
 Reserved for custom or unique items. A direct lore entry about this one item: what makes it special, how or why it was crafted, who owned it before.

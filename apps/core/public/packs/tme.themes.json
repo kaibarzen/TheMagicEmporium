@@ -274,6 +274,18 @@
 				"{rarity} {adjective} {base} of Tendrils",
 				"{rarity} {adjective} {base} of the Slick Grip"
 			],
+			"description": [
+				"Under the leather, the grip is the severed tip of an octopus arm. It still curls when squeezed.",
+				"The grip is cut from a squid's arm, suckers and all. They kiss the palm when no one is looking.",
+				"A live grey tendril was bound around the grip instead of cord. It has been slowly tightening ever since.",
+				"The grip is bound in pale, rubbery flesh hauled up from the deep. Faint veins pulse beneath it.",
+				"The grip is wrapped in squid skin that never died. It is warm, and it sweats a thin, salty slime.",
+				"The pommel is a knot of tentacle tied off with wire. It twitches in its sheath at night.",
+				"The grip is wrapped in tentacle meat that refuses to rot. It bleeds a little when nicked.",
+				"Small suckers dot the grip. They cling faintly to the palm and let go with a wet click.",
+				"The grip is warm and soft, like skin. Something underneath flexes when it is squeezed.",
+				null
+			],
 			"appearance": {
 				"background": {
 					"image": [
@@ -322,6 +334,18 @@
 				"{rarity} {adjective} {base} of Black Ooze",
 				"{rarity} {adjective} {base} of Tendrils"
 			],
+			"description": [
+				"The smith fused steel to a kraken's arm, and the arm won. Grey flesh now creeps over half the metal.",
+				"The grip was cut from a living squid and set in steel. It has to be pried loose, sucker by sucker.",
+				"The handle is a tentacle that kept growing after it was cut. New suckers bud along it with every new moon.",
+				"The grip is the arm of a squid that ate a sailor. It still smells of him.",
+				"The handle is the arm of a giant squid that is still alive somewhere. The arm can feel whoever holds it.",
+				"The grip is three octopus arms braided together. They clench when anyone else reaches for it.",
+				"At its core is a tentacle that was never fully killed. It bleeds black when struck and has healed by morning.",
+				"Grey suckers have spread across half of it. They leave round, weeping marks on the palm.",
+				"Half of it is soft, grey flesh. It pulses with a slow, wet heartbeat.",
+				"A tentacle is wound through the handle, cold and wet. It flinches from fire."
+			],
 			"appearance": {
 				"background": {
 					"image": [
@@ -368,6 +392,17 @@
 				"{rarity} {adjective} {base} of the Writhing Dark",
 				"{rarity} {adjective} {base} of Black Ooze"
 			],
+			"description": [
+				"A kraken's arm was hacked off and fitted with steel. It never noticed it died, and it remembers the rest of its body.",
+				"This was the arm of a leviathan before anyone made a weapon of it. Its suckers root into the wielder's arm and never come out clean.",
+				"It was torn from something far below that is still alive. On calm nights, it pulls toward the sea.",
+				"Tentacle has grown over it like a strangler vine, leaving only slivers of metal. It drinks from every wound through a hundred tiny mouths.",
+				"It is a tentacle wearing a weapon like a shell. It breathes slowly and wetly, even when sheathed.",
+				"A living arm lies coiled inside the steel. At the scent of blood, more arms unfurl and must be coaxed back.",
+				"The grip is all tentacle flesh, and an eye has grown in it. It watches its wielder sleep.",
+				"The steel is only a cage around a kraken's arm, and the kraken is still attached at the other end. It whispers of how cold and quiet the deep is.",
+				"More of it is flesh than steel. Its wounds weep black ink that never washes out."
+			],
 			"appearance": {
 				"background": {
 					"image": [
@@ -409,6 +444,18 @@
 				"{rarity} Fernbound {base}",
 				"{rarity} {adjective} {base} of the Glade",
 				"{rarity} {adjective} {base} of Wisplight"
+			],
+			"description": [
+				"It was pulled from the roots of a fallen oak. It still smells of wet earth.",
+				"It was dug out of a fairy ring. Mushrooms push up wherever it is left overnight.",
+				"It spent a winter frozen in a forest pond. It is always cool and beaded with dew.",
+				"Brambles grew around it for so long that their thorns are still stuck in it. They grow back when pulled.",
+				"Moss creeps back over it however often it is scraped off.",
+				"Bits of fern and leaf keep turning up on it, wherever it is kept.",
+				"A faint light flickers deep inside it. The glow fades when anyone looks straight at it.",
+				"Moths gather on it at dusk and leave at dawn.",
+				"Thin white rootlets sprout from it overnight and wither by noon.",
+				null
 			],
 			"appearance": {
 				"background": {
@@ -457,6 +504,18 @@
 				"{rarity} {adjective} {base} of Wandering Lights",
 				"{rarity} {adjective} {base} of Wisplight"
 			],
+			"description": [
+				"It was found beside a skeleton deep in the woods. The wisp that led him there never left it.",
+				"A tree grew around it for three hundred years before anyone cut it free. The wood still clings to it and still weeps sap.",
+				"It lay in a fairy ring for a century, and roots grew into it. They are still growing.",
+				"A wisp has been caught inside it since a traveler followed one too far. It still flickers in the shape of a face.",
+				"Three wisps nest in it, and each one was once a lost child. They hum lullabies after dark.",
+				"Small lights circle it after dusk, as if waiting for someone to follow them.",
+				"Moss grows on it in the shapes of names. They are the names of people who went missing in the woods.",
+				"A soft green glow rises from it at night and drifts toward the trees, as if beckoning.",
+				"Lichen has eaten into it in the shape of a map. The map leads somewhere different every night.",
+				"Ferns and tiny white flowers grow from its cracks, even indoors."
+			],
 			"appearance": {
 				"background": {
 					"image": [
@@ -502,6 +561,17 @@
 				"{rarity} {adjective} {base} of the Thousand Wisps",
 				"{rarity} {adjective} {base} of the Elder Glade",
 				"{rarity} {adjective} {base} of the Lost Path"
+			],
+			"description": [
+				"The wisps gave it as a gift, and they always come back for their gifts. Lights gather at the edge of every camp it is carried to.",
+				"It was stolen from the heart of the elder glade. Every tree it passes leans toward it, reaching.",
+				"It was the price of a fey bargain that nobody remembers making. Wisps still follow it, keeping watch.",
+				"The forest has nearly reclaimed it. Roots, vines and flowers have all but replaced what it was made of.",
+				"Dozens of wisps live inside it, each one a traveler led astray. On dark nights they all whisper the way home at once.",
+				"It is half wood now, and the wood remembers being a tree. It buds in spring and sheds its leaves in autumn.",
+				"Lights flicker at the edge of sight around it. Look away, and there are more of them than before.",
+				"Flowers bloom wherever its owner sleeps and are wilted by dawn.",
+				"Faint laughter drifts from it on quiet nights, and wisps answer from the trees."
 			],
 			"appearance": {
 				"background": {

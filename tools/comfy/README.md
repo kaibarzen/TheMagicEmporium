@@ -127,6 +127,8 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 
 Judge edges on the art they'll sit on, not on white: paste the cutout over the theme's background (or check it in the story) before accepting it.
 
+Retries spend credits too. A theme's art has a budget of 120 credits, retries included: keep a tally and ask before any run that would go past it. See [Credit budget](../../documentation/Themes.md#credit-budget-120-per-theme).
+
 #### Aspect ratio
 
 The example tentacles are in [`packages/ui/src/components/item/stories/background/edges/`](../../packages/ui/src/components/item/stories/background/edges), one tentacle per ratio (**Edges/Tentacle**) and eight 9:16 examples (**Edges/Examples**: spider, angel wing, crystal cluster, thorned vine, ice, fire, eyes, purple eyes).
