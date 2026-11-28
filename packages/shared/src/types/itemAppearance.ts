@@ -11,6 +11,17 @@ export type AppearanceImage = "NONE" | (string & {});
 export type AppearanceColor = string & {};
 
 /**
+ * Colours a card colour loops through instead of holding one: it blends
+ * slowly from each colour into the next, then from the last back into the
+ * first. Keep every colour light enough to read on the card's dark backdrop.
+ */
+export type ColorCycle = [
+	AppearanceColor,
+	AppearanceColor,
+	...AppearanceColor[],
+];
+
+/**
  * Cloud design on the golden line under the header art; only visible when the
  * header has an image. NONE leaves the line bare.
  */
@@ -161,15 +172,17 @@ export interface ItemAppearance {
 	colors?: {
 		/**
 		 * Accent for the rarity label, pips, seal, glows and the legendary
-		 * ember. AUTO uses the rarity colour. Defaults to AUTO
+		 * ember. AUTO uses the rarity colour; a ColorCycle loops through its colours.
+		 * Defaults to AUTO
 		 */
-		accent?: "AUTO" | AppearanceColor;
+		accent?: "AUTO" | AppearanceColor | ColorCycle;
 		/**
 		 * Metal of the frame, corners, rules, dividers, footer and clouds; its
 		 * lighter and darker shades are mixed from this one colour. AUTO uses
-		 * the rarity's metal (iron, bronze, silver, amethyst, gold). Defaults to AUTO
+		 * the rarity's metal (iron, bronze, silver, amethyst, gold); a ColorCycle
+		 * loops through its colours. Defaults to AUTO
 		 */
-		metal?: "AUTO" | AppearanceColor;
+		metal?: "AUTO" | AppearanceColor | ColorCycle;
 	};
 	background?: {
 		/** Defaults to NONE */

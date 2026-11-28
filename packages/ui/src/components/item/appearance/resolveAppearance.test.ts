@@ -14,6 +14,7 @@ import {
 	SMOKE_AMOUNT,
 } from "../particles/particleAmount";
 import { sparkleAmount } from "../sparkles/sparkleDensity";
+import { cycleAccent, cycleMetal } from "./colorCycle";
 import { RARITY_COLOR } from "./colors";
 import { resolveAppearance } from "./resolveAppearance";
 
@@ -551,6 +552,7 @@ describe("resolveAppearance", () => {
 		expect(appearance.colors).toEqual({
 			accent: RARITY_COLOR[Rarity.VeryRare],
 			metal: RARITY_METAL[Rarity.VeryRare],
+			cycles: false,
 		});
 	});
 
@@ -580,5 +582,49 @@ describe("resolveAppearance", () => {
 		// ASSERT
 		expect(appearance.colors.accent).toBe(RARITY_COLOR[Rarity.Common]);
 		expect(appearance.colors.metal).toEqual(metalFromColor("#7f9bb8"));
+	});
+
+	it("loops the accent through the listed colours", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Rare;
+		item.appearance = { colors: { accent: ["#ffd166", "#9d0208"] } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.colors.accent).toBe(cycleAccent(["#ffd166", "#9d0208"]));
+		expect(appearance.colors.metal).toBe(RARITY_METAL[Rarity.Rare]);
+		expect(appearance.colors.cycles).toBe(true);
+	});
+
+	it("loops the metal through the listed colours", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Rare;
+		item.appearance = { colors: { metal: ["#3fd0c9", "#7f9bb8"] } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.colors.accent).toBe(RARITY_COLOR[Rarity.Rare]);
+		expect(appearance.colors.metal).toEqual(
+			metalFromColor(cycleMetal(["#3fd0c9", "#7f9bb8"])),
+		);
+		expect(appearance.colors.cycles).toBe(true);
+	});
+
+	it("holds still with fixed colours", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { colors: { accent: "#3fd0c9", metal: "#7f9bb8" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.colors.cycles).toBe(false);
 	});
 });

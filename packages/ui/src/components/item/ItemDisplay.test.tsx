@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { fireEvent, render } from "@testing-library/react";
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { COLOR_CYCLE_CLASS } from "./appearance/colorCycle";
 import { ITEM_CARD_SELECTOR, ItemDisplay } from "./ItemDisplay";
 
 describe("ItemDisplay", () => {
@@ -483,5 +484,43 @@ describe("ItemDisplay", () => {
 
 		// ASSERT
 		expect(view.container.querySelector('[data-smoke="BLACK"]')).not.toBeNull();
+	});
+
+	it("runs the colour cycle on a card with cycling colours", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { colors: { accent: ["#ff0000", "#00ff00"] } };
+
+		// ACT
+		const view = render(<ItemDisplay item={item} />);
+
+		// ASSERT
+		const frame = view.container.firstElementChild as HTMLElement;
+		expect(frame.classList.contains(COLOR_CYCLE_CLASS)).toBe(true);
+	});
+
+	it("runs the colour cycle on a frameless card too", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { colors: { metal: ["#ff0000", "#00ff00"] } };
+
+		// ACT
+		const view = render(<ItemDisplay item={item} hideFrame />);
+
+		// ASSERT
+		const card = view.container.firstElementChild as HTMLElement;
+		expect(card.classList.contains(COLOR_CYCLE_CLASS)).toBe(true);
+	});
+
+	it("runs no colour cycle on a card with fixed colours", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+
+		// ACT
+		const view = render(<ItemDisplay item={item} />);
+
+		// ASSERT
+		const frame = view.container.firstElementChild as HTMLElement;
+		expect(frame.classList.contains(COLOR_CYCLE_CLASS)).toBe(false);
 	});
 });

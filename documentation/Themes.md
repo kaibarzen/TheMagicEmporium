@@ -198,6 +198,8 @@ Random items always keep their rarity's colours (accent and metal), so a card's 
 
 Hand-made items, such as uniques and relics of past characters, are the only items that set their own colours. That freedom is what sets them apart from random items.
 
+That includes colour cycles: give `accent` or `metal` a list of two or more colours instead of one, and it loops slowly through them, blending from each into the next and from the last back into the first (`"colors": { "accent": ["#ff1a1a", "#7a0000"], "metal": ["#ff1a1a", "#7a0000"] }`). Accent and metal change in step; the metal is tempered toward grey. Keep every colour light enough to read on the card's dark backdrop. Cycles are colours, not effects, so only hand-made items can wear them. The Colors stories hold ready-made palettes (rainbow, opal, ember, aurora, frost, blood and more) to copy from.
+
 Themes set their mood through everything else: the art, edges, smoke and ember colours, the gleam and the name.
 
 ---

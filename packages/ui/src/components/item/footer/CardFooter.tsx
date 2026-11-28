@@ -94,7 +94,7 @@ export const CardFooter = (props: CardFooterProps): ReactElement => {
 				<path
 					className={styles.seal}
 					d={`M${CENTER} 5 L${CENTER + 4} 9 L${CENTER} 13 L${CENTER - 4} 9 Z`}
-					fill={props.rarityColor}
+					style={{ fill: props.rarityColor }}
 				/>
 			</svg>
 		</div>

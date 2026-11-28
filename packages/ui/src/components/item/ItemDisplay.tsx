@@ -9,7 +9,8 @@ import {
 	useMemo,
 	useRef,
 } from "react";
-import { colorStyle } from "./appearance/colors";
+import { joinClasses } from "../../utils/joinClasses";
+import { colorClassName, colorStyle } from "./appearance/colors";
 import {
 	type ResolvedEdge,
 	resolveAppearance,
@@ -132,6 +133,8 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 	// The accent marks the rarity; the metal (iron, bronze, silver, gold) is the structure
 	const rarityColor = appearance.colors.accent;
 	const rarityStyle = colorStyle(appearance.colors);
+	// Cycling colours need their cycle run on every element that wears them
+	const colorClass = colorClassName(appearance.colors);
 	const sparkles = appearance.effects.sparkles;
 	const reveal = appearance.effects.reveal;
 	const cardRef = useRef<HTMLDivElement | null>(null);
@@ -212,7 +215,10 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 			initial={{ opacity: 0 }}
 			animate={{ opacity: 1 }}
 			transition={{ duration: 0.2, ease: "easeOut" }}
-			className={hasHeaderImage ? styles.withArt : undefined}
+			className={joinClasses([
+				hasHeaderImage ? styles.withArt : undefined,
+				colorClass,
+			])}
 			style={rarityStyle}
 		>
 			<div
@@ -316,7 +322,10 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 	}
 
 	return (
-		<div className={styles.frame} style={rarityStyle}>
+		<div
+			className={joinClasses([styles.frame, colorClass])}
+			style={rarityStyle}
+		>
 			<div className={styles.aura} aria-hidden="true" />
 			{card}
 		</div>

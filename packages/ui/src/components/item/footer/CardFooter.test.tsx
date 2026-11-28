@@ -8,7 +8,10 @@ describe("CardFooter", () => {
 		const view = render(<CardFooter rarityColor="#ee7e3e" />);
 
 		// ASSERT
-		expect(view.container.querySelector('path[fill="#ee7e3e"]')).not.toBeNull();
+		const seal = Array.from(view.container.querySelectorAll("path")).find(
+			(path: SVGPathElement): boolean => path.style.fill === "#ee7e3e",
+		);
+		expect(seal).toBeDefined();
 	});
 
 	it("is hidden from assistive technology", () => {

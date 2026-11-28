@@ -1,0 +1,33 @@
+/*
+ * How far through its loop every colour cycle is, from 0 to 1. Registered as
+ * a number so it can be animated; it inherits, so everything inside the
+ * cycling element follows it and the accent and metal change in step.
+ */
+@property --cycle-phase {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.cycle {
+	animation: phase 16s linear infinite;
+}
+
+/*
+ * Both ends are explicit: a missing "from" would start each nested cycling
+ * element at the phase it inherits, so inner elements would race ahead.
+ */
+@keyframes phase {
+	from {
+		--cycle-phase: 0;
+	}
+	to {
+		--cycle-phase: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cycle {
+		animation: none;
+	}
+}

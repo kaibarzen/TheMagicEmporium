@@ -2,8 +2,10 @@ import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.deta
 import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { type CSSProperties, type ReactElement, useMemo } from "react";
+import { joinClasses } from "../../../utils/joinClasses";
 import {
 	type CardColors,
+	colorClassName,
 	colorStyle,
 	rarityColors,
 } from "../appearance/colors";
@@ -149,7 +151,7 @@ const Divider = (props: DividerProps): ReactElement => {
 						/>
 						<path
 							d={`M${cx} 4.5 L${cx + 2.5} 7 L${cx} 9.5 L${cx - 2.5} 7 Z`}
-							fill={props.fill}
+							style={{ fill: props.fill }}
 						/>
 					</g>
 				);
@@ -181,7 +183,14 @@ export const Header = (props: HeaderProps): ReactElement => {
 	} as CSSProperties;
 
 	return (
-		<div className={`${styles.root} ${depth.front}`} style={style}>
+		<div
+			className={joinClasses([
+				styles.root,
+				depth.front,
+				colorClassName(colors),
+			])}
+			style={style}
+		>
 			<div className={styles.rarityRow}>
 				<span className={`${styles.rule} ${styles.ruleLeft}`} />
 				<Diamond size={6} fill={color} />

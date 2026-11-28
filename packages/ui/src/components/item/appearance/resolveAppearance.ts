@@ -10,6 +10,7 @@ import type {
 	GleamStyle,
 	HeaderDeco,
 	Intensity,
+	ItemAppearance,
 	RevealStyle,
 	SmokeStyle,
 } from "@tme/shared/src/types/itemAppearance";
@@ -19,7 +20,7 @@ import { autoCloud } from "../clouds/autoCloud";
 import { CloudVariant } from "../clouds/CloudDecoration";
 import { CornerVariant, DEFAULT_CORNER_VARIANT } from "../corners/CardCorners";
 import { CornerDetail, RARITY_CORNER_DETAIL } from "../corners/cornerDetail";
-import { metalFromColor } from "../metal/metal";
+import { type Metal, metalFromColor } from "../metal/metal";
 import {
 	emberAmount,
 	fullSmokeAmount,
@@ -28,6 +29,7 @@ import {
 import { isFullSmoke } from "../particles/smokeSystem";
 import { sparkleAmount } from "../sparkles/sparkleDensity";
 import { autoGleam, autoTilt } from "../tilt/tilt";
+import { cycleAccent, cycleMetal } from "./colorCycle";
 import { type CardColors, rarityColors } from "./colors";
 
 export interface ResolvedEdge {
@@ -39,6 +41,8 @@ export interface ResolvedEdge {
 	 */
 	guess: boolean;
 }
+
+type ItemColors = NonNullable<ItemAppearance["colors"]>;
 
 /** An item's appearance with every AUTO and missing field turned into a concrete value */
 export interface ResolvedAppearance {
@@ -87,16 +91,37 @@ export interface ResolvedAppearance {
 	};
 }
 
+const resolveAccent = (
+	accent: ItemColors["accent"],
+	fallback: string,
+): string => {
+	if (accent === undefined || accent === "AUTO") {
+		return fallback;
+	}
+	if (Array.isArray(accent)) {
+		return cycleAccent(accent);
+	}
+	return accent;
+};
+
+const resolveMetal = (metal: ItemColors["metal"], fallback: Metal): Metal => {
+	if (metal === undefined || metal === "AUTO") {
+		return fallback;
+	}
+	if (Array.isArray(metal)) {
+		return metalFromColor(cycleMetal(metal));
+	}
+	return metalFromColor(metal);
+};
+
 const resolveColors = (item: AbstractItem): CardColors => {
 	const colors = rarityColors(item.rarity);
 	const accent = item.appearance.colors?.accent;
 	const metal = item.appearance.colors?.metal;
 	return {
-		accent: accent === undefined || accent === "AUTO" ? colors.accent : accent,
-		metal:
-			metal === undefined || metal === "AUTO"
-				? colors.metal
-				: metalFromColor(metal),
+		accent: resolveAccent(accent, colors.accent),
+		metal: resolveMetal(metal, colors.metal),
+		cycles: Array.isArray(accent) || Array.isArray(metal),
 	};
 };
 

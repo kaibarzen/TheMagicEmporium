@@ -116,7 +116,11 @@ describe("Header", () => {
 
 	it("wears the colours it is given instead of its rarity's", () => {
 		// ARRANGE
-		const colors = { accent: "#3fd0c9", metal: metalFromColor("#7f9bb8") };
+		const colors = {
+			accent: "#3fd0c9",
+			metal: metalFromColor("#7f9bb8"),
+			cycles: false,
+		};
 
 		// ACT
 		const view = render(
