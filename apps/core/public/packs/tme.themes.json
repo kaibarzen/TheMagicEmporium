@@ -1593,6 +1593,216 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.FOREST_FLOOR_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Moss-Soft {base}",
+				"{rarity} Loamy {base}",
+				"{rarity} Dew-Damp {base}",
+				"{rarity} Toadstool {base}",
+				"{rarity} Leaf-Strewn {base}",
+				"{rarity} Snail-Trailed {base}",
+				"{rarity} {adjective} {base} of the Forest Floor",
+				"{rarity} {adjective} {base} of Soft Moss"
+			],
+			"description": [
+				"A soft cushion of moss grows on one side of it. It is always cool and a little damp, like the forest after rain.",
+				"A tiny red toadstool pushes up from it every few days. Picked, it is back by the next morning.",
+				"It smells of damp earth and fallen leaves, even after a week on the road.",
+				"A small snail lives on it and never seems to go anywhere. Set on a leaf, it is back by dusk.",
+				"It was found half-buried in leaf litter on the forest floor. Bits of leaf still turn up stuck to it.",
+				"Beads of dew gather on it every morning, wherever it spent the night.",
+				"It lay on a mossy log for a whole summer. It still feels warm the way a sunlit log does.",
+				"Moss creeps over every new scratch on it and covers it, soft and green, within a day.",
+				"Holding it for a while feels like sitting down after a long walk.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestFloor/forestFloorFrame.png",
+						"{backgroundPath}/themes/forestFloor/forestFloorFrameFern.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestFloor/forestFloor.jpg",
+						"{backgroundPath}/themes/forestFloor/forestFloorStump.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFern.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFungus.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottomStone.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.FOREST_FLOOR_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Moss-Soft {base}",
+				"{rarity} Moss-Cushioned {base}",
+				"{rarity} Toadstool-Crowned {base}",
+				"{rarity} Fern-Cradled {base}",
+				"{rarity} Mosswoven {base}",
+				"{rarity} Rain-Sweet {base}",
+				"{rarity} {adjective} {base} of the Quiet Wood",
+				"{rarity} {adjective} {base} of the Mossy Hollow",
+				"{rarity} {adjective} {base} of Slow Rain"
+			],
+			"description": [
+				"Thick, springy moss covers most of it, and two red toadstools grow out of the moss and never wilt.",
+				"Ferns unfurl from its cracks in slow green curls. They lean toward the light, wherever it is kept.",
+				"A little patch of forest floor grows on it: moss, leaf litter, a sprig of clover and a snail asleep in its shell.",
+				"It was pulled out of the moss beneath a fallen oak. Woodlice and beetles still make their homes in it.",
+				"Its owner sleeps soundly with it close by and wakes smelling of moss and morning rain.",
+				"Rain falling on it sounds like rain on a forest canopy, soft and far away, even indoors.",
+				"It lay for years in a quiet glade where deer come to rest. Small animals still settle near it without fear.",
+				"Mushrooms push up through its moss in little rings and sink back into it by noon.",
+				"The moss on it stays green and soft through the coldest winter and the driest summer.",
+				"It casts a faint, dappled shade, as if leaves were stirring somewhere above it."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestFloor/forestFloorFrame.png",
+						"{backgroundPath}/themes/forestFloor/forestFloorFrameFern.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestFloor/forestFloor.jpg",
+						"{backgroundPath}/themes/forestFloor/forestFloorStump.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFern.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFungus.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottomStone.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.FOREST_FLOOR_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Moss-Blanketed {base}",
+				"{rarity} Toadstool-Crowned {base}",
+				"{rarity} Deep-Moss {base}",
+				"{rarity} Slumbering {base}",
+				"{rarity} Sun-Dappled {base}",
+				"{rarity} Woodland-Hearted {base}",
+				"{rarity} {adjective} {base} of the Sleeping Forest",
+				"{rarity} {adjective} {base} of the Endless Green",
+				"{rarity} {adjective} {base} of Long Afternoons"
+			],
+			"description": [
+				"It is more forest floor than item now: deep moss, ferns, toadstools and leaf litter all grow on it at once.",
+				"Wherever it rests overnight, moss spreads around it in a soft green ring, and toadstools rise in the ring.",
+				"A deep green quiet settles around it. Birdsong drops to a murmur and the wind slows, as if the forest were dozing.",
+				"It was dug from the floor of a forest older than any kingdom. That old wood still breathes slowly through its moss.",
+				"Its owner dreams of long afternoons in sunlit woods and wakes rested, however short the night.",
+				"Deer, foxes and hares bed down around its owner's camp at night. By dawn they are gone, leaving only hollows in the moss.",
+				"It keeps the forest's seasons: ferns in spring, flowers in summer, red toadstools in autumn, and soft brown moss all winter.",
+				"It smells so strongly of rain on warm moss that every room it enters feels like a forest clearing.",
+				"It was left in a hollow log for a hundred years. The forest grew into it and never quite let go."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/forestFloor/forestFloorFrame.png",
+						"{backgroundPath}/themes/forestFloor/forestFloorFrameFern.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/forestFloor/forestFloor.jpg",
+						"{backgroundPath}/themes/forestFloor/forestFloorStump.jpg"
+					],
+					"blur": ["PARALLAX", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFern.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorTopFungus.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/forestFloor/forestFloorBottomStone.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["GOLDEN"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

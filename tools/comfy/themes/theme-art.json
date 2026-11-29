@@ -625,5 +625,96 @@
 		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombFrameDrip.png",
 		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, deep warm brown-black shadows",
 		"subject": "One thick, slow stream of golden honey, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, pouring in from the top-right corner and running down along the right border to about two thirds of the way down, ending in one big fat rounded drip that stays attached; and one much smaller chunk of honeycomb in the bottom-left corner, cut off by the borders, just a few broad blocky hexagon cells; no bees, no loose drops, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
+	},
+	"forestFloor": {
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloor.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A calm, quiet forest floor seen close up in soft morning light: thick soft cushions of bright moss cover a fallen log and the earth along the bottom, a small cluster of red toadstools with white spots grows out of the moss, a few curled fern fronds and fallen leaves lie among it, and a few soft shafts of daylight slant down from the top through a gentle haze; peaceful and restful, no creatures, no glowing lights; the middle of the image stays mostly dim open space in soft teal-green shade",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown earth and bark, a few red toadstool caps with white spots, streaky pale golden-green highlights where soft daylight falls, calm deep teal-green shadows"
+	},
+	"forestFloorStump": {
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorStump.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "An old tree stump seen close up from low on the forest floor in soft daylight: the broad stump fills the bottom, wrapped in deep cushions of moss, with a few shelf fungi on its side, two red toadstools with white spots and a small snail on the moss; mossy roots and drooping fern fronds hang down from a bank along the top; peaceful and restful, no glowing lights; the middle of the image stays mostly dim open space in soft teal-green shade. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown earth and bark, a few red toadstool caps with white spots, streaky pale golden-green highlights where soft daylight falls, calm deep teal-green shadows"
+	},
+	"forestFloorTopFern.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/forestFloor/forestFloor.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark and earth, red toadstool caps with white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"detail": null,
+		"subject": "Exactly two big broad fern fronds, and no others, drooping down from the top border, of clearly different lengths: the longer one arches down to only about half of the way and bends gently to the right, the shorter one ends about a quarter of the way down; the whole lower half of the image stays completely empty; with one shaggy clump of moss where they start along the top-left; broad leaflets loosely painted, no thin stems; every frond starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else, no beam, no ledge, no strip or bar along the top border, no loose leaves, no creatures",
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorTopFern.9x16.png",
+		"note": "Redone: seed 42 drew three fronds that hung down almost the full height of the image."
+	},
+	"forestFloorTopFungus.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/forestFloor/forestFloor.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark and earth, red toadstool caps with white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"detail": null,
+		"subject": "Exactly one thick, crooked mossy branch, no wider than a sixth of the image, reaching in from the top-left corner and running down diagonally to the right, ending about a third of the way down; soft cushions of moss along its top, three broad shelf fungi of clearly different sizes growing from its underside, one short clump of moss draping from it, and one small cluster of two red toadstools near its tip; the branch starts AT the very top border and is cut off only by it, its tip is a soft, ragged, moss-covered end, never a sawn face, no stump or flat cut anywhere else; with no twigs or side branches; the whole lower two thirds of the image stays completely empty; no loose leaves, no creatures",
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorTopFungus.9x16.png",
+		"note": "Redone: seed 42 of a fallen-log subject drew one huge trunk that filled a third of the width and ran 90% of the way down."
+	},
+	"forestFloorBottom.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/forestFloor/forestFloor.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark and earth, red toadstool caps with white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"detail": null,
+		"subject": "A soft, lopsided clump of thick moss rising from the bottom border, highest on the left at about a third of the way up and sloping down to the right, its top a bumpy line of rounded moss cushions; growing out of it, exactly three red toadstools with white spots of clearly different heights, the tallest reaching about half of the way up, and one curled fern frond; no wide flat band along the border, no puddle, no loose leaves, no creatures",
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorBottom.9x16.png"
+	},
+	"forestFloorBottomStone.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/forestFloor/forestFloor.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark and earth, red toadstool caps with white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"detail": null,
+		"subject": "One big rounded stone on the right, cut off by the bottom border and rising to about a third of the way up, wrapped in a thick blanket of soft moss, with one small snail resting on top; and on the left a much taller cluster of exactly two big fern fronds rising from the bottom border and unfurling, the taller one reaching about half of the way up; no ground, no wide band along the border, no loose leaves",
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorBottomStone.9x16.png"
+	},
+	"forestFloorFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 7,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorFrame.png",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark, red toadstool caps with a few big white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"subject": "One thick, soft cushion of bright moss, no taller than a fifth of the image, lying flat against the top border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the top-left corner and running along the top border to about two thirds of the way across, with exactly two big red toadstools with white spots growing out of its end, one much bigger than the other; and one much smaller tuft of moss in the bottom-right corner, cut off by the borders; only moss, no bark, no wood, no log; one bold solid shape each, just a few broad tufts suggest moss, no specks, no thin stems; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"note": "Redone: seed 42 drew a thick mossy log floating off the borders with a sawn bark stump, covering 24% of the middle."
+	},
+	"forestFloorFrameFern": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorFrameFern.png",
+		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark, red toadstool caps with a few big white spots, streaky pale golden-green highlights, deep teal-green shadows",
+		"subject": "One very thick, broad fern frond with a few big blocky leaflets and no thin stems, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, hanging down from the top-right corner along the right border to about two thirds of the way down, its tip curled into one big simple curl; and one much smaller mossy clump with one red toadstool with white spots in the bottom-left corner, cut off by the borders; no specks, no loose leaves; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
 	}
 }

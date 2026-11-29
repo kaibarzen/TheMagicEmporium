@@ -375,3 +375,36 @@ export const HoneycombLoud: Story = {
 		),
 	},
 };
+
+/** Forest floor, quiet (common): always a new name; drooping ferns or a mossy branch with shelf fungi at the top, toadstools in moss or a mossy stone at the bottom, and the forest floor art, are each only a chance. */
+export const ForestFloorQuiet: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.FOREST_FLOOR_QUIET",
+			Rarity.Common,
+			Equipment.LeatherArmor,
+		),
+	},
+};
+
+/** Forest floor, moderate (rare): always ferns or a mossy branch at the top, or toadstools or a mossy stone at the bottom; good chances for the forest floor art, white morning mist and mild sparkles. */
+export const ForestFloorModerate: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.FOREST_FLOOR_MODERATE",
+			Rarity.Rare,
+			Equipment.LeatherArmor,
+		),
+	},
+};
+
+/** Forest floor, loud (legendary): everything at once: parallax forest floor art, an edge at the top or bottom, golden motes drifting like pollen in sunlight, white mist, a sweeping gleam, sparkles and a strong tilt. */
+export const ForestFloorLoud: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.FOREST_FLOOR_LOUD",
+			Rarity.Legendary,
+			Equipment.LeatherArmor,
+		),
+	},
+};
