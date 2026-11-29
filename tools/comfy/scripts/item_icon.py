@@ -64,6 +64,13 @@ GENERATE_REFS = {
 }
 
 
+def read_output(ref: str) -> bytes:
+    """Read one output image. comfy-cli reports a local run's outputs as file paths, older versions as /view URLs."""
+    if ref.startswith(("http://", "https://")):
+        return urllib.request.urlopen(ref).read()
+    return Path(ref).read_bytes()
+
+
 def upload(path: Path, name: str) -> None:
     subprocess.run(
         ["curl", "-sf", "-F", f"image=@{path};filename={name}", "-F", "overwrite=true", f"{SERVER}/upload/image"],
@@ -138,8 +145,8 @@ def run(wf: dict, flat: str) -> tuple[bytes, bytes]:
     if not env["ok"]:
         sys.exit(f"comfy run failed: {env['error']['message']}\n{env['error'].get('hint', '')}")
     outputs = env["data"]["outputs_by_node"]
-    icon = urllib.request.urlopen(outputs["5"][0]).read()
-    cutout = urllib.request.urlopen(outputs["7"][0]).read()
+    icon = read_output(outputs["5"][0])
+    cutout = read_output(outputs["7"][0])
     return icon, cutout
 
 

@@ -92,6 +92,13 @@ MODERATE_DETAIL = (
 )
 
 
+def read_output(ref: str) -> bytes:
+    """Read one output image. comfy-cli reports a local run's outputs as file paths, older versions as /view URLs."""
+    if ref.startswith(("http://", "https://")):
+        return urllib.request.urlopen(ref).read()
+    return Path(ref).read_bytes()
+
+
 def upload(path: Path) -> str:
     name = "tme_ref_" + path.name
     subprocess.run(
@@ -252,11 +259,11 @@ def main() -> None:
 
     if entry["workflow"] in ("background-edge", "icon-frame"):
         outputs = run(edge_workflow(args.key, entry, seed), args.key)
-        painted = urllib.request.urlopen(outputs["5"][0]).read()
-        final = urllib.request.urlopen(outputs["7"][0]).read()
+        painted = read_output(outputs["5"][0])
+        final = read_output(outputs["7"][0])
     elif entry["workflow"] == "armor-background":
         outputs = run(background_workflow(args.key, entry, seed), args.key)
-        painted = urllib.request.urlopen(outputs["5"][0]).read()
+        painted = read_output(outputs["5"][0])
         final = painted
     else:
         sys.exit(f"Unknown workflow {entry['workflow']!r} for {args.key!r}")

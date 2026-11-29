@@ -557,5 +557,73 @@
 		"file": "apps/core/public/backgrounds/themes/hoard/hoardFrameCoins.png",
 		"palette": "rich gold and warm amber coins and metal, streaky bright yellow-gold highlights, a few deep ruby red and emerald green jewel accents, deep warm brown-black shadows",
 		"subject": "One thick, dense cascade of gold coins, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, pouring in from the top-right corner and running down along the right border to about two thirds of the way down, one connected solid stream of big overlapping coins; and one much smaller jewelled gold goblet tipped over in the bottom-left corner, cut off by the borders, a few big coins spilling from it; no loose coins, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
+	},
+	"honeycomb": {
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycomb.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "The inside of a wild beehive seen close up: huge slabs of honeycomb hang down from the top, thick honey oozing out of the broken cells and running down in long heavy drips, honey pooling and glistening in the comb heaped along the bottom, a few bees crawling over the wax; the middle of the image stays mostly dark open space",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, a few small dark brown and gold bees, deep warm brown-black shadows"
+	},
+	"honeycombHollow": {
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombHollow.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A hollow in an old tree trunk seen close up, its inner walls overgrown with flat sheets of wild honeycomb: the comb hangs down from the top and clings along both sides, honey welling out of the cells and running down the rough bark in thick streams, a swarm of bees drifting up one side like a trail of golden sparks; along the bottom the honey gathers in the dark wood among a few broken pieces of comb; the middle of the image stays mostly dark open space. The whole image is painted with the same rich, finished brushwork from top to bottom: the bottom is as fully painted as the top, no unfinished sketchy areas, no loose scribbles",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, dark brown bark, streaky bright golden highlights where the light shines through the honey, a few small dark brown and gold bees, deep warm brown-black shadows",
+		"note": "Redone: the first version (with a sword hilt in the comb along the bottom) turned sketchy and unfinished towards the bottom."
+	},
+	"honeycombTopComb.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/honeycomb/honeycomb.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, deep warm brown-black shadows",
+		"detail": null,
+		"subject": "Exactly two flat, broad sheets of wild honeycomb hanging straight down from the top border side by side, one slightly in front of the other, shaped like ragged curtains: each sheet is wider than it is long, flat and straight, not curved, not bent, not tapering to a point, with a ragged, gently rounded lower edge; the bigger sheet reaches about half of the way down, the smaller one about a third; a regular grid of hexagon cells across their flat faces, loosely painted; short thick honey drips hang from their lower edges and stay attached; both sheets start AT the very top border and are cut off only by it: the comb itself touches the image's top edge, with nothing above it or joining the sheets, no branch, no beam, no board, no ledge, no strip or bar along the top border, no stump or flat cut anywhere else, no loose drops, no bees",
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombTopComb.9x16.png",
+		"note": "Redone: the first version was one long, curved, tongue-shaped comb, which real honeycomb never is. Seed 42 of the redo hung the sheets from a full-width bar below an empty strip; the subject now forbids any strip or ledge."
+	},
+	"honeycombBottom.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/honeycomb/honeycomb.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, deep warm brown-black shadows",
+		"detail": null,
+		"subject": "A low, lopsided heap of broken flat slabs of wild honeycomb rising from the bottom border, the slabs leaning against each other at different angles with straight, jagged broken edges, the heap rising highest on the left to about halfway up and much lower on the right, with gaps between the slabs; a regular grid of hexagon cells across their flat faces, loosely painted; honey running over the broken edges in thick streams that stay attached; no single tall upright shape, no rounded tip, nothing curved or tapering; no ground, no floor, no puddle, no wide band along the border, no loose drops, no bees",
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombBottom.9x16.png",
+		"note": "Redone: the first version was one tall, rounded, upright comb tower that read as phallic, and its long curved shape looked unnatural. The redo's heap ended in a ragged line about 90px above the bottom border; the crop makes it run off the border.",
+		"crop": {
+			"height": 1255
+		}
+	},
+	"honeycombFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombFrame.png",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, deep warm brown-black shadows",
+		"subject": "One very thick lumpy slab of wild honeycomb, hugging the borders closely and staying within the outer fifth of the image, growing in from the top-left corner and along the top border to about two thirds of the way across, just a few broad blocky hexagon cells, with one fat honey drip hanging off it that stays attached; and one much smaller lump of honeycomb in the bottom-right corner, cut off by the borders; one bold solid shape each, no bees, no loose drops, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else, no thin strands"
+	},
+	"honeycombFrameDrip": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/honeycomb/honeycombFrameDrip.png",
+		"palette": "rich amber and deep orange-gold honey, waxy pale yellow and ochre honeycomb, streaky bright golden highlights where the light shines through the honey, deep warm brown-black shadows",
+		"subject": "One thick, slow stream of golden honey, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, pouring in from the top-right corner and running down along the right border to about two thirds of the way down, ending in one big fat rounded drip that stays attached; and one much smaller chunk of honeycomb in the bottom-left corner, cut off by the borders, just a few broad blocky hexagon cells; no bees, no loose drops, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
 	}
 }

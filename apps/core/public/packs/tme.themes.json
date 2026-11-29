@@ -1407,6 +1407,192 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.HONEYCOMB_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Honeyed {base}",
+				"{rarity} Waxen {base}",
+				"{rarity} Sticky {base}",
+				"{rarity} Beeswaxed {base}",
+				"{rarity} Clover-Sweet {base}",
+				"{rarity} Honey-Glazed {base}",
+				"{rarity} {adjective} {base} of the Meadow",
+				"{rarity} {adjective} {base} of Sweet Clover"
+			],
+			"description": [
+				"A thin glaze of honey coats it. It never dries, and it never quite wipes off.",
+				"A single bee follows it everywhere. Swat it away and it is back within the hour.",
+				"It smells of clover and warm wax, like a summer meadow at noon.",
+				"A curl of beeswax has hardened on it. It goes soft and warm in its owner's hand and nobody else's.",
+				"It was pulled out of an abandoned hive. Bees still land on it and walk in slow circles.",
+				"Ants find it within minutes wherever it is set down, then leave without taking anything.",
+				"Held to the ear, it hums very faintly, like a hive a long way off.",
+				"It was left too long in a beekeeper's shed. Every morning there is a fresh bead of honey on it.",
+				"Its owner's fingers smell of honey for days after touching it.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/honeycomb/honeycombFrame.png",
+						"{backgroundPath}/themes/honeycomb/honeycombFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/honeycomb/honeycomb.jpg",
+						"{backgroundPath}/themes/honeycomb/honeycombHollow.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombTopComb.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombBottom.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.HONEYCOMB_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Honeyed {base}",
+				"{rarity} Waxen {base}",
+				"{rarity} Hive-Grown {base}",
+				"{rarity} Comb-Crusted {base}",
+				"{rarity} Amber-Soaked {base}",
+				"{rarity} Swarm-Kissed {base}",
+				"{rarity} {adjective} {base} of the Hive",
+				"{rarity} {adjective} {base} of the Golden Comb",
+				"{rarity} {adjective} {base} of the Humming Swarm"
+			],
+			"description": [
+				"Honeycomb has grown over it in thick, lumpy shelves. The cells are full, and they refill overnight.",
+				"A small colony of bees lives in it. They come and go through cracks too narrow to see.",
+				"Honey wells up from it in slow golden beads and runs down it without ever dripping off.",
+				"It was cut out of a wild comb in a hollow oak. Bees still come looking for it at dusk.",
+				"It drones softly when its owner is calm and buzzes sharp and angry when they are afraid.",
+				"Fresh wax creeps over every scratch and chip on it and seals it shut by morning.",
+				"Bees settle on its owner's hands without stinging, as if they know one of their own.",
+				"It spent a whole summer inside a hive. It came out heavy, warm and dripping, and it has never cooled.",
+				"Smoke makes it go quiet and still, the way a hive does, and the silence feels like listening.",
+				"The honey in its comb tastes of whatever flowers grow where its owner last slept."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/honeycomb/honeycombFrame.png",
+						"{backgroundPath}/themes/honeycomb/honeycombFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/honeycomb/honeycomb.jpg",
+						"{backgroundPath}/themes/honeycomb/honeycombHollow.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombTopComb.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombBottom.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"gleam": ["SWEEP", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.HONEYCOMB_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Hive-Born {base}",
+				"{rarity} Hive-Hearted {base}",
+				"{rarity} Honey-Drowned {base}",
+				"{rarity} Swarm-Ridden {base}",
+				"{rarity} Queen's {base}",
+				"{rarity} Comb-Crusted {base}",
+				"{rarity} {adjective} {base} of the Endless Swarm",
+				"{rarity} {adjective} {base} of the Hive Queen",
+				"{rarity} {adjective} {base} of a Thousand Wings"
+			],
+			"description": [
+				"It is more hive than item now. Comb fills every hollow of it, and a whole swarm drones inside day and night.",
+				"A queen sleeps somewhere deep inside it. When it is carried, the swarm follows in a golden cloud.",
+				"Honey pours from it in a slow, steady stream and pools wherever it rests, drawing bees from miles around.",
+				"Its owner dreams of nothing but droning and wakes knowing which way the nearest flowers are.",
+				"It was carved out of a hive the size of a house. Every bee of that hive still knows where it is.",
+				"Bees crawl over its owner's skin and through their hair, and its owner has stopped minding.",
+				"Wax creeps over everything packed beside it and seals it into neat golden cells.",
+				"When anyone else reaches for it, the drone inside rises to a roar and the air fills with wings.",
+				"It was found dripping honey, and it has not stopped since. The honey comes out warm, like blood from something alive."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/honeycomb/honeycombFrame.png",
+						"{backgroundPath}/themes/honeycomb/honeycombFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/honeycomb/honeycomb.jpg",
+						"{backgroundPath}/themes/honeycomb/honeycombHollow.jpg"
+					],
+					"blur": ["WOBBLE", "WOBBLE", "PARALLAX"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombTopComb.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/honeycomb/honeycombBottom.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["GOLDEN"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["SWEEP", "HOLO"],
+					"sparkles": ["MEDIUM", "MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

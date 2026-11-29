@@ -342,3 +342,36 @@ export const HoardLoud: Story = {
 		),
 	},
 };
+
+/** Honeycomb, quiet (common): always a new name; sheets of comb hanging at the top or a heap of broken comb at the bottom, and the hive art, are each only a chance. */
+export const HoneycombQuiet: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HONEYCOMB_QUIET",
+			Rarity.Common,
+			Equipment.Breastplate,
+		),
+	},
+};
+
+/** Honeycomb, moderate (rare): always sheets of comb hanging at the top or a heap of broken comb at the bottom; good chances for the hive art, white beekeeper's smoke and a sweeping gleam. */
+export const HoneycombModerate: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HONEYCOMB_MODERATE",
+			Rarity.Rare,
+			Equipment.Breastplate,
+		),
+	},
+};
+
+/** Honeycomb, loud (legendary): everything at once: wobbling or parallax hive art, an edge at the top or bottom, golden embers, white smoke, a sweeping or holo gleam, sparkles and a strong tilt. */
+export const HoneycombLoud: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.HONEYCOMB_LOUD",
+			Rarity.Legendary,
+			Equipment.Breastplate,
+		),
+	},
+};
