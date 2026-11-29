@@ -1,4 +1,4 @@
-import type { JSX, ReactElement } from "react";
+import { type JSX, type ReactElement, useId } from "react";
 import { METAL } from "../../metal/metal";
 import styles from "../CardCorners.module.css";
 import { CornerDetail } from "../cornerDetail";
@@ -14,6 +14,32 @@ const DETAIL_RANK: Record<CornerDetail, number> = {
 	[CornerDetail.Stud]: 1,
 	[CornerDetail.Full]: 2,
 	[CornerDetail.Ornate]: 3,
+	[CornerDetail.Socketed]: 4,
+};
+
+/** A gem in a diamond setting over the card's corner (5, 5), lit from the top-left */
+const gem = (gradientId: string): ReactElement[] => {
+	return [
+		<polygon
+			key="setting"
+			points="5,-5 15,5 5,15 -5,5"
+			style={{ fill: METAL.lo, stroke: METAL.hi }}
+			strokeWidth={1.2}
+		/>,
+		<polygon
+			key="gem"
+			points="5,-1.5 11.5,5 5,11.5 -1.5,5"
+			fill={`url(#${gradientId})`}
+			stroke="none"
+		/>,
+		<polygon
+			key="facet"
+			points="5,0.5 7.5,3 5,5 2.5,3"
+			style={{ fill: METAL.pale }}
+			stroke="none"
+			opacity={0.55}
+		/>,
+	];
 };
 
 /**
@@ -24,6 +50,9 @@ const DETAIL_RANK: Record<CornerDetail, number> = {
  */
 export const FretCorners = (props: FretCornersProps): JSX.Element => {
 	const rank = DETAIL_RANK[props.detail ?? CornerDetail.Full];
+	const socketed = rank >= DETAIL_RANK[CornerDetail.Socketed];
+	// The gradient is shared by all four corners; ids must be valid in url(#…)
+	const gradientId = `gem-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
 	const layers: ReactElement[] = [];
 
 	layers.push(
@@ -49,13 +78,13 @@ export const FretCorners = (props: FretCornersProps): JSX.Element => {
 			<polygon
 				key="arm-top"
 				points="46,2 49,5 46,8 43,5"
-				style={{ fill: METAL.hi }}
+				style={{ fill: socketed ? "var(--rarity-color)" : METAL.hi }}
 				stroke="none"
 			/>,
 			<polygon
 				key="arm-left"
 				points="5,43 8,46 5,49 2,46"
-				style={{ fill: METAL.hi }}
+				style={{ fill: socketed ? "var(--rarity-color)" : METAL.hi }}
 				stroke="none"
 			/>,
 		);
@@ -75,6 +104,24 @@ export const FretCorners = (props: FretCornersProps): JSX.Element => {
 		);
 	}
 
+	// The gem sits over the stud, so it goes on last
+	if (socketed) {
+		layers.push(...gem(gradientId));
+	}
+
+	const defs = socketed ? (
+		<radialGradient id={gradientId} cx="35%" cy="30%" r="75%">
+			<stop offset="0%" style={{ stopColor: METAL.pale }} />
+			<stop offset="35%" style={{ stopColor: "var(--rarity-color)" }} />
+			<stop
+				offset="100%"
+				style={{
+					stopColor: "color-mix(in srgb, var(--rarity-color), #000 55%)",
+				}}
+			/>
+		</radialGradient>
+	) : undefined;
+
 	const drawing = (
 		<g
 			data-detail={props.detail ?? CornerDetail.Full}
@@ -87,8 +134,11 @@ export const FretCorners = (props: FretCornersProps): JSX.Element => {
 		</g>
 	);
 
-	const className =
-		rank >= DETAIL_RANK[CornerDetail.Ornate] ? styles.ember : undefined;
+	const className = socketed
+		? `${styles.ember} ${styles.socketed}`
+		: rank >= DETAIL_RANK[CornerDetail.Ornate]
+			? styles.ember
+			: undefined;
 
-	return fourCorners(drawing, undefined, className);
+	return fourCorners(drawing, defs, className);
 };

@@ -54,6 +54,21 @@ export const Stars: Story = {
 	args: { item: withAppearance({ header: { deco: "STARS" } }) },
 };
 
+/** STORM: dark storm clouds with lightning striking out of them. */
+export const Storm: Story = {
+	args: { item: withAppearance({ header: { deco: "STORM" } }) },
+};
+
+/** TALISMANS: yellow paper talismans fluttering on a cord. */
+export const Talismans: Story = {
+	args: { item: withAppearance({ header: { deco: "TALISMANS" } }) },
+};
+
+/** CAULDRONS: bronze ding cauldrons with an inscription round the belly. */
+export const Cauldrons: Story = {
+	args: { item: withAppearance({ header: { deco: "CAULDRONS" } }) },
+};
+
 /** NONE: A bare golden line. */
 export const None: Story = {
 	args: { item: withAppearance({ header: { deco: "NONE" } }) },

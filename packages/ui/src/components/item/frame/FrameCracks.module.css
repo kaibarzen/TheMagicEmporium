@@ -1,0 +1,43 @@
+/* Sits over the card's frame, the same size as the card */
+.root {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	pointer-events: none;
+}
+
+/* The heat leaking through: a soft blur of the crack in the accent */
+.heat {
+	fill: var(--rarity-color);
+	opacity: 0.55;
+	filter: blur(2px);
+}
+
+/* The bright molten core of the crack */
+.core {
+	fill: color-mix(in srgb, var(--rarity-color), #fff 40%);
+}
+
+/* Beats with the gems: same length and phase as the socketed corners' glow */
+.crack {
+	animation: glow 5s ease-in-out infinite;
+}
+
+@keyframes glow {
+	0%,
+	100% {
+		opacity: 0.55;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.crack {
+		animation: none;
+		opacity: 0.85;
+	}
+}

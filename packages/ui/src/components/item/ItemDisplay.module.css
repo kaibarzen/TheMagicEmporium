@@ -304,6 +304,16 @@
 }
 
 /*
+ * The header art sits above the card, so anything that reaches down past the
+ * golden line (storm lightning) is drawn over the frame instead of behind it.
+ * The art, halo and rune ring all end at the line, so nothing else overlaps.
+ */
+.breakoutLayer {
+	position: relative;
+	z-index: 1;
+}
+
+/*
  * Hover tilt (MILD 0.75deg, MEDIUM 1.5deg, STRONG 3deg, EXTREME 5deg). useCardTilt writes --tilt-x/--tilt-y
  * (-1..1) and data-tilting; the hovered side lifts toward the viewer, like
  * tipping a card up to the light. At rest there is no transform at all, so

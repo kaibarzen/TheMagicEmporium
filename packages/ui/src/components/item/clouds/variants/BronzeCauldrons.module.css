@@ -1,0 +1,6 @@
+/* The right side is drawn mirrored; turn each character back so it reads the right way round */
+:global([data-side="right"]) .glyph {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scaleX(-1);
+}

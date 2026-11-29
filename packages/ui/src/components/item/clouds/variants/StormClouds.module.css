@@ -1,0 +1,67 @@
+/* Bolts and the light they throw stay dark, then strike in a quick double flash */
+.flash {
+	opacity: 0;
+	animation: strike 6s linear infinite;
+}
+
+.late {
+	animation-duration: 8.5s;
+	animation-delay: -3s;
+}
+
+/* The right side strikes at its own moment, not in step with the left */
+:global([data-side="right"]) .flash {
+	animation-delay: -2.2s;
+}
+
+:global([data-side="right"]) .late {
+	animation-delay: -6.1s;
+}
+
+@keyframes strike {
+	0%,
+	86%,
+	100% {
+		opacity: 0;
+	}
+	87% {
+		opacity: 1;
+	}
+	88.5% {
+		opacity: 0.15;
+	}
+	90% {
+		opacity: 1;
+	}
+	93% {
+		opacity: 0;
+	}
+}
+
+/* The glow inside the clouds when a bolt strikes */
+.lit {
+	fill: color-mix(in srgb, var(--rarity-color), #fff 35%);
+	filter: blur(9px);
+}
+
+.boltGlow {
+	fill: none;
+	stroke: var(--rarity-color);
+	stroke-width: 4;
+	stroke-linejoin: round;
+	filter: blur(2px);
+}
+
+.bolt {
+	fill: none;
+	stroke: color-mix(in srgb, var(--rarity-color), #fff 70%);
+	stroke-width: 1.4;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flash {
+		animation: none;
+	}
+}

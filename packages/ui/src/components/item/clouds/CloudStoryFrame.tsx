@@ -1,10 +1,11 @@
 import { Rarity } from "@tme/library/src/item/item.types";
-import type { JSX, ReactNode } from "react";
+import { RARITY_COLOR } from "@tme/library/src/item/rarity";
+import type { CSSProperties, JSX, ReactNode } from "react";
 import { metalStyle } from "../metal/metal";
 
 export interface CloudStoryFrameProps {
 	children: ReactNode;
-	/** Metal of the line and decoration; gold when omitted */
+	/** Metal and accent of the line and decoration; very rare when omitted */
 	rarity?: Rarity;
 }
 
@@ -17,6 +18,9 @@ export const CloudStoryFrame = (props: CloudStoryFrameProps): JSX.Element => {
 		<div
 			style={{
 				...metalStyle(props.rarity ?? Rarity.VeryRare),
+				...({
+					"--rarity-color": RARITY_COLOR[props.rarity ?? Rarity.VeryRare],
+				} as CSSProperties),
 				position: "relative",
 				width: "488px",
 				padding: "24px 0",

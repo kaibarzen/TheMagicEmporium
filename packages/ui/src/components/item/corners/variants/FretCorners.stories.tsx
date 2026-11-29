@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Rarity } from "@tme/library/src/item/item.types";
 import { CornerStoryFrame } from "../CornerStoryFrame";
 import { CornerDetail } from "../cornerDetail";
 import { FretCorners } from "./FretCorners";
@@ -20,7 +21,11 @@ const meta = {
 		detail: { control: "select", options: Object.values(CornerDetail) },
 	},
 	render: (args) => (
-		<CornerStoryFrame>
+		<CornerStoryFrame
+			rarity={
+				args.detail === CornerDetail.Socketed ? Rarity.Artifact : undefined
+			}
+		>
 			<FretCorners detail={args.detail} />
 		</CornerStoryFrame>
 	),
@@ -41,3 +46,6 @@ export const Stud: Story = { args: { detail: CornerDetail.Stud } };
 
 /** Legendary: outer bracket, arm diamonds and an ember glow */
 export const Ornate: Story = { args: { detail: CornerDetail.Ornate } };
+
+/** Artifact: ornate, with a glowing gem set in each corner */
+export const Socketed: Story = { args: { detail: CornerDetail.Socketed } };

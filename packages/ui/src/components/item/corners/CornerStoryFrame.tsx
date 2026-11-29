@@ -1,10 +1,11 @@
 import { Rarity } from "@tme/library/src/item/item.types";
-import type { JSX, ReactNode } from "react";
+import { RARITY_COLOR } from "@tme/library/src/item/rarity";
+import type { CSSProperties, JSX, ReactNode } from "react";
 import { metalStyle } from "../metal/metal";
 
 export interface CornerStoryFrameProps {
 	children: ReactNode;
-	/** Metal of the card and its corners; gold when omitted */
+	/** Metal and accent of the card and its corners; very rare when omitted */
 	rarity?: Rarity;
 }
 
@@ -16,6 +17,9 @@ export const CornerStoryFrame = (props: CornerStoryFrameProps): JSX.Element => {
 		<div
 			style={{
 				...metalStyle(props.rarity ?? Rarity.VeryRare),
+				...({
+					"--rarity-color": RARITY_COLOR[props.rarity ?? Rarity.VeryRare],
+				} as CSSProperties),
 				padding: "24px",
 				background: "#040510",
 			}}

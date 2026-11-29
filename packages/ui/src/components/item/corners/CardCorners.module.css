@@ -57,3 +57,34 @@
 		);
 	}
 }
+
+/* Socketed corners: the gems burn brighter than the ember glow around them */
+.socketed {
+	animation-name: socket;
+}
+
+@keyframes socket {
+	0%,
+	100% {
+		filter: drop-shadow(
+				0 0 2px color-mix(in srgb, var(--rarity-color) 60%, transparent)
+			)
+			drop-shadow(0 0 6px color-mix(in srgb, var(--ember) 35%, transparent));
+	}
+	50% {
+		filter: drop-shadow(
+				0 0 4px color-mix(in srgb, var(--rarity-color) 90%, transparent)
+			)
+			drop-shadow(0 0 12px color-mix(in srgb, var(--ember) 60%, transparent));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.socketed {
+		animation: none;
+		filter: drop-shadow(
+				0 0 3px color-mix(in srgb, var(--rarity-color) 75%, transparent)
+			)
+			drop-shadow(0 0 8px color-mix(in srgb, var(--ember) 45%, transparent));
+	}
+}

@@ -40,6 +40,22 @@
 	);
 }
 
+/* Artifacts: the item ripples like air over a forge (--haze is the filter) */
+.hazy {
+	filter: var(--haze)
+		drop-shadow(
+			0 0 30px color-mix(in srgb, var(--rarity-color) 12%, transparent)
+		);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hazy {
+		filter: drop-shadow(
+			0 0 30px color-mix(in srgb, var(--rarity-color) 12%, transparent)
+		);
+	}
+}
+
 .baseline {
 	position: absolute;
 	left: 0;

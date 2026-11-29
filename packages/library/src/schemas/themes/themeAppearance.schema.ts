@@ -1,14 +1,18 @@
 import {
 	BACKGROUND_BLURS,
+	BORDER_STYLES,
 	CORNER_STYLES,
+	CRACK_STYLES,
 	EDGE_BLURS,
 	type EdgeBlur,
 	EMBER_STYLES,
 	GLEAM_STYLES,
+	HAZE_STYLES,
 	HEADER_DECOS,
 	INTENSITIES,
 	type ItemAppearance,
 	REVEAL_STYLES,
+	RUNE_STYLES,
 	SMOKE_STYLES,
 } from "@tme/shared/src/types/itemAppearance";
 
@@ -151,6 +155,16 @@ export const themeAppearanceSchema = section(
 				"AUTO",
 				...HEADER_DECOS,
 			]),
+			haze: pool("Haze rippling through the header art", [
+				"AUTO",
+				"NONE",
+				...HAZE_STYLES,
+			]),
+			runes: pool("Ring turning behind the header art", [
+				"AUTO",
+				"NONE",
+				...RUNE_STYLES,
+			]),
 		}),
 		icon: section("Art on the item's icon", {
 			frame: pool(
@@ -165,6 +179,12 @@ export const themeAppearanceSchema = section(
 			smoke: pool("Smoke behind the text", ["AUTO", "NONE", ...SMOKE_STYLES]),
 			embers: pool("Rising embers", ["AUTO", "NONE", ...EMBER_STYLES]),
 			reveal: pool("Reveal animation", ["AUTO", ...REVEAL_STYLES]),
+			border: pool("Glow round the border", ["AUTO", "NONE", ...BORDER_STYLES]),
+			cracks: pool("Glowing cracks in the frame", [
+				"AUTO",
+				"NONE",
+				...CRACK_STYLES,
+			]),
 		}),
 	},
 );

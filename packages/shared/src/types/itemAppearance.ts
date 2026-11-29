@@ -22,8 +22,11 @@ export type ColorCycle = [
 ];
 
 /**
- * Cloud design on the golden line under the header art; only visible when the
- * header has an image. NONE leaves the line bare.
+ * Decoration on the golden line under the header art; only visible when the
+ * header has an image. Clouds and ornaments (PUFFY to STARS), storm clouds
+ * with lightning (STORM), or something more ominous for one-of-a-kind items:
+ * hanging talismans (TALISMANS) or bronze cauldrons (CAULDRONS). NONE leaves
+ * the line bare.
  */
 export type HeaderDeco = (typeof HEADER_DECOS)[number];
 
@@ -35,6 +38,9 @@ export const HEADER_DECOS = [
 	"WIND",
 	"DIAMONDS",
 	"STARS",
+	"STORM",
+	"TALISMANS",
+	"CAULDRONS",
 	"NONE",
 ] as const;
 
@@ -51,6 +57,7 @@ export const CORNER_STYLES = [
 	"STUD",
 	"FULL",
 	"ORNATE",
+	"SOCKETED",
 	"DIAMOND",
 	"NONE",
 ] as const;
@@ -106,6 +113,42 @@ export const EMBER_STYLES = [
 	"BLACK",
 	"WISPS",
 ] as const;
+
+/**
+ * How the card's frame cracks.
+ * - GEMS spreads fractures from the corner gems along the edges
+ */
+export type CrackStyle = (typeof CRACK_STYLES)[number];
+
+/** Every CrackStyle, for validating pack data */
+export const CRACK_STYLES = ["GEMS"] as const;
+
+/**
+ * How the card's border glows.
+ * - CHASE glows, with two streaks of light chasing each other round it
+ */
+export type BorderStyle = (typeof BORDER_STYLES)[number];
+
+/** Every BorderStyle, for validating pack data */
+export const BORDER_STYLES = ["CHASE"] as const;
+
+/**
+ * How the air ripples through the header art.
+ * - HEAT ripples it like hot air over a forge
+ */
+export type HazeStyle = (typeof HAZE_STYLES)[number];
+
+/** Every HazeStyle, for validating pack data */
+export const HAZE_STYLES = ["HEAT"] as const;
+
+/**
+ * The ring that turns behind the header art.
+ * - TRIGRAMS is a ring of the eight trigrams (八卦) with a dotted inner ring turning the other way
+ */
+export type RuneStyle = (typeof RUNE_STYLES)[number];
+
+/** Every RuneStyle, for validating pack data */
+export const RUNE_STYLES = ["TRIGRAMS"] as const;
 
 /**
  * How the background art is treated.
@@ -197,8 +240,12 @@ export interface ItemAppearance {
 	header?: {
 		/** AUTO looks for a *.cutout.png next to the base item's icon. Defaults to AUTO */
 		image?: "AUTO" | AppearanceImage;
-		/** AUTO shows puffy clouds on rare and better cards and a bare line below. Defaults to AUTO */
+		/** AUTO shows puffy clouds on rare to legendary cards, storm clouds on artifacts and a bare line below. Defaults to AUTO */
 		deco?: "AUTO" | HeaderDeco;
+		/** AUTO ripples the header art with HEAT on artifacts. Defaults to AUTO */
+		haze?: "AUTO" | "NONE" | HazeStyle;
+		/** AUTO turns a ring of TRIGRAMS behind the header art on artifacts. Defaults to AUTO */
+		runes?: "AUTO" | "NONE" | RuneStyle;
 	};
 	icon?: {
 		/**
@@ -212,7 +259,10 @@ export interface ItemAppearance {
 		 */
 		frame?: "AUTO" | AppearanceImage;
 	};
-	/** AUTO uses fret corners that grow more elaborate with rarity. Defaults to AUTO */
+	/**
+	 * AUTO uses fret corners that grow more elaborate with rarity, up to
+	 * SOCKETED on artifacts. Defaults to AUTO
+	 */
 	corners?: "AUTO" | CornerStyle;
 	effects?: {
 		/** AUTO tilts very rare cards MEDIUM and legendary cards STRONG. Defaults to AUTO */
@@ -231,5 +281,9 @@ export interface ItemAppearance {
 		embers?: "AUTO" | "NONE" | EmberStyle;
 		/** CIRCLE opens the card in a widening circle. AUTO uses CIRCLE whenever the card sparkles. Defaults to AUTO */
 		reveal?: "AUTO" | RevealStyle;
+		/** AUTO gives artifacts a CHASE border. Defaults to AUTO */
+		border?: "AUTO" | "NONE" | BorderStyle;
+		/** Glowing cracks in the frame, as if the metal never cooled. AUTO shows none for now. Defaults to AUTO */
+		cracks?: "AUTO" | "NONE" | CrackStyle;
 	};
 }

@@ -1,0 +1,28 @@
+/* Each charm swings from the point it is tied to the cord */
+.charm {
+	transform-box: fill-box;
+	transform-origin: top center;
+	animation: flutter 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes flutter {
+	from {
+		rotate: -4deg;
+	}
+	to {
+		rotate: 3deg;
+	}
+}
+
+/* The right side is drawn mirrored; turn each character back so it reads the right way round */
+:global([data-side="right"]) .glyph {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.charm {
+		animation: none;
+	}
+}

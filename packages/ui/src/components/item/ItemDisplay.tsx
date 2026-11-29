@@ -23,6 +23,8 @@ import { ItemBreakout } from "./breakout/ItemBreakout";
 import { useImageExists } from "./breakout/useImageExists";
 import { CardCorners } from "./corners/CardCorners";
 import { CardFooter } from "./footer/CardFooter";
+import { ChaseBorder } from "./frame/ChaseBorder";
+import { FrameCracks } from "./frame/FrameCracks";
 import { Header } from "./header/Header";
 import styles from "./ItemDisplay.module.css";
 import { Embers } from "./particles/Embers";
@@ -227,12 +229,14 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 				data-tilt={tilts ? tilt : undefined}
 			>
 				{hasHeaderImage && headerImage !== null && (
-					<div className={depth.preserve}>
+					<div className={`${styles.breakoutLayer} ${depth.preserve}`}>
 						<ItemBreakout
 							src={headerImage}
 							alt={props.item.name}
 							rarityColor={rarityColor}
 							cloudVariant={appearance.header.deco}
+							haze={appearance.header.haze}
+							runes={appearance.header.runes}
 						/>
 					</div>
 				)}
@@ -272,6 +276,13 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 							<Embers style={embers.style} amount={embers.amount} />
 						)}
 						<div className={`${styles.edge} ${depth.front}`} aria-hidden="true">
+							{appearance.effects.border === "CHASE" && <ChaseBorder />}
+							{appearance.effects.cracks !== null && (
+								<FrameCracks
+									style={appearance.effects.cracks}
+									seed={props.item.name}
+								/>
+							)}
 							{appearance.corners !== null && (
 								<CardCorners
 									variant={appearance.corners.variant}

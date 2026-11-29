@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Icon } from "@tme/library/src/item/icon";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_COLOR } from "@tme/library/src/item/rarity";
+import { HAZE_STYLES, RUNE_STYLES } from "@tme/shared/src/types/itemAppearance";
 import { CloudVariant, DEFAULT_CLOUD_VARIANT } from "../clouds/CloudDecoration";
 import { metalStyle } from "../metal/metal";
 import { getCutoutUrl } from "./cutoutUrl";
@@ -21,10 +23,14 @@ const meta = {
 		alt: "Royal clothes",
 		rarityColor: "#ee7e3e",
 		cloudVariant: DEFAULT_CLOUD_VARIANT,
+		haze: null,
+		runes: null,
 	},
 	argTypes: {
 		cloudVariant: { control: "select", options: Object.values(CloudVariant) },
 		rarityColor: { control: "color" },
+		haze: { control: "select", options: [null, ...HAZE_STYLES] },
+		runes: { control: "select", options: [null, ...RUNE_STYLES] },
 	},
 	render: (args) => (
 		<div
@@ -40,6 +46,8 @@ const meta = {
 				alt={args.alt}
 				rarityColor={args.rarityColor}
 				cloudVariant={args.cloudVariant}
+				haze={args.haze}
+				runes={args.runes}
 			/>
 		</div>
 	),
@@ -59,4 +67,24 @@ export const Stars: Story = {
 /** No cloud decoration, just the golden line */
 export const WithoutClouds: Story = {
 	args: { cloudVariant: null },
+};
+
+/** Artifact: the item ripples like hot air over a forge */
+export const HeatHaze: Story = {
+	args: {
+		src: getCutoutUrl(Icon.Greatsword),
+		alt: "Greatsword",
+		rarityColor: RARITY_COLOR[Rarity.Artifact],
+		haze: "HEAT",
+	},
+};
+
+/** Artifact: a ring of trigrams turns slowly behind the item */
+export const RuneRing: Story = {
+	args: {
+		src: getCutoutUrl(Icon.Greatsword),
+		alt: "Greatsword",
+		rarityColor: RARITY_COLOR[Rarity.Artifact],
+		runes: "TRIGRAMS",
+	},
 };

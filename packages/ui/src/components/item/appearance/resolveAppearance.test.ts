@@ -19,6 +19,98 @@ import { cycleAccent, cycleMetal } from "./colorCycle";
 import { resolveAppearance } from "./resolveAppearance";
 
 describe("resolveAppearance", () => {
+	it("gives artifacts HEAT haze, TRIGRAMS runes and a CHASE border on AUTO", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.haze).toBe("HEAT");
+		expect(appearance.header.runes).toBe("TRIGRAMS");
+		expect(appearance.effects.border).toBe("CHASE");
+		expect(appearance.effects.cracks).toBeNull();
+	});
+
+	it("leaves haze, runes, border and cracks off other rarities on AUTO", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Legendary;
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.haze).toBeNull();
+		expect(appearance.header.runes).toBeNull();
+		expect(appearance.effects.border).toBeNull();
+		expect(appearance.effects.cracks).toBeNull();
+	});
+
+	it("gives any rarity the haze, runes, border and cracks it asks for", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Rare;
+		item.appearance = {
+			header: { haze: "HEAT", runes: "TRIGRAMS" },
+			effects: { border: "CHASE", cracks: "GEMS" },
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.haze).toBe("HEAT");
+		expect(appearance.header.runes).toBe("TRIGRAMS");
+		expect(appearance.effects.border).toBe("CHASE");
+		expect(appearance.effects.cracks).toBe("GEMS");
+	});
+
+	it("turns off what an artifact would wear when set to NONE", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+		item.appearance = {
+			header: { haze: "NONE", runes: "NONE" },
+			effects: { border: "NONE" },
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.haze).toBeNull();
+		expect(appearance.header.runes).toBeNull();
+		expect(appearance.effects.border).toBeNull();
+	});
+
+	it("gives any rarity socketed corners when asked for", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Uncommon;
+		item.appearance = { corners: "SOCKETED" };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.corners?.detail).toBe(CornerDetail.Socketed);
+	});
+
+	it("gives artifacts socketed corners", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.corners?.detail).toBe(CornerDetail.Socketed);
+	});
+
 	it("shows no background by default, whatever the modifiers", () => {
 		// ARRANGE & ACT
 		const appearance = resolveAppearance(legendarySkulltakerFixture);

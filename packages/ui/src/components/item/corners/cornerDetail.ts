@@ -10,6 +10,8 @@ export enum CornerDetail {
 	Full = "full",
 	/** Complete ornament with extra flourishes and an ember glow */
 	Ornate = "ornate",
+	/** Ornate, with a glowing gem set in each corner. Artifacts only */
+	Socketed = "socketed",
 }
 
 export const RARITY_CORNER_DETAIL: Record<Rarity, CornerDetail> = {
@@ -18,5 +20,5 @@ export const RARITY_CORNER_DETAIL: Record<Rarity, CornerDetail> = {
 	[Rarity.Rare]: CornerDetail.Full,
 	[Rarity.VeryRare]: CornerDetail.Full,
 	[Rarity.Legendary]: CornerDetail.Ornate,
-	[Rarity.Artifact]: CornerDetail.Ornate,
+	[Rarity.Artifact]: CornerDetail.Socketed,
 };

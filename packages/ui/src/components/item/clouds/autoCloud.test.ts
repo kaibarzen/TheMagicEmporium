@@ -18,6 +18,14 @@ describe("autoCloud", () => {
 		]);
 	});
 
+	it("decorates artifacts with storm clouds", () => {
+		// ARRANGE & ACT
+		const clouds = autoCloud(Rarity.Artifact);
+
+		// ASSERT
+		expect(clouds).toBe(CloudVariant.Storm);
+	});
+
 	it("leaves common and uncommon cards with a bare line", () => {
 		// ARRANGE & ACT
 		const clouds = [Rarity.Common, Rarity.Uncommon].map(autoCloud);

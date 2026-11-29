@@ -1,0 +1,49 @@
+/* Centred on the header art, behind it */
+.root {
+	position: absolute;
+	left: 50%;
+	top: -50px;
+	width: 300px;
+	height: 300px;
+	translate: -50% -50%;
+	z-index: 1;
+	overflow: visible;
+	pointer-events: none;
+	opacity: 0.55;
+	filter: drop-shadow(
+		0 0 6px color-mix(in srgb, var(--rarity-color) 70%, transparent)
+	);
+}
+
+.ring {
+	transform-origin: 150px 150px;
+	animation: turn 120s linear infinite;
+}
+
+/* The dotted inner ring turns the other way, faster */
+.inner {
+	transform-origin: 150px 150px;
+	animation: turn 60s linear infinite reverse;
+}
+
+.line {
+	fill: none;
+	stroke: var(--rarity-color);
+}
+
+.bar {
+	fill: var(--rarity-color);
+}
+
+@keyframes turn {
+	to {
+		rotate: 360deg;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ring,
+	.inner {
+		animation: none;
+	}
+}

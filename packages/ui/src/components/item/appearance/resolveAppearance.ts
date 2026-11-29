@@ -4,22 +4,28 @@ import type {
 	AppearanceImage,
 	BackgroundBlur,
 	BackgroundEdge,
+	BorderStyle,
 	CornerStyle,
+	CrackStyle,
 	EdgeBlur,
 	EmberStyle,
 	GleamStyle,
+	HazeStyle,
 	HeaderDeco,
 	Intensity,
 	ItemAppearance,
 	RevealStyle,
+	RuneStyle,
 	SmokeStyle,
 } from "@tme/shared/src/types/itemAppearance";
 import { type EdgeFile, getEdgeUrl } from "../background/edgeUrl";
+import { autoHaze, autoRunes } from "../breakout/autoBreakout";
 import { getCutoutUrl } from "../breakout/cutoutUrl";
 import { autoCloud } from "../clouds/autoCloud";
 import { CloudVariant } from "../clouds/CloudDecoration";
 import { CornerVariant, DEFAULT_CORNER_VARIANT } from "../corners/CardCorners";
 import { CornerDetail, RARITY_CORNER_DETAIL } from "../corners/cornerDetail";
+import { autoBorder, autoCracks } from "../frame/autoFrame";
 import { getFrameUrl } from "../icon/frameUrl";
 import { type Metal, metalFromColor } from "../metal/metal";
 import {
@@ -74,6 +80,10 @@ export interface ResolvedAppearance {
 		image: string | null;
 		/** Cloud design on the golden line, or null for a bare line */
 		deco: CloudVariant | null;
+		/** Haze rippling through the header art, or null for none */
+		haze: HazeStyle | null;
+		/** Ring turning behind the header art, or null for none */
+		runes: RuneStyle | null;
 	};
 	icon: {
 		/** Square frame laid over the item icon, or null for none */
@@ -102,6 +112,10 @@ export interface ResolvedAppearance {
 		} | null;
 		/** Reveal animation, or null for none */
 		reveal: Exclude<RevealStyle, "NONE"> | null;
+		/** Glow round the border, or null for a plain border */
+		border: BorderStyle | null;
+		/** Cracks in the frame, or null for an unbroken frame */
+		cracks: CrackStyle | null;
 	};
 }
 
@@ -146,6 +160,9 @@ const DECO_CLOUD: Record<HeaderDeco, CloudVariant | null> = {
 	WIND: CloudVariant.Wind,
 	DIAMONDS: CloudVariant.Diamonds,
 	STARS: CloudVariant.Stars,
+	STORM: CloudVariant.Storm,
+	TALISMANS: CloudVariant.Talismans,
+	CAULDRONS: CloudVariant.Cauldrons,
 	NONE: null,
 };
 
@@ -168,6 +185,7 @@ const STYLE_CORNERS: Record<CornerStyle, ResolvedCorners> = {
 	STUD: fret(CornerDetail.Stud),
 	FULL: fret(CornerDetail.Full),
 	ORNATE: fret(CornerDetail.Ornate),
+	SOCKETED: fret(CornerDetail.Socketed),
 	// The diamond corners have no detail levels
 	DIAMOND: { variant: CornerVariant.Diamond, detail: CornerDetail.Full },
 	NONE: null,
@@ -318,6 +336,23 @@ const resolveReveal = (
 	return reveal;
 };
 
+/**
+ * A style the appearance asks for: the rarity's choice on AUTO (or when left
+ * out), nothing on NONE, otherwise the style itself
+ */
+const resolveStyle = <Style extends string>(
+	value: "AUTO" | "NONE" | Style | undefined,
+	auto: Style | null,
+): Style | null => {
+	if (value === undefined || value === "AUTO") {
+		return auto;
+	}
+	if (value === "NONE") {
+		return null;
+	}
+	return value;
+};
+
 export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 	const appearance = item.appearance;
 
@@ -341,6 +376,8 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 		header: {
 			image: resolveHeaderImage(item),
 			deco: resolveDeco(item),
+			haze: resolveStyle(appearance.header?.haze, autoHaze(item.rarity)),
+			runes: resolveStyle(appearance.header?.runes, autoRunes(item.rarity)),
 		},
 		icon: {
 			frame: resolveFrame(appearance.icon?.frame, backgroundImage),
@@ -354,6 +391,8 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 			smoke: resolveSmoke(item),
 			embers: resolveEmbers(item),
 			reveal: resolveReveal(reveal, sparkles),
+			border: resolveStyle(appearance.effects?.border, autoBorder(item.rarity)),
+			cracks: resolveStyle(appearance.effects?.cracks, autoCracks(item.rarity)),
 		},
 	};
 };

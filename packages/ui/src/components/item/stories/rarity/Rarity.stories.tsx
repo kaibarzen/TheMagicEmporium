@@ -60,8 +60,9 @@ export const Legendary: Story = {
 
 /**
  * An artifact: a one-of-a-kind item with a hand-written name, description,
- * lore and hand-picked modifiers. Bloodrust frame, tilts STRONG, smoulders
- * and sweeps a gleam on hover.
+ * lore and hand-picked modifiers. Bloodrust frame, tilts STRONG and sweeps a
+ * gleam on hover, with storm clouds, a chase border, socketed corners, heat
+ * haze and the rune ring.
  */
 export const Artifact: Story = {
 	args: { item: artifactAshenVowFixture },

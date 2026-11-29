@@ -12,6 +12,27 @@ const topLeft = (container: HTMLElement): Element => {
 };
 
 describe("FretCorners", () => {
+	it("sets a gem over the corner at socketed detail", () => {
+		// ARRANGE & ACT
+		const view = render(<FretCorners detail={CornerDetail.Socketed} />);
+
+		// ASSERT
+		const gradient = view.container.querySelector("radialGradient");
+		expect(gradient).not.toBeNull();
+		const gem = topLeft(view.container).querySelector(
+			`polygon[fill="url(#${gradient?.id})"]`,
+		);
+		expect(gem).not.toBeNull();
+	});
+
+	it("sets no gem at ornate detail", () => {
+		// ARRANGE & ACT
+		const view = render(<FretCorners detail={CornerDetail.Ornate} />);
+
+		// ASSERT
+		expect(view.container.querySelector("radialGradient")).toBeNull();
+	});
+
 	it("draws only the outer bracket at bracket detail", () => {
 		// ARRANGE & ACT
 		const view = render(<FretCorners detail={CornerDetail.Bracket} />);
