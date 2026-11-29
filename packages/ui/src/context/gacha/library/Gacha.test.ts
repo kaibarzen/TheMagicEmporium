@@ -1,5 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { Field, NumberOperation } from "@tme/shared/src/types/GachaItem5e";
+import { envelopeOfTheAstralTideFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfTheAstralTide";
+import { wishOfTheBlindMonkFixture } from "../../../fixtures/gacha/wishes/WishOfTheBlindMonk";
 import { Gacha } from "./Gacha";
 
 const setLuck = (gacha: Gacha, rarity: number, float: number): void => {
@@ -96,5 +98,33 @@ describe("Gacha", () => {
 		// ASSERT
 		// onInputUpdate always produces a fresh PullProcess instance.
 		expect(gacha.pullProcess).not.toBe(before);
+	});
+
+	it("has no preview while nothing is hovered", () => {
+		// ARRANGE
+		const gacha = new Gacha();
+
+		// ACT
+		const preview = gacha.getPreview();
+
+		// ASSERT
+		expect(preview).toBeNull();
+	});
+
+	it("resolves the pull a hovered wish would produce without changing the current one", () => {
+		// ARRANGE
+		const gacha = new Gacha();
+		gacha.inventory.setEnvelope(envelopeOfTheAstralTideFixture);
+		gacha.inventory.previewWish(0, wishOfTheBlindMonkFixture);
+
+		// ACT
+		const preview = gacha.getPreview();
+
+		// ASSERT
+		expect(preview?.visibility).toBe(0);
+		expect(preview?.process.visibilityLevel.isLocked()).toBe(true);
+		expect(preview?.process.rarityLuck.getValue()).toBe(2);
+		expect(gacha.getVisibility()).toBe(2);
+		expect(gacha.pullProcess.rarityLuck.getValue()).toBe(1);
 	});
 });

@@ -21,3 +21,18 @@ export type ParameterDetails =
 	| { kind: ParameterDetailKind.Checklist; entries: ChecklistEntry[] }
 	| { kind: ParameterDetailKind.List; title: string; entries: string[] }
 	| { kind: ParameterDetailKind.Text; title: string; text: string };
+
+export enum ChangeDirection {
+	Better = "BETTER",
+	Worse = "WORSE",
+	Neutral = "NEUTRAL",
+}
+
+/**
+ * How a previewed envelope or wish would change one parameter. `from` is the
+ * current value, or null when only the lock state changes.
+ */
+export interface ParameterChange {
+	from: string | null;
+	direction: ChangeDirection;
+}

@@ -5,22 +5,10 @@ import type { JSX } from "react";
 import { useCallback, useState } from "react";
 import type { AvailableWish } from "../../../context/gacha/library/Inventory";
 import { useGachaContext } from "../../../context/gacha/useGachaContext";
+import { buildItemEffects } from "../effects/buildItemEffects";
 import styles from "./EnvelopeInput.module.css";
+import { computeOrbitPosition, ORBIT_RADIUS, SVG_HALF } from "./orbitGeometry";
 import { Tooltip } from "./Tooltip";
-
-const ORBIT_RADIUS = 160;
-const SVG_HALF = ORBIT_RADIUS + 20;
-
-const computeOrbitPosition = (
-	index: number,
-	total: number,
-): { x: number; y: number } => {
-	const angle = -Math.PI / 2 + ((2 * Math.PI) / total) * index;
-	return {
-		x: ORBIT_RADIUS * Math.cos(angle),
-		y: ORBIT_RADIUS * Math.sin(angle),
-	};
-};
 
 interface WishInputProps {
 	index: number;
@@ -47,6 +35,7 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 		hoveredIndex !== -1 ? computeOrbitPosition(hoveredIndex, all.length) : null;
 
 	const handleTileClick = useCallback((): void => {
+		context.inventory.clearPreview();
 		context.inventory.isWishSelectOpen[props.index] =
 			!context.inventory.isWishSelectOpen[props.index];
 	}, [all.length]);
@@ -75,6 +64,7 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 	);
 
 	const handleClose = useCallback((): void => {
+		context.inventory.clearPreview();
 		context.inventory.isWishSelectOpen[props.index] = false;
 	}, []);
 
@@ -126,7 +116,9 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 				<AnimatePresence>
 					{open &&
 						all.map((wish: AvailableWish, i) => {
-							const { x, y } = computeOrbitPosition(i, all.length);
+							const position = computeOrbitPosition(i, all.length);
+							const x = position.x;
+							const y = position.y;
 							const isSelected = wish.item.id === selected?.id;
 							return (
 								<motion.div
@@ -168,9 +160,13 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 									onHoverStart={() => {
 										if (!wish.locked) {
 											setHoveredId(wish.item.id);
+											context.inventory.previewWish(props.index, wish.item);
 										}
 									}}
-									onHoverEnd={() => setHoveredId(null)}
+									onHoverEnd={() => {
+										setHoveredId(null);
+										context.inventory.clearPreview();
+									}}
 									onClick={(e) => {
 										e.stopPropagation();
 										if (!wish.locked) {
@@ -233,8 +229,9 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 							key={`${hoveredWish.item.id}-tooltip`}
 							name={hoveredWish.item.name}
 							description={hoveredWish.item.system.description.value}
-							x={hoveredPos.x + (hoveredPos.x / ORBIT_RADIUS) * 117}
-							y={hoveredPos.y + (hoveredPos.y / ORBIT_RADIUS) * 117}
+							quantity={hoveredWish.item.system.quantity}
+							effects={buildItemEffects(hoveredWish.item)}
+							position={hoveredPos}
 							scaleFactor={1.3}
 						/>
 					)}

@@ -1,23 +1,37 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap");
+
+/* Zero-size reference point at the orbit's center, used to measure placement */
+.origin {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	z-index: 53;
+}
 
 .anchor {
 	position: absolute;
-	pointer-events: none;
-	z-index: 53;
+	top: 0;
+	left: 0;
 	filter: drop-shadow(0 2px 10px rgba(20, 40, 160, 0.28))
 		drop-shadow(0 0 4px rgba(212, 166, 74, 0.08));
 }
 
 .card {
-	position: relative;
-	width: 148px;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 262px;
+	box-sizing: border-box;
+	padding: 12px 14px;
 	background: linear-gradient(
 		150deg,
 		rgba(6, 10, 28, 0.98),
 		rgba(10, 16, 42, 0.98)
 	);
 	border: 1px solid rgba(212, 166, 74, 0.35);
-	padding: 10px 12px;
 	clip-path: polygon(
 		0 0,
 		calc(100% - 8px) 0,
@@ -28,7 +42,7 @@
 	);
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 8px;
 }
 
 .card::before {
@@ -47,64 +61,28 @@
 	pointer-events: none;
 }
 
-.corner {
-	position: absolute;
-	width: 8px;
-	height: 8px;
-	pointer-events: none;
-}
-
-.corner::before,
-.corner::after {
-	content: "";
-	position: absolute;
-	background: rgba(212, 166, 74, 0.65);
-}
-
-.corner::before {
-	width: 100%;
-	height: 1px;
-	top: 0;
-	left: 0;
-}
-
-.corner::after {
-	width: 1px;
-	height: 100%;
-	top: 0;
-	left: 0;
-}
-
-.cornerTL {
-	top: 6px;
-	left: 6px;
-}
-
-.cornerTR {
-	top: 6px;
-	right: 6px;
-	transform: scaleX(-1);
-}
-
-.cornerBL {
-	bottom: 6px;
-	left: 6px;
-	transform: scaleY(-1);
-}
-
-.cornerBR {
-	bottom: 6px;
-	right: 6px;
-	transform: scale(-1);
+.header {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
 }
 
 .name {
+	flex-grow: 1;
 	font-family: "Cinzel Decorative", serif;
 	font-size: 10px;
 	letter-spacing: 2px;
-	color: rgba(212, 166, 74, 0.95);
+	line-height: 1.5;
 	text-transform: uppercase;
-	text-align: center;
+	color: rgba(212, 166, 74, 0.95);
+}
+
+.quantity {
+	font-family: "Cinzel", serif;
+	font-size: 12px;
+	font-weight: 600;
+	color: #f3dca0;
+	white-space: nowrap;
 }
 
 .divider {
@@ -127,10 +105,10 @@
 }
 
 .desc {
-	font-size: 14px;
-	font-style: italic;
-	color: rgba(220, 225, 240, 0.7);
-	line-height: 1.5;
 	margin: 0;
-	text-align: center;
+	font-family: "Cormorant Garamond", serif;
+	font-size: 15px;
+	font-style: italic;
+	line-height: 1.35;
+	color: rgba(220, 225, 240, 0.78);
 }

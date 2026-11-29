@@ -10,8 +10,10 @@ import { GachaContext } from "../../../context/gacha/GachaContextProvider";
 import { Gacha } from "../../../context/gacha/library/Gacha";
 import { envelopeOfSealedCrimsonBlessingFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfSealedCrimsonBlessing";
 import { envelopeOfTheAstralTideFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfTheAstralTide";
+import { envelopeOfTheHeavyStrikeFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfTheHeavyStrike";
 import { wishOfCrackedFateFixture } from "../../../fixtures/gacha/wishes/WishOfCrackedFate";
 import { wishOfRisingLanternsFixture } from "../../../fixtures/gacha/wishes/WishOfRisingLanterns";
+import { wishOfTheBlindMonkFixture } from "../../../fixtures/gacha/wishes/WishOfTheBlindMonk";
 import { ParameterRail } from "./ParameterRail";
 
 enum Scenario {
@@ -19,11 +21,15 @@ enum Scenario {
 	EnvelopeLock = "Sealed Crimson + Rising Lanterns",
 	WishLock = "Astral Tide + Cracked Fate",
 	NoEnvelope = "No envelope",
+	PreviewEnvelope = "Astral Tide, hovering Heavy Strike",
+	PreviewWish = "Astral Tide, hovering Blind Monk",
 }
 
 interface ScenarioInput {
 	envelope: GachaItem5e<EnvelopeFlag> | null;
 	wishes: GachaItem5e<WishFlag>[];
+	hoveredEnvelope?: GachaItem5e<EnvelopeFlag>;
+	hoveredWish?: GachaItem5e<WishFlag>;
 }
 
 const scenarios: Record<Scenario, ScenarioInput> = {
@@ -37,6 +43,16 @@ const scenarios: Record<Scenario, ScenarioInput> = {
 		wishes: [wishOfCrackedFateFixture],
 	},
 	[Scenario.NoEnvelope]: { envelope: null, wishes: [] },
+	[Scenario.PreviewEnvelope]: {
+		envelope: envelopeOfTheAstralTideFixture,
+		wishes: [],
+		hoveredEnvelope: envelopeOfTheHeavyStrikeFixture,
+	},
+	[Scenario.PreviewWish]: {
+		envelope: envelopeOfTheAstralTideFixture,
+		wishes: [],
+		hoveredWish: wishOfTheBlindMonkFixture,
+	},
 };
 
 /**
@@ -50,6 +66,12 @@ const buildContext = (scenario: Scenario): Gacha => {
 	input.wishes.forEach((wish, index) => {
 		instance.inventory.setWish(index, wish);
 	});
+	if (input.hoveredEnvelope) {
+		instance.inventory.previewEnvelope(input.hoveredEnvelope);
+	}
+	if (input.hoveredWish) {
+		instance.inventory.previewWish(input.wishes.length, input.hoveredWish);
+	}
 	return instance;
 };
 
@@ -106,4 +128,12 @@ export const LockedByEnvelope: Story = {
 
 export const LockedByWish: Story = {
 	args: { scenario: Scenario.WishLock },
+};
+
+export const PreviewingEnvelope: Story = {
+	args: { scenario: Scenario.PreviewEnvelope },
+};
+
+export const PreviewingWish: Story = {
+	args: { scenario: Scenario.PreviewWish },
 };

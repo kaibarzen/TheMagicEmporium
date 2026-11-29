@@ -1,22 +1,33 @@
 import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
+import { Field } from "@tme/shared/src/types/GachaItem5e";
 import type { VisibilityLevel } from "../../../context/gacha/library/Gacha";
 import type { PullProcess } from "../../../context/gacha/library/PullProcess";
-import { Glyph } from "./ParameterGlyph";
-import type { ParameterRowProps } from "./ParameterRow";
+import type { Glyph } from "./ParameterGlyph";
 import { ParameterDetailKind, type ParameterDetails } from "./parameter.types";
+import {
+	fieldGlyph,
+	fieldLabels,
+	formatEquipmentCount,
+	formatLuck,
+	visibilityLabels,
+} from "./parameterFields";
 
-export interface ParameterRowModel extends ParameterRowProps {
+export interface ParameterRowModel {
 	id: string;
+	field: Field;
+	label: string;
+	value: string;
+	glyph: Glyph;
+	locked: boolean;
+	description: string;
+	details: ParameterDetails;
+	/**
+	 * Where the value sits on a scale where more is better for the player,
+	 * or null when the parameter has no better or worse (equipment)
+	 */
+	magnitude: number | null;
 }
-
-const visibilityLabels: Record<VisibilityLevel, string> = {
-	0: "Blind",
-	1: "Low",
-	2: "Moderate",
-	3: "High",
-	4: "Perfect",
-};
 
 /**
  * What a drawn item reveals before you choose, and the visibility level each
@@ -31,26 +42,11 @@ const visibilityReveals: { text: string; minimum: VisibilityLevel }[] = [
 
 const noDetails: ParameterDetails = { kind: ParameterDetailKind.None };
 
-/**
- * Signed luck with at most two decimals, using a typographic minus
- */
-export const formatLuck = (value: number): string => {
-	const magnitude = Number(Math.abs(value).toFixed(2));
-	if (value < 0 && magnitude !== 0) {
-		return `−${magnitude}`;
-	}
-	return `+${magnitude}`;
-};
-
 const formatEquipment = (process: PullProcess): string => {
-	if (process.equipmentWhitelist.isUnrestricted()) {
-		return "All";
-	}
-	const count = process.equipmentWhitelist.getValue().length;
-	if (count === 1) {
-		return "1 type";
-	}
-	return `${count} types`;
+	return formatEquipmentCount(
+		process.equipmentWhitelist.getValue().length,
+		Object.values(Equipment).length,
+	);
 };
 
 const buildVisibilityDetails = (
@@ -101,38 +97,45 @@ export const buildParameterRows = (
 	return [
 		{
 			id: "reveals",
-			label: "Reveals",
+			field: Field.RevealAmount,
+			label: fieldLabels[Field.RevealAmount],
 			value: String(process.revealAmount.getValue()),
-			glyph: Glyph.Reveal,
+			glyph: fieldGlyph(Field.RevealAmount, false),
 			locked: process.revealAmount.isLocked(),
 			description:
 				"How many items are drawn and laid out in front of you to choose from.",
 			details: noDetails,
+			magnitude: process.revealAmount.getValue(),
 		},
 		{
 			id: "pulls",
-			label: "Pulls",
+			field: Field.PickAmount,
+			label: fieldLabels[Field.PickAmount],
 			value: String(process.pickAmount.getValue()),
-			glyph: Glyph.Pull,
+			glyph: fieldGlyph(Field.PickAmount, false),
 			locked: process.pickAmount.isLocked(),
 			description:
 				"How many of the revealed items you get to keep. Pulls beyond the number of reveals are wasted.",
 			details: noDetails,
+			magnitude: process.pickAmount.getValue(),
 		},
 		{
 			id: "visibility",
-			label: "Visibility",
+			field: Field.VisibilityLevel,
+			label: fieldLabels[Field.VisibilityLevel],
 			value: visibilityLabels[visibility],
-			glyph: visibility === 0 ? Glyph.EyeClosed : Glyph.EyeOpen,
+			glyph: fieldGlyph(Field.VisibilityLevel, visibility === 0),
 			locked: process.visibilityLevel.isLocked(),
 			description: "What you can see of each item before you choose:",
 			details: buildVisibilityDetails(visibility),
+			magnitude: visibility,
 		},
 		{
 			id: "rarityLuck",
-			label: "Rarity Luck",
+			field: Field.RarityLuck,
+			label: fieldLabels[Field.RarityLuck],
 			value: formatLuck(process.rarityLuck.getValue()),
-			glyph: Glyph.Star,
+			glyph: fieldGlyph(Field.RarityLuck, false),
 			locked: process.rarityLuck.isLocked(),
 			description: "Makes rarer items more likely.",
 			details: {
@@ -140,12 +143,14 @@ export const buildParameterRows = (
 				title: "How it works",
 				text: "Each item's rarity is rolled once, plus once more for every full point of luck, the rarest result is kept.",
 			},
+			magnitude: process.rarityLuck.getValue(),
 		},
 		{
 			id: "modifierLuck",
-			label: "Modifier Luck",
+			field: Field.FloatLuck,
+			label: fieldLabels[Field.FloatLuck],
 			value: formatLuck(process.floatLuck.getValue()),
-			glyph: Glyph.Sparkle,
+			glyph: fieldGlyph(Field.FloatLuck, false),
 			locked: process.floatLuck.isLocked(),
 			description: "Makes the modifiers on each item stronger.",
 			details: {
@@ -153,15 +158,18 @@ export const buildParameterRows = (
 				title: "How it works",
 				text: "Each modifier's strength is rolled once, plus once more for every full point of luck, the strongest result is kept.",
 			},
+			magnitude: process.floatLuck.getValue(),
 		},
 		{
 			id: "equipment",
-			label: "Equipment",
+			field: Field.EquipmentWhitelist,
+			label: fieldLabels[Field.EquipmentWhitelist],
 			value: formatEquipment(process),
-			glyph: Glyph.Sword,
+			glyph: fieldGlyph(Field.EquipmentWhitelist, false),
 			locked: process.equipmentWhitelist.isLocked(),
 			description: "Which kinds of equipment can be drawn.",
 			details: buildEquipmentDetails(process),
+			magnitude: null,
 		},
 	];
 };

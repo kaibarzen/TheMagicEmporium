@@ -26,9 +26,29 @@ import type { Gacha } from "./Gacha";
 
 export type Envelope = GachaItem5e<EnvelopeFlag>;
 
+export type Wish = GachaItem5e<WishFlag>;
+
 export interface AvailableWish {
-	item: GachaItem5e<WishFlag>;
+	item: Wish;
 	locked: boolean;
+}
+
+/**
+ * The envelope and wishes that feed a pull, in the order their operations apply
+ */
+export interface InputSelection {
+	envelope: Envelope | null;
+	wishes: (Wish | null)[];
+}
+
+/**
+ * A hovered envelope or wish, and the selection the pull would have if it were
+ * picked. `replaces` is whatever currently sits in that slot.
+ */
+export interface InputPreview {
+	item: Envelope | Wish;
+	replaces: Envelope | Wish | null;
+	selection: InputSelection;
 }
 
 export class Inventory {
@@ -53,6 +73,12 @@ export class Inventory {
 		null,
 	];
 	public isWishSelectOpen: boolean[] = [false, false, false, false];
+
+	/**
+	 * Set while the player hovers an envelope or wish they could pick, so the
+	 * parameter rail can show what that pick would change
+	 */
+	public preview: InputPreview | null = null;
 
 	/**
 	 * Foundry mutates item documents outside MobX, so observers reading
@@ -149,15 +175,53 @@ export class Inventory {
 
 	public setEnvelope(envelope: Envelope | null): void {
 		this.envelopeSelected = envelope;
+		this.preview = null;
 		this.gacha.onInputUpdate();
 	}
 
-	public setWish = (
-		index: number,
-		item: GachaItem5e<WishFlag> | null,
-	): void => {
+	public setWish = (index: number, item: Wish | null): void => {
 		this.wishesSelected[index] = item;
+		this.preview = null;
 		this.gacha.onInputUpdate();
+	};
+
+	/**
+	 * Previews picking `envelope` in place of the current one. Hovering the
+	 * envelope that is already selected changes nothing, so it clears the preview.
+	 */
+	public previewEnvelope = (envelope: Envelope): void => {
+		if (envelope.id === this.envelopeSelected?.id) {
+			this.preview = null;
+			return;
+		}
+		this.preview = {
+			item: envelope,
+			replaces: this.envelopeSelected,
+			selection: { envelope, wishes: [...this.wishesSelected] },
+		};
+	};
+
+	/**
+	 * Previews putting `wish` into slot `index`. Hovering the wish already in
+	 * that slot changes nothing, so it clears the preview.
+	 */
+	public previewWish = (index: number, wish: Wish): void => {
+		const current = this.getWish(index);
+		if (wish.id === current?.id) {
+			this.preview = null;
+			return;
+		}
+		const wishes = [...this.wishesSelected];
+		wishes[index] = wish;
+		this.preview = {
+			item: wish,
+			replaces: current,
+			selection: { envelope: this.envelopeSelected, wishes },
+		};
+	};
+
+	public clearPreview = (): void => {
+		this.preview = null;
 	};
 
 	public getWish = (index: number): GachaItem5e<WishFlag> | null => {
@@ -180,13 +244,24 @@ export class Inventory {
 		}));
 	};
 
-	public getAllOperations = (): AllOperations[] => {
+	/**
+	 * Operations of a selection in the order they apply: the envelope first, then
+	 * each wish slot
+	 */
+	public getOperations = (selection: InputSelection): AllOperations[] => {
 		const envelopeOps =
-			this.envelopeSelected?.flags[namespace.gacha.id].operations ?? [];
-		const wishOps = [0, 1, 2, 3].flatMap(
-			(i) => this.getWish(i)?.flags[namespace.gacha.id].operations ?? [],
+			selection.envelope?.flags[namespace.gacha.id].operations ?? [];
+		const wishOps = selection.wishes.flatMap(
+			(wish) => wish?.flags[namespace.gacha.id].operations ?? [],
 		);
 		return [...envelopeOps, ...wishOps];
+	};
+
+	public getAllOperations = (): AllOperations[] => {
+		return this.getOperations({
+			envelope: this.envelopeSelected,
+			wishes: this.wishesSelected,
+		});
 	};
 
 	public queueConsumeItem = (): void => {
@@ -267,6 +342,7 @@ export class Inventory {
 	};
 
 	public closeAll = async (): Promise<void> => {
+		this.preview = null;
 		const closingActions: (() => void)[] = [];
 
 		if (this.isEnvelopeSelectOpen) {

@@ -26,3 +26,8 @@
 	left: 0;
 	top: 0;
 }
+
+/* Above the header, footer and rail (10), below the pull overlay (50) */
+.nodeOpen {
+	z-index: 40;
+}

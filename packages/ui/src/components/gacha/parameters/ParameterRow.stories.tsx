@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Glyph } from "./ParameterGlyph";
 import { ParameterRow } from "./ParameterRow";
-import { ParameterDetailKind } from "./parameter.types";
+import { ChangeDirection, ParameterDetailKind } from "./parameter.types";
 
 /**
  * A single parameter of the rail: label, value and its open or locked gem.
@@ -25,6 +25,8 @@ const meta = {
 		description:
 			"How many items are drawn and laid out in front of you to choose from.",
 		details: { kind: ParameterDetailKind.None },
+		comparing: false,
+		change: null,
 	},
 	argTypes: {
 		glyph: {
@@ -44,6 +46,8 @@ const meta = {
 				locked={args.locked}
 				description={args.description}
 				details={args.details}
+				comparing={args.comparing}
+				change={args.change}
 			/>
 		</div>
 	),
@@ -71,5 +75,31 @@ export const Locked: Story = {
 				{ text: "Modifiers", included: false },
 			],
 		},
+	},
+};
+
+export const PreviewWorse: Story = {
+	args: {
+		value: "6",
+		comparing: true,
+		change: { from: "8", direction: ChangeDirection.Worse },
+	},
+};
+
+export const PreviewBetter: Story = {
+	args: {
+		label: "Rarity Luck",
+		value: "+2",
+		glyph: Glyph.Star,
+		description: "Makes rarer items more likely.",
+		comparing: true,
+		change: { from: "+1", direction: ChangeDirection.Better },
+	},
+};
+
+export const PreviewUnchanged: Story = {
+	args: {
+		comparing: true,
+		change: null,
 	},
 };

@@ -7,12 +7,40 @@ import {
 	type WishFlag,
 } from "@tme/shared/src/types/GachaItem5e";
 import { makeAutoObservable } from "mobx";
-import { Inventory } from "./Inventory";
+import { type InputPreview, Inventory } from "./Inventory";
 import { Orbiter } from "./Orbiter";
 import { PullProcess } from "./PullProcess";
 import { PullSelect } from "./PullSelect";
 
 export type VisibilityLevel = 0 | 1 | 2 | 3 | 4;
+
+/**
+ * The pull a hovered envelope or wish would produce if it were picked
+ */
+export interface PullPreview extends InputPreview {
+	process: PullProcess;
+	visibility: VisibilityLevel;
+}
+
+/**
+ * Clamps a raw visibility value onto the named levels
+ */
+export const toVisibilityLevel = (value: number): VisibilityLevel => {
+	return Math.min(4, Math.max(0, Math.floor(value))) as VisibilityLevel;
+};
+
+/**
+ * Without an envelope nothing hides the items, so everything is visible
+ */
+const resolveVisibility = (
+	process: PullProcess,
+	hasEnvelope: boolean,
+): VisibilityLevel => {
+	if (!hasEnvelope) {
+		return 4;
+	}
+	return toVisibilityLevel(process.visibilityLevel.getValue());
+};
 
 export class Gacha {
 	public orbiter: Orbiter = new Orbiter();
@@ -27,13 +55,9 @@ export class Gacha {
 	}
 
 	public onInputUpdate = () => {
-		this.pullProcess = new PullProcess();
-
-		const operations = this.inventory.getAllOperations();
-
-		operations.forEach((operation) => {
-			this.pullProcess.applyOperation(operation);
-		});
+		this.pullProcess = PullProcess.fromOperations(
+			this.inventory.getAllOperations(),
+		);
 
 		this.orbiter.adjustOrbiters(
 			this.pullProcess.pickAmount.getValue(),
@@ -42,14 +66,34 @@ export class Gacha {
 	};
 
 	public getVisibility = (): VisibilityLevel => {
-		if (!this.inventory.envelopeSelected) {
-			return 4;
-		}
+		return resolveVisibility(
+			this.pullProcess,
+			this.inventory.envelopeSelected !== null,
+		);
+	};
 
-		return Math.min(
-			4,
-			Math.max(0, Math.floor(this.pullProcess.visibilityLevel.getValue())),
-		) as VisibilityLevel;
+	/**
+	 * Resolves the hovered envelope or wish into the pull it would produce,
+	 * or null while nothing is hovered
+	 */
+	public getPreview = (): PullPreview | null => {
+		const preview = this.inventory.preview;
+		if (preview === null) {
+			return null;
+		}
+		const process = PullProcess.fromOperations(
+			this.inventory.getOperations(preview.selection),
+		);
+		return {
+			item: preview.item,
+			replaces: preview.replaces,
+			selection: preview.selection,
+			process,
+			visibility: resolveVisibility(
+				process,
+				preview.selection.envelope !== null,
+			),
+		};
 	};
 
 	/**

@@ -15,6 +15,17 @@ export class PullProcess {
 		makeAutoObservable(this);
 	}
 
+	/**
+	 * Resolves a fresh pull process by applying the operations in order
+	 */
+	public static fromOperations = (operations: AllOperations[]): PullProcess => {
+		const process = new PullProcess();
+		for (const operation of operations) {
+			process.applyOperation(operation);
+		}
+		return process;
+	};
+
 	public applyOperation = (operation: AllOperations): void => {
 		switch (operation.field) {
 			case Field.RarityLuck:

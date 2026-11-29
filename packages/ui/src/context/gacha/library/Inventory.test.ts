@@ -106,4 +106,79 @@ describe("Inventory (fixture mode)", () => {
 		// ASSERT
 		await expect(result).resolves.toBeUndefined();
 	});
+
+	it("previews a hovered envelope in place of the selected one", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const [selected, hovered] = inventory.getActorEnvelopes();
+		inventory.setEnvelope(selected);
+
+		// ACT
+		inventory.previewEnvelope(hovered);
+
+		// ASSERT
+		expect(inventory.preview?.item.id).toBe(hovered.id);
+		expect(inventory.preview?.replaces?.id).toBe(selected.id);
+		expect(inventory.preview?.selection.envelope?.id).toBe(hovered.id);
+	});
+
+	it("previews nothing when hovering the envelope that is already selected", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const envelope = inventory.getActorEnvelopes()[0];
+		inventory.setEnvelope(envelope);
+
+		// ACT
+		inventory.previewEnvelope(envelope);
+
+		// ASSERT
+		expect(inventory.preview).toBeNull();
+	});
+
+	it("previews a hovered wish in its own slot only", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const wish = inventory.getActorWishes()[0];
+
+		// ACT
+		inventory.previewWish(2, wish);
+
+		// ASSERT
+		expect(inventory.preview?.replaces).toBeNull();
+		expect(inventory.preview?.selection.wishes[2]?.id).toBe(wish.id);
+		expect(inventory.preview?.selection.wishes[0]).toBeNull();
+		expect(inventory.getWish(2)).toBeNull();
+	});
+
+	it("drops the preview once a pick is made", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const wish = inventory.getActorWishes()[0];
+		inventory.previewWish(0, wish);
+
+		// ACT
+		inventory.setWish(0, wish);
+
+		// ASSERT
+		expect(inventory.preview).toBeNull();
+	});
+
+	it("orders a selection's operations envelope first, then wishes", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const envelope = inventory.getActorEnvelopes()[0];
+		const wish = inventory.getActorWishes()[0];
+
+		// ACT
+		const operations = inventory.getOperations({
+			envelope,
+			wishes: [null, wish],
+		});
+
+		// ASSERT
+		expect(operations).toEqual([
+			...envelope.flags[namespace.gacha.id].operations,
+			...wish.flags[namespace.gacha.id].operations,
+		]);
+	});
 });

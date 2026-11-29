@@ -1,4 +1,6 @@
+import { observer } from "mobx-react-lite";
 import type { JSX } from "react";
+import { useGachaContext } from "../../../context/gacha/useGachaContext";
 import { Envelope } from "./envelopes/Envelope";
 import styles from "./StarSystem.module.css";
 import { WishNode } from "./wishes/WishNode";
@@ -41,13 +43,21 @@ const StarField = (): JSX.Element => (
 	</svg>
 );
 
-export const StarSystem = () => {
+/**
+ * The sun (envelope) with its wish planets. Each node's transform makes it its
+ * own stacking context, so the envelope node is raised while its select is
+ * open; otherwise the wish nodes would paint over its orbit and tooltip.
+ */
+export const StarSystem = observer((): JSX.Element => {
+	const context = useGachaContext();
+	const envelopeOpen = context.inventory.isEnvelopeSelectOpen;
+
 	return (
 		<div className={styles.root}>
 			<StarField />
 			<div className={styles.origin}>
 				<div
-					className={styles.node}
+					className={`${styles.node} ${envelopeOpen ? styles.nodeOpen : ""}`}
 					style={{ transform: "translate(-50%, -50%)" }}
 				>
 					<Envelope orbitalPositions={WISH_POSITIONS} />
@@ -67,4 +77,4 @@ export const StarSystem = () => {
 			</div>
 		</div>
 	);
-};
+});

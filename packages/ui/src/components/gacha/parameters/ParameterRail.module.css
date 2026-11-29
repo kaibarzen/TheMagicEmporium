@@ -1,4 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap");
+
 .root {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 14px;
+}
+
+.rows {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -7,7 +16,7 @@
 }
 
 /* The gold thread running through every gem; centered on the 20px gem column */
-.root::before {
+.rows::before {
 	content: "";
 	position: absolute;
 	top: 10px;
@@ -21,4 +30,41 @@
 		rgba(212, 166, 74, 0.1)
 	);
 	pointer-events: none;
+}
+
+/* Names what the rail is previewing while an envelope or wish is hovered */
+.previewHeader {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 3px;
+	max-width: 300px;
+	text-align: right;
+	pointer-events: none;
+}
+
+.previewTitle {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-family: "Cinzel", serif;
+	font-size: 9px;
+	letter-spacing: 3px;
+	text-transform: uppercase;
+	color: rgba(243, 220, 160, 0.9);
+}
+
+.previewDiamond {
+	width: 4px;
+	height: 4px;
+	background: rgba(212, 166, 74, 0.55);
+	transform: rotate(45deg);
+}
+
+.previewSubtitle {
+	font-family: "Cormorant Garamond", serif;
+	font-size: 14px;
+	font-style: italic;
+	line-height: 1.3;
+	color: rgba(220, 225, 240, 0.72);
 }

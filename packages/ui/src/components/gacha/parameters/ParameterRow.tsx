@@ -1,10 +1,15 @@
 import { AnimatePresence } from "framer-motion";
 import type { JSX } from "react";
 import { useId, useState } from "react";
-import { type Glyph, ParameterGlyph } from "./ParameterGlyph";
+import { ParameterGem } from "./ParameterGem";
+import type { Glyph } from "./ParameterGlyph";
 import styles from "./ParameterRow.module.css";
 import { ParameterTooltip } from "./ParameterTooltip";
-import type { ParameterDetails } from "./parameter.types";
+import {
+	ChangeDirection,
+	type ParameterChange,
+	type ParameterDetails,
+} from "./parameter.types";
 
 export interface ParameterRowProps {
 	label: string;
@@ -13,19 +18,50 @@ export interface ParameterRowProps {
 	locked: boolean;
 	description: string;
 	details: ParameterDetails;
+	/**
+	 * True while the rail previews a hovered envelope or wish
+	 */
+	comparing: boolean;
+	/**
+	 * How the previewed pick changes this parameter, null when it doesn't
+	 */
+	change: ParameterChange | null;
 }
+
+const directionClasses: Record<ChangeDirection, string> = {
+	[ChangeDirection.Better]: styles.better,
+	[ChangeDirection.Worse]: styles.worse,
+	[ChangeDirection.Neutral]: styles.neutral,
+};
+
+const describeRow = (props: ParameterRowProps): string => {
+	const lock = props.locked ? " (locked)" : "";
+	const previous =
+		props.change !== null && props.change.from !== null
+			? `, was ${props.change.from}`
+			: "";
+	return `${props.label}: ${props.value}${lock}${previous}`;
+};
+
+const rowClassName = (props: ParameterRowProps): string => {
+	if (!props.comparing) {
+		return styles.root;
+	}
+	if (props.change === null) {
+		return `${styles.root} ${styles.comparing} ${styles.unchanged}`;
+	}
+	return `${styles.root} ${styles.comparing} ${styles.changed} ${directionClasses[props.change.direction]}`;
+};
 
 /**
  * One entry of the parameter rail: faint label, value and a gem holding the
- * parameter's glyph. Open gems are solid gold, locked gems turn black and
- * carry a small padlock. Hovering or focusing the row explains the parameter.
+ * parameter's glyph. Hovering or focusing the row explains the parameter.
+ * While a hovered envelope or wish is previewed, changed rows show the old
+ * value struck through and unchanged rows fade back.
  */
 export const ParameterRow = (props: ParameterRowProps): JSX.Element => {
 	const [isOpen, setOpen] = useState<boolean>(false);
 	const tooltipId = useId();
-	const accessibleName = props.locked
-		? `${props.label}: ${props.value} (locked)`
-		: `${props.label}: ${props.value}`;
 
 	const open = (): void => {
 		setOpen(true);
@@ -36,57 +72,37 @@ export const ParameterRow = (props: ParameterRowProps): JSX.Element => {
 	};
 
 	return (
-		<div className={styles.root} onMouseEnter={open} onMouseLeave={close}>
+		<div
+			className={rowClassName(props)}
+			onMouseEnter={open}
+			onMouseLeave={close}
+		>
 			<span className={styles.label} aria-hidden="true">
 				{props.label}
 			</span>
 			<span className={styles.value} aria-hidden="true">
-				{props.value}
+				{props.change !== null && props.change.from !== null && (
+					<>
+						<span className={styles.previous}>{props.change.from}</span>
+						<span className={styles.arrow}>→</span>
+					</>
+				)}
+				<span className={styles.current}>{props.value}</span>
 			</span>
 			<button
 				type="button"
 				className={styles.gem}
-				aria-label={accessibleName}
+				aria-label={describeRow(props)}
 				aria-describedby={isOpen ? tooltipId : undefined}
 				onFocus={open}
 				onBlur={close}
 			>
-				<span
-					className={`${styles.diamond} ${props.locked ? styles.diamondLocked : ""}`}
+				<ParameterGem
+					glyph={props.glyph}
+					locked={props.locked}
+					unlocks={false}
+					highlighted={props.change !== null}
 				/>
-				<span
-					className={`${styles.glyph} ${props.locked ? styles.glyphLocked : ""}`}
-				>
-					<ParameterGlyph glyph={props.glyph} />
-				</span>
-				{props.locked && (
-					<span className={styles.lock}>
-						<svg
-							className={styles.lockIcon}
-							viewBox="0 0 24 24"
-							role="img"
-							aria-label="Locked"
-						>
-							<rect
-								x="5"
-								y="11"
-								width="14"
-								height="10"
-								rx="1"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={3.6}
-							/>
-							<path
-								d="M8 11V8a4 4 0 0 1 8 0v3"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth={3.6}
-								strokeLinecap="round"
-							/>
-						</svg>
-					</span>
-				)}
 			</button>
 			<AnimatePresence>
 				{isOpen && (

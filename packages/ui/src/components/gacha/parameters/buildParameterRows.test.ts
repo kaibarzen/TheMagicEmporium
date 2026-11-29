@@ -10,7 +10,6 @@ import type { VisibilityLevel } from "../../../context/gacha/library/Gacha";
 import { PullProcess } from "../../../context/gacha/library/PullProcess";
 import {
 	buildParameterRows,
-	formatLuck,
 	type ParameterRowModel,
 } from "./buildParameterRows";
 import { Glyph } from "./ParameterGlyph";
@@ -27,40 +26,6 @@ const findRow = (
 	}
 	return row;
 };
-
-describe("formatLuck", () => {
-	it("prefixes positive and zero luck with a plus", () => {
-		// ARRANGE & ACT
-		const results = [formatLuck(1), formatLuck(0)];
-
-		// ASSERT
-		expect(results).toEqual(["+1", "+0"]);
-	});
-
-	it("uses a typographic minus for negative luck", () => {
-		// ARRANGE & ACT
-		const result = formatLuck(-0.5);
-
-		// ASSERT
-		expect(result).toBe("−0.5");
-	});
-
-	it("rounds to two decimals", () => {
-		// ARRANGE & ACT
-		const result = formatLuck(0.888);
-
-		// ASSERT
-		expect(result).toBe("+0.89");
-	});
-
-	it("does not show a negative zero", () => {
-		// ARRANGE & ACT
-		const result = formatLuck(-0.001);
-
-		// ASSERT
-		expect(result).toBe("+0");
-	});
-});
 
 describe("buildParameterRows", () => {
 	it("lists the six parameters in rail order", () => {

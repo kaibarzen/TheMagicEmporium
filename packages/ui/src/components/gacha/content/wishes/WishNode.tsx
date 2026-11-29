@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { observer } from "mobx-react-lite";
 import type { JSX } from "react";
+import { useGachaContext } from "../../../../context/gacha/useGachaContext";
 import { animationDelay } from "../../animationDelay";
 import { WishInput } from "../../input/WishInput";
 import styles from "./WishNode.module.css";
@@ -12,10 +14,18 @@ interface WishNodeProps {
 	index: number;
 }
 
-export const WishNode = (props: WishNodeProps): JSX.Element => {
+/**
+ * A wish slot placed on its planet. The node's transform makes it its own
+ * stacking context, so the node itself is raised while its select is open;
+ * otherwise later nodes would paint over its orbit and tooltip.
+ */
+export const WishNode = observer((props: WishNodeProps): JSX.Element => {
+	const context = useGachaContext();
+	const open = context.inventory.isWishSelectOpen[props.index];
+
 	return (
 		<div
-			className={styles.root}
+			className={`${styles.root} ${open ? styles.rootOpen : ""}`}
 			style={{
 				transform: `translate(calc(-50% + ${props.x}px), calc(-50% + ${props.y}px)) scale(${props.scale})`,
 			}}
@@ -45,4 +55,4 @@ export const WishNode = (props: WishNodeProps): JSX.Element => {
 			</motion.div>
 		</div>
 	);
-};
+});

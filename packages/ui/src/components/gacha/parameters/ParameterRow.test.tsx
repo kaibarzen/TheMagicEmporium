@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Glyph } from "./ParameterGlyph";
 import { ParameterRow } from "./ParameterRow";
-import { ParameterDetailKind } from "./parameter.types";
+import { ChangeDirection, ParameterDetailKind } from "./parameter.types";
 
 const noDetails = { kind: ParameterDetailKind.None } as const;
 
@@ -17,6 +17,8 @@ describe("ParameterRow", () => {
 				locked={false}
 				description="How many items are drawn."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -35,6 +37,8 @@ describe("ParameterRow", () => {
 				locked={true}
 				description="What you can see."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -52,6 +56,8 @@ describe("ParameterRow", () => {
 				locked={false}
 				description="How many you keep."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -69,6 +75,8 @@ describe("ParameterRow", () => {
 				locked={false}
 				description="How many you keep."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -86,6 +94,8 @@ describe("ParameterRow", () => {
 				locked={false}
 				description="How many you keep."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -111,6 +121,8 @@ describe("ParameterRow", () => {
 				locked={false}
 				description="How many you keep."
 				details={noDetails}
+				comparing={false}
+				change={null}
 			/>,
 		);
 
@@ -119,5 +131,47 @@ describe("ParameterRow", () => {
 
 		// ASSERT
 		expect(screen.getByRole("tooltip")).toBeInTheDocument();
+	});
+
+	it("strikes through the old value while previewing a change", () => {
+		// ARRANGE & ACT
+		const view = render(
+			<ParameterRow
+				label="Reveals"
+				value="6"
+				glyph={Glyph.Reveal}
+				locked={false}
+				description="How many items are drawn."
+				details={noDetails}
+				comparing={true}
+				change={{ from: "8", direction: ChangeDirection.Worse }}
+			/>,
+		);
+
+		// ASSERT
+		expect(view.container.textContent).toContain("8→6");
+		expect(screen.getByLabelText("Reveals: 6, was 8")).toBeInTheDocument();
+	});
+
+	it("keeps a single value when only the lock state changes", () => {
+		// ARRANGE & ACT
+		const view = render(
+			<ParameterRow
+				label="Visibility"
+				value="Blind"
+				glyph={Glyph.EyeClosed}
+				locked={true}
+				description="What you can see."
+				details={noDetails}
+				comparing={true}
+				change={{ from: null, direction: ChangeDirection.Neutral }}
+			/>,
+		);
+
+		// ASSERT
+		expect(view.container.textContent).not.toContain("→");
+		expect(
+			screen.getByLabelText("Visibility: Blind (locked)"),
+		).toBeInTheDocument();
 	});
 });

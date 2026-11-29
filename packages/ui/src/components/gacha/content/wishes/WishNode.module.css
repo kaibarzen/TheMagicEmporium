@@ -4,6 +4,11 @@
 	top: 0;
 }
 
+/* Above the header, footer and rail (10), below the pull overlay (50) */
+.rootOpen {
+	z-index: 40;
+}
+
 .planetTag {
 	position: absolute;
 	top: 0;

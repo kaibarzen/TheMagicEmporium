@@ -3,22 +3,10 @@ import { observer } from "mobx-react-lite";
 import { useCallback, useState } from "react";
 import type { Envelope } from "../../../context/gacha/library/Inventory";
 import { useGachaContext } from "../../../context/gacha/useGachaContext";
+import { buildItemEffects } from "../effects/buildItemEffects";
 import styles from "./EnvelopeInput.module.css";
+import { computeOrbitPosition, ORBIT_RADIUS, SVG_HALF } from "./orbitGeometry";
 import { Tooltip } from "./Tooltip";
-
-const ORBIT_RADIUS = 160;
-const SVG_HALF = ORBIT_RADIUS + 20;
-
-const computeOrbitPosition = (
-	index: number,
-	total: number,
-): { x: number; y: number } => {
-	const angle = -Math.PI / 2 + ((2 * Math.PI) / total) * index;
-	return {
-		x: ORBIT_RADIUS * Math.cos(angle),
-		y: ORBIT_RADIUS * Math.sin(angle),
-	};
-};
 
 export const EnvelopeInput = observer(() => {
 	const context = useGachaContext();
@@ -37,6 +25,7 @@ export const EnvelopeInput = observer(() => {
 		hoveredIndex !== -1 ? computeOrbitPosition(hoveredIndex, all.length) : null;
 
 	const handleTileClick = useCallback((): void => {
+		context.inventory.clearPreview();
 		context.inventory.isEnvelopeSelectOpen =
 			!context.inventory.isEnvelopeSelectOpen;
 	}, [all.length]);
@@ -65,6 +54,7 @@ export const EnvelopeInput = observer(() => {
 	);
 
 	const handleClose = useCallback((): void => {
+		context.inventory.clearPreview();
 		context.inventory.isEnvelopeSelectOpen = false;
 	}, []);
 
@@ -118,7 +108,9 @@ export const EnvelopeInput = observer(() => {
 				<AnimatePresence>
 					{context.inventory.isEnvelopeSelectOpen &&
 						all.map((envelope, i) => {
-							const { x, y } = computeOrbitPosition(i, all.length);
+							const position = computeOrbitPosition(i, all.length);
+							const x = position.x;
+							const y = position.y;
 							const isSelected = envelope.id === selected?.id;
 							return (
 								<motion.div
@@ -153,8 +145,14 @@ export const EnvelopeInput = observer(() => {
 											damping: 26,
 										},
 									}}
-									onHoverStart={() => setHoveredId(envelope.id)}
-									onHoverEnd={() => setHoveredId(null)}
+									onHoverStart={() => {
+										setHoveredId(envelope.id);
+										context.inventory.previewEnvelope(envelope);
+									}}
+									onHoverEnd={() => {
+										setHoveredId(null);
+										context.inventory.clearPreview();
+									}}
 									onClick={(e) => {
 										e.stopPropagation();
 										if (isSelected) {
@@ -194,8 +192,9 @@ export const EnvelopeInput = observer(() => {
 								key={`${hoveredEnvelope.id}-tooltip`}
 								name={hoveredEnvelope.name}
 								description={hoveredEnvelope.system.description.value}
-								x={hoveredPos.x + (hoveredPos.x / ORBIT_RADIUS) * 117}
-								y={hoveredPos.y + (hoveredPos.y / ORBIT_RADIUS) * 117}
+								quantity={hoveredEnvelope.system.quantity}
+								effects={buildItemEffects(hoveredEnvelope)}
+								position={hoveredPos}
 							/>
 						)}
 				</AnimatePresence>
