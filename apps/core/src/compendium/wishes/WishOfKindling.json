@@ -1,0 +1,31 @@
+{
+	"_id": "WishOfKindling01",
+	"_key": "!items!WishOfKindling01",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfKindling.jpg",
+	"name": "Wish of Kindling",
+	"system": {
+		"description": {
+			"value": "One spark is enough to light two more. +2 Wishes"
+		},
+		"rarity": "rare",
+		"price": {
+			"value": 200,
+			"denomination": "gp",
+			"valueInGP": 200
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-kindling",
+			"operations": [
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 2
+				}
+			]
+		}
+	}
+}

@@ -6,7 +6,7 @@
 	"name": "Envelope of the Dragon's Hoard",
 	"system": {
 		"description": {
-			"value": "Spilled from a hoard too vast to count. 6 Reveals, 5 Pulls, Medium Visibility"
+			"value": "Spilled from a hoard too vast to count. 6 Reveals, 5 Pulls, 2 Wishes, Medium Visibility"
 		},
 		"rarity": "legendary",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 5
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
 				},
 				{
 					"field": "VISIBILITY_LEVEL",

@@ -1,0 +1,114 @@
+{
+  "envelopes/envelopeOfTrueNeutral": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A tall paper envelope split exactly down the middle: the left half pure white, the right half pure black, with one small gold balance scale emblem in the centre, both pans perfectly level. Shown as one whole, tall rectangular gift envelope tilted at a slight angle, filling most of the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "white and black envelope, small gold emblem; background of muted teal and slate-blue strokes",
+    "notes": "Very rare, 4 wishes: perfect balance."
+  },
+  "envelopes/envelopeOfTheSteadyHand": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A tall, plain, sturdy envelope of tan leather, wrapped tightly with one band of dark cord, sealed with one big plain dark iron seal stamped with an open palm. Shown as one whole, tall rectangular gift envelope tilted at a slight angle, filling most of the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "tan leather and dark cord, dark iron seal; background of deep forest-green strokes",
+    "notes": "Uncommon, no wishes: plain and dependable."
+  },
+  "envelopes/envelopeOfTheFinalDecree": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A tall black envelope with thin gold edges, sealed with one huge, heavy crimson wax seal stamped with a crown, the wax dripping over the flap. Shown as one whole, tall rectangular gift envelope tilted at a slight angle, filling most of the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "black envelope, thin gold edges, deep crimson wax; background of bright gold and amber strokes",
+    "notes": "Legendary, no wishes: sealed beyond appeal."
+  },
+  "envelopes/envelopeOfTheBastion": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A tall slate-grey envelope made of riveted iron plate like a shield, with one embossed silver castle tower in the centre. Shown as one whole, tall rectangular gift envelope tilted at a slight angle, filling most of the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "slate-grey iron envelope, bright silver tower; background of burnt orange and rust-red strokes",
+    "notes": "Rare, restricts to armor."
+  },
+  "wishes/wishOfTwinCoins": {
+    "method": "generate",
+    "seed": 42,
+    "item": "Two identical gold coins fused together at their edges like twins, each stamped with a simple star, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "bright gold coins; background of deep teal and turquoise strokes",
+    "notes": "+1 Pull, +1 Wish."
+  },
+  "wishes/wishOfDandelion": {
+    "method": "generate",
+    "seed": 42,
+    "item": "One dandelion seed head on a short stem, its round puff made of tiny glowing golden stars, a few of them blowing away to one side, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "white and glowing gold puff, pale green stem; background of deep violet and indigo strokes",
+    "notes": "+2 Wishes, -0.5 Luck to Rarity."
+  },
+  "wishes/wishOfKindling": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A small bundle of crossed dry twigs with one big, bright, star-shaped spark of flame bursting from its centre, the flame tight and solid, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "pale brown twigs, bright gold and orange star-shaped flame; background of deep midnight-blue strokes",
+    "notes": "+2 Wishes."
+  },
+  "wishes/wishOfTheBrokenBank": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A round clay coin pot cracked wide open down its middle, a big pile of gold coins bursting out of the crack, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "terracotta clay pot, bright gold coins; background of deep teal and dark green strokes",
+    "notes": "+3 Reveals, +3 Pulls, -2 Wishes."
+  },
+  "wishes/wishOfAThousandCranes": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A tight cluster of folded white paper cranes, with one larger crane in front folded from shining gold paper, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "white paper cranes, one shining gold crane; background of deep crimson and red strokes",
+    "notes": "Legendary, +3 Wishes."
+  },
+  "wishes/wishOfTheCopperPenny": {
+    "method": "generate",
+    "seed": 42,
+    "item": "One single big copper coin stamped with a simple star, tumbling at an angle above a small splash of well water, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "warm copper coin, pale blue water splash; background of deep navy and teal strokes",
+    "notes": "Common, +1 Reveal, +1 Wish."
+  },
+  "wishes/wishOfTheStarlessNight": {
+    "method": "generate",
+    "seed": 42,
+    "item": "One big pitch-black five-pointed star, a hole in the sky with only a thin violet rim of light around its edge, shown close up and filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "pitch-black star with a thin violet rim; background of bright magenta and violet strokes",
+    "notes": "+3 Wishes, -2 Visibility."
+  },
+  "wishes/wishOfTheNeedlesPoint": {
+    "method": "generate",
+    "seed": 42,
+    "item": "The long, needle-thin blade of a stiletto dagger with a small round guard, its point aimed straight down. Shown in solid, glowing gold like a treasure, filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "glowing gold blade and guard; background of deep purple and violet strokes",
+    "notes": "Gear wish, piercing weapons. Gold weapon on purple like Iron Garden."
+  },
+  "wishes/wishOfCloseQuarters": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A heavy, chunky knuckle-duster, close up at a slight angle: four thick round finger rings in a row above a solid curved grip bar, one bold simple shape, no hand. Shown in solid, glowing gold like a treasure, filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "glowing gold bow halves; background of deep purple and violet strokes",
+    "notes": "Gear wish, removes ranged weapons. Brass knuckles: close quarters at a glance. Earlier designs (snapped bow, broken bow in an X, sword slicing an arrow) were rejected as ugly."
+  },
+  "wishes/wishOfTheMastersHand": {
+    "method": "generate",
+    "seed": 42,
+    "item": "A heavy armoured gauntlet gripping the hilt of a sword tightly, close up on the fist and the hilt. Shown in solid, glowing gold like a treasure, filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "glowing gold gauntlet and hilt; background of deep purple and violet strokes",
+    "notes": "Gear wish, removes simple weapons."
+  },
+  "wishes/wishOfGreatness": {
+    "method": "generate",
+    "seed": 42,
+    "item": "The huge hilt and upper blade of a massive greatsword whose crossguard is a royal crown, the blade pointing down and running off the bottom border. Shown in solid, glowing gold like a treasure, filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "glowing gold sword and crown; background of deep purple and violet strokes",
+    "notes": "Gear wish, great weapons, +1 Luck to Rarity, locks equipment."
+  },
+  "wishes/wishOfTinySwords": {
+    "method": "generate",
+    "seed": 42,
+    "item": "Five small daggers fanned out like a hand of playing cards, their hilts gathered together at the bottom and their blades spreading upward in an even fan, each dagger a simple bold shape. Shown in solid, glowing gold like a treasure, filling the frame. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no letters or writing. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "glowing gold trident and tiny swords; background of deep purple and violet strokes",
+    "notes": "Gear wish, daggers, shortswords and anything with a tiny sword on the end."
+  }
+}

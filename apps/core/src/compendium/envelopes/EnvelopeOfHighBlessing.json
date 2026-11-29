@@ -6,7 +6,7 @@
 	"name": "Envelope of High Blessing",
 	"system": {
 		"description": {
-			"value": "A single thread of gold binds this envelope, holding one promise and one alone. 1 Reveal, 1 Pull, +2 Luck to Rarity"
+			"value": "A single thread of gold binds this envelope, holding one promise and one alone. 1 Reveal, 1 Pull, 1 Wish, +2 Luck to Rarity"
 		},
 		"rarity": "veryRare",
 		"price": {
@@ -26,6 +26,11 @@
 				},
 				{
 					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
 					"op": "SET",
 					"value": 1
 				},

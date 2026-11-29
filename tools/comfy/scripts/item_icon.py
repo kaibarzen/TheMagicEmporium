@@ -23,12 +23,17 @@ path under apps/core/public/icons/ without the extension:
         "pose": "..."                    # the prompt's "Pose:" line
     }
 
+Envelope and wish art uses the same workflows with `--set gacha`: prompts in
+tools/comfy/icons/gacha-icons.json, keyed by path under apps/core/public/gacha/
+(e.g. "wishes/wishOfKindling"), written as <key>.jpg without a cutout.
+
 Usage (from the repo root, ComfyUI running on 127.0.0.1:8188):
 
     python3 tools/comfy/scripts/item_icon.py melee/martial/glaive
     python3 tools/comfy/scripts/item_icon.py melee/martial/glaive --seed 7
     python3 tools/comfy/scripts/item_icon.py melee/martial/pike --repaint "make the head gold"
     python3 tools/comfy/scripts/item_icon.py melee/martial/longsword --recompose "the sword points down"
+    python3 tools/comfy/scripts/item_icon.py --set gacha wishes/wishOfKindling
 
 It overwrites <key>.jpg and <key>.cutout.png in apps/core/public/icons/, backs
 up the previous files and writes a preview sheet (icon, cutout on a
@@ -45,15 +50,31 @@ import subprocess
 import sys
 import time
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image
 
 REPO = Path(__file__).resolve().parents[3]
-ICONS = REPO / "apps/core/public/icons"
 COMFY_DIR = REPO / "tools/comfy"
 OUT = COMFY_DIR / "out"
-PROMPTS = COMFY_DIR / "icons/item-icons.json"
+
+
+@dataclass(frozen=True)
+class IconSet:
+    """Where a set's prompts live, where its icons are written, and whether they get a cutout."""
+
+    root: Path
+    prompts: Path
+    cutout: bool
+
+
+ICON_SETS = {
+    # Item icons: shown on item cards, which also need the transparent cutout.
+    "items": IconSet(REPO / "apps/core/public/icons", COMFY_DIR / "icons/item-icons.json", True),
+    # Envelope and wish art: shown as plain square images only.
+    "gacha": IconSet(REPO / "apps/core/public/gacha", COMFY_DIR / "icons/gacha-icons.json", False),
+}
 COMFY = os.environ.get("COMFY_BIN") or shutil.which("comfy") or str(Path.home() / ".local/share/uv/tools/comfy-mcp/bin/comfy")
 SERVER = "http://127.0.0.1:8188"
 
@@ -86,6 +107,18 @@ def replace_line(prompt: str, prefix: str, value: str) -> str:
         sys.exit(f"Expected exactly one line starting with {prefix!r} in the workflow prompt")
     lines[hits[0]] = f"{prefix} {value}"
     return "\n".join(lines)
+
+
+def flat_name(icon_set_name: str, key: str) -> str:
+    """A file-name-safe name for one icon, unique across sets (item icons keep their old names)."""
+    name = key if icon_set_name == "items" else f"{icon_set_name}/{key}"
+    return name.replace("/", "_")
+
+
+def without_cutout(wf: dict) -> dict:
+    """Drop the Recraft cutout and its SaveImage, so a set without cutouts spends no Recraft credits."""
+    del wf["6"], wf["7"]
+    return wf
 
 
 def generate_workflow(flat: str, seed: int, item: str, palette: str) -> dict:
@@ -127,7 +160,7 @@ def edit_workflow(method: str, flat: str, seed: int, source: Path, value: str) -
     return wf
 
 
-def run(wf: dict, flat: str) -> tuple[bytes, bytes]:
+def run(wf: dict, flat: str) -> tuple[bytes, bytes | None]:
     path = OUT / "workflows" / f"{flat}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(wf, indent=2))
@@ -146,41 +179,44 @@ def run(wf: dict, flat: str) -> tuple[bytes, bytes]:
         sys.exit(f"comfy run failed: {env['error']['message']}\n{env['error'].get('hint', '')}")
     outputs = env["data"]["outputs_by_node"]
     icon = read_output(outputs["5"][0])
-    cutout = read_output(outputs["7"][0])
+    cutout = read_output(outputs["7"][0]) if "7" in wf else None
     return icon, cutout
 
 
-def save(key: str, icon: bytes, cutout: bytes) -> None:
-    jpg = ICONS / f"{key}.jpg"
-    png = ICONS / f"{key}.cutout.png"
+def save(icon_set: IconSet, key: str, icon: bytes, cutout: bytes | None) -> None:
+    jpg = icon_set.root / f"{key}.jpg"
+    png = icon_set.root / f"{key}.cutout.png"
     backup = OUT / "backups" / time.strftime("%Y%m%d-%H%M%S")
     for f in (jpg, png):
         if f.exists():
-            target = backup / f.relative_to(ICONS)
+            target = backup / f.relative_to(icon_set.root.parent)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, target)
     img = Image.open(io.BytesIO(icon)).convert("RGB")
     if img.size != (1024, 1024):
         img = img.resize((1024, 1024), Image.LANCZOS)
     img.save(jpg, quality=92)
-    png.write_bytes(cutout)
+    if cutout is not None:
+        png.write_bytes(cutout)
 
 
-def preview(key: str) -> Path:
+def preview(icon_set: IconSet, flat: str, key: str) -> Path:
     size = 512
-    checker = Image.new("RGBA", (size, size), (255, 255, 255, 255))
-    for y in range(0, size, 32):
-        for x in range(0, size, 32):
-            if (x + y) // 32 % 2:
-                checker.paste((190, 190, 190, 255), (x, y, x + 32, y + 32))
-    checker.alpha_composite(Image.open(ICONS / f"{key}.cutout.png").convert("RGBA").resize((size, size)))
-    icon = Image.open(ICONS / f"{key}.jpg").convert("RGB")
-    sheet = Image.new("RGB", (size * 2 + 96, size), "white")
+    icon = Image.open(icon_set.root / f"{key}.jpg").convert("RGB")
+    panels = 2 if icon_set.cutout else 1
+    sheet = Image.new("RGB", (size * panels + 96, size), "white")
     sheet.paste(icon.resize((size, size)), (0, 0))
-    sheet.paste(checker.convert("RGB"), (size, 0))
-    sheet.paste(icon.resize((64, 64)), (size * 2 + 16, 16))
-    sheet.paste(icon.resize((40, 40)), (size * 2 + 28, 100))
-    path = OUT / "previews" / f"{key.replace('/', '_')}.jpg"
+    if icon_set.cutout:
+        checker = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+        for y in range(0, size, 32):
+            for x in range(0, size, 32):
+                if (x + y) // 32 % 2:
+                    checker.paste((190, 190, 190, 255), (x, y, x + 32, y + 32))
+        checker.alpha_composite(Image.open(icon_set.root / f"{key}.cutout.png").convert("RGBA").resize((size, size)))
+        sheet.paste(checker.convert("RGB"), (size, 0))
+    sheet.paste(icon.resize((64, 64)), (size * panels + 16, 16))
+    sheet.paste(icon.resize((40, 40)), (size * panels + 28, 100))
+    path = OUT / "previews" / f"{flat}.jpg"
     path.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(path)
     return path
@@ -188,24 +224,26 @@ def preview(key: str) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("key", help="icon path under apps/core/public/icons/ without extension, e.g. melee/martial/glaive")
+    parser.add_argument("key", help="icon path under the set's folder without extension, e.g. melee/martial/glaive")
+    parser.add_argument("--set", dest="icon_set", choices=ICON_SETS, default="items", help="which icons to make: item icons (default) or envelope and wish art")
     parser.add_argument("--seed", type=int, help="override the seed from item-icons.json")
     parser.add_argument("--repaint", metavar="INSTRUCTION", help="repaint the current icon with this instruction instead of using item-icons.json")
     parser.add_argument("--recompose", metavar="POSE", help="redraw the current icon in this pose instead of using item-icons.json")
     parser.add_argument("--skip-followup", action="store_true", help="for generate entries, skip their follow-up recompose and repaint")
     args = parser.parse_args()
 
-    flat = args.key.replace("/", "_")
-    entries = json.loads(PROMPTS.read_text())
+    icon_set = ICON_SETS[args.icon_set]
+    flat = flat_name(args.icon_set, args.key)
+    entries = json.loads(icon_set.prompts.read_text())
     entry = entries.get(args.key)
-    current = ICONS / f"{args.key}.jpg"
+    current = icon_set.root / f"{args.key}.jpg"
 
     if args.repaint:
         steps = [("repaint", args.seed or 42, args.repaint)]
     elif args.recompose:
         steps = [("recompose", args.seed or 42, args.recompose)]
     elif entry is None:
-        sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
+        sys.exit(f"No entry for {args.key!r} in {icon_set.prompts.relative_to(REPO)}; add one first.")
     elif entry["method"] == "repaint":
         steps = [("repaint", args.seed or entry["seed"], entry["instruction"])]
     elif entry["method"] == "recompose":
@@ -223,11 +261,13 @@ def main() -> None:
             wf = generate_workflow(flat, seed, *payload)
         else:
             wf = edit_workflow(method, flat, seed, current, payload)
+        if not icon_set.cutout:
+            wf = without_cutout(wf)
         icon, cutout = run(wf, flat)
-        save(args.key, icon, cutout)
+        save(icon_set, args.key, icon, cutout)
         print(f"{method} ok: {args.key} (seed {seed})")
 
-    print(f"preview: {preview(args.key)}")
+    print(f"preview: {preview(icon_set, flat, args.key)}")
 
 
 if __name__ == "__main__":

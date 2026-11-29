@@ -1,0 +1,173 @@
+{
+	"_id": "GearTable0000001",
+	"_key": "!tables!GearTable0000001",
+	"name": "Gear Envelopes & Wishes",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheIronGarden.jpg",
+	"description": "<p>Draw a random envelope or wish that changes which equipment can be drawn. Weighted by rarity for randomized shop stock.</p>",
+	"results": [
+		{
+			"_id": "c6a394c091813219",
+			"_key": "!tables.results!GearTable0000001.c6a394c091813219",
+			"type": "document",
+			"name": "Wish of Close Quarters",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfCloseQuarters.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCloseQua1",
+			"weight": 225,
+			"range": [
+				1,
+				225
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "515029a1e820ad5a",
+			"_key": "!tables.results!GearTable0000001.515029a1e820ad5a",
+			"type": "document",
+			"name": "Wish of Tiny Swords",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTinySwords.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTinySword1",
+			"weight": 225,
+			"range": [
+				226,
+				450
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "35768d1f5f61c8f5",
+			"_key": "!tables.results!GearTable0000001.35768d1f5f61c8f5",
+			"type": "document",
+			"name": "Envelope of Common Folk",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfCommonFolk.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfComFo1",
+			"weight": 84,
+			"range": [
+				451,
+				534
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "34da6d9ff190fab5",
+			"_key": "!tables.results!GearTable0000001.34da6d9ff190fab5",
+			"type": "document",
+			"name": "Envelope of the Heavy Strike",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheHeavyStrike.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHeavy1",
+			"weight": 84,
+			"range": [
+				535,
+				618
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "1876230eb62d6485",
+			"_key": "!tables.results!GearTable0000001.1876230eb62d6485",
+			"type": "document",
+			"name": "Wish of the Iron Garden",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheIronGarden.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronGa1",
+			"weight": 84,
+			"range": [
+				619,
+				702
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "517758fba0db6e67",
+			"_key": "!tables.results!GearTable0000001.517758fba0db6e67",
+			"type": "document",
+			"name": "Wish of the Iron Wall",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheIronWall.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronWa1",
+			"weight": 84,
+			"range": [
+				703,
+				786
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "139e98189d745083",
+			"_key": "!tables.results!GearTable0000001.139e98189d745083",
+			"type": "document",
+			"name": "Wish of the Master's Hand",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheMastersHand.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfMastersH1",
+			"weight": 84,
+			"range": [
+				787,
+				870
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "01a7031345525eaa",
+			"_key": "!tables.results!GearTable0000001.01a7031345525eaa",
+			"type": "document",
+			"name": "Wish of the Needle's Point",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheNeedlesPoint.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfNeedlesP1",
+			"weight": 84,
+			"range": [
+				871,
+				954
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "ef593f80a0ef3577",
+			"_key": "!tables.results!GearTable0000001.ef593f80a0ef3577",
+			"type": "document",
+			"name": "Envelope of the Bastion",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheBastion.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfBasti1",
+			"weight": 72,
+			"range": [
+				955,
+				1026
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "cb71f47a9349f87b",
+			"_key": "!tables.results!GearTable0000001.cb71f47a9349f87b",
+			"type": "document",
+			"name": "Wish of Greatness",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfGreatness.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreatness1",
+			"weight": 72,
+			"range": [
+				1027,
+				1098
+			],
+			"drawn": false,
+			"flags": {}
+		}
+	],
+	"formula": "1d1098",
+	"replacement": true,
+	"displayRoll": true,
+	"flags": {}
+}

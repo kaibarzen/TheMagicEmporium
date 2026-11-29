@@ -1,0 +1,41 @@
+{
+	"_id": "WishOfBrokenBan1",
+	"_key": "!items!WishOfBrokenBan1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheBrokenBank.jpg",
+	"name": "Wish of the Broken Bank",
+	"system": {
+		"description": {
+			"value": "Every wish you had left, spent at once. +3 Reveals, +3 Pulls, -2 Wishes"
+		},
+		"rarity": "rare",
+		"price": {
+			"value": 200,
+			"denomination": "gp",
+			"valueInGP": 200
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-broken-bank",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "ADD",
+					"value": 3
+				},
+				{
+					"field": "PICK_AMOUNT",
+					"op": "ADD",
+					"value": 3
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SUBTRACT",
+					"value": 2
+				}
+			]
+		}
+	}
+}

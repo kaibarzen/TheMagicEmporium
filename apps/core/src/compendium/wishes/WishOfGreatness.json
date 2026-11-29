@@ -1,0 +1,44 @@
+{
+	"_id": "WishOfGreatness1",
+	"_key": "!items!WishOfGreatness1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfGreatness.jpg",
+	"name": "Wish of Greatness",
+	"system": {
+		"description": {
+			"value": "Only the greatest will do. Restricts to 3 great weapons, +1 Luck to Rarity, locks equipment"
+		},
+		"rarity": "rare",
+		"price": {
+			"value": 200,
+			"denomination": "gp",
+			"valueInGP": 200
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-greatness",
+			"operations": [
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "SET",
+					"value": [
+						"GREATCLUB",
+						"GREATAXE",
+						"GREATSWORD"
+					]
+				},
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "LOCK"
+				},
+				{
+					"field": "RARITY_LUCK",
+					"op": "ADD",
+					"value": 1
+				}
+			]
+		}
+	}
+}

@@ -6,7 +6,7 @@
 	"name": "Envelope of the Silk Road",
 	"system": {
 		"description": {
-			"value": "Traded across a thousand leagues of silk and sand. 12 Reveals, 1 Pull"
+			"value": "Traded across a thousand leagues of silk and sand. 12 Reveals, 1 Pull, 2 Wishes"
 		},
 		"rarity": "veryRare",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
 				}
 			]
 		}

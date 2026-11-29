@@ -6,7 +6,7 @@
 	"name": "Envelope of Unfound Potential",
 	"system": {
 		"description": {
-			"value": "Wax-sealed against the light. What lies within could be anything, and that is precisely the point. 6 Pulls, 0 Reveals"
+			"value": "Wax-sealed against the light. What lies within could be anything, and that is precisely the point. 6 Pulls, 3 Wishes, 0 Reveals"
 		},
 		"rarity": "veryRare",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 6
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 3
 				}
 			]
 		}

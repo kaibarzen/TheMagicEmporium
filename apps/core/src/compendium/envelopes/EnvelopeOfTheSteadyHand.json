@@ -1,0 +1,45 @@
+{
+	"_id": "EnvelopeOfStead1",
+	"_key": "!items!EnvelopeOfStead1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheSteadyHand.jpg",
+	"name": "Envelope of the Steady Hand",
+	"system": {
+		"description": {
+			"value": "Nothing to add, nothing to take away. 5 Reveals, 2 Pulls, No Wishes, Medium Visibility"
+		},
+		"rarity": "uncommon",
+		"price": {
+			"value": 100,
+			"denomination": "gp",
+			"valueInGP": 100
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ENVELOPE",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "SET",
+					"value": 5
+				},
+				{
+					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 0
+				},
+				{
+					"field": "VISIBILITY_LEVEL",
+					"op": "SET",
+					"value": 2
+				}
+			]
+		}
+	}
+}

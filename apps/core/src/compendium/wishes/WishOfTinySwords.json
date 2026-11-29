@@ -1,0 +1,41 @@
+{
+	"_id": "WishOfTinySword1",
+	"_key": "!items!WishOfTinySword1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTinySwords.jpg",
+	"name": "Wish of Tiny Swords",
+	"system": {
+		"description": {
+			"value": "A spear is just a tiny sword on a very long handle. A trident is three. Restricts to daggers, shortswords, sickles, darts and anything with a tiny sword on the end"
+		},
+		"rarity": "common",
+		"price": {
+			"value": 50,
+			"denomination": "gp",
+			"valueInGP": 50
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-tiny-swords",
+			"operations": [
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "SET",
+					"value": [
+						"DAGGER",
+						"SHORTSWORD",
+						"SICKLE",
+						"DART",
+						"JAVELIN",
+						"SPEAR",
+						"PIKE",
+						"LANCE",
+						"TRIDENT"
+					]
+				}
+			]
+		}
+	}
+}

@@ -38,6 +38,54 @@
 			"flags": {}
 		},
 		{
+			"_id": "aeca5af529e9142a",
+			"_key": "!tables.results!WishTable0000001.aeca5af529e9142a",
+			"type": "document",
+			"name": "Wish of the Copper Penny",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheCopperPenny.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCopperPen1",
+			"weight": 225,
+			"range": [
+				451,
+				675
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "eede2d2063c6af49",
+			"_key": "!tables.results!WishTable0000001.eede2d2063c6af49",
+			"type": "document",
+			"name": "Wish of Tiny Swords",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTinySwords.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTinySword1",
+			"weight": 225,
+			"range": [
+				676,
+				900
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "f896df025eee9350",
+			"_key": "!tables.results!WishTable0000001.f896df025eee9350",
+			"type": "document",
+			"name": "Wish of Close Quarters",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfCloseQuarters.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCloseQua1",
+			"weight": 225,
+			"range": [
+				901,
+				1125
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
 			"_id": "eb3c5eacd0a6752c",
 			"_key": "!tables.results!WishTable0000001.eb3c5eacd0a6752c",
 			"type": "document",
@@ -47,8 +95,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreed00001",
 			"weight": 84,
 			"range": [
-				451,
-				534
+				1126,
+				1209
 			],
 			"drawn": false,
 			"flags": {}
@@ -63,8 +111,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfOpenHands1",
 			"weight": 84,
 			"range": [
-				535,
-				618
+				1210,
+				1293
 			],
 			"drawn": false,
 			"flags": {}
@@ -79,8 +127,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfRisingLan1",
 			"weight": 84,
 			"range": [
-				619,
-				702
+				1294,
+				1377
 			],
 			"drawn": false,
 			"flags": {}
@@ -95,8 +143,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronGa1",
 			"weight": 84,
 			"range": [
-				703,
-				786
+				1378,
+				1461
 			],
 			"drawn": false,
 			"flags": {}
@@ -111,8 +159,72 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronWa1",
 			"weight": 84,
 			"range": [
-				787,
-				870
+				1462,
+				1545
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "7988096c9539e710",
+			"_key": "!tables.results!WishTable0000001.7988096c9539e710",
+			"type": "document",
+			"name": "Wish of the Needle's Point",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheNeedlesPoint.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfNeedlesP1",
+			"weight": 84,
+			"range": [
+				1546,
+				1629
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "1d126fb89a4749d3",
+			"_key": "!tables.results!WishTable0000001.1d126fb89a4749d3",
+			"type": "document",
+			"name": "Wish of the Master's Hand",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheMastersHand.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfMastersH1",
+			"weight": 84,
+			"range": [
+				1630,
+				1713
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "f202cfe21b0a695b",
+			"_key": "!tables.results!WishTable0000001.f202cfe21b0a695b",
+			"type": "document",
+			"name": "Wish of Twin Coins",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTwinCoins.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTwinCoins1",
+			"weight": 84,
+			"range": [
+				1714,
+				1797
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "c6f126cc568c1d00",
+			"_key": "!tables.results!WishTable0000001.c6f126cc568c1d00",
+			"type": "document",
+			"name": "Wish of the Dandelion",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfDandelion.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfDandelion1",
+			"weight": 84,
+			"range": [
+				1798,
+				1881
 			],
 			"drawn": false,
 			"flags": {}
@@ -127,8 +239,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCertainty1",
 			"weight": 72,
 			"range": [
-				871,
-				942
+				1882,
+				1953
 			],
 			"drawn": false,
 			"flags": {}
@@ -143,8 +255,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfDisciplin1",
 			"weight": 72,
 			"range": [
-				943,
-				1014
+				1954,
+				2025
 			],
 			"drawn": false,
 			"flags": {}
@@ -159,8 +271,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfFortune001",
 			"weight": 72,
 			"range": [
-				1015,
-				1086
+				2026,
+				2097
 			],
 			"drawn": false,
 			"flags": {}
@@ -175,8 +287,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheBlindM1",
 			"weight": 72,
 			"range": [
-				1087,
-				1158
+				2098,
+				2169
 			],
 			"drawn": false,
 			"flags": {}
@@ -191,8 +303,72 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheGolden1",
 			"weight": 72,
 			"range": [
-				1159,
-				1230
+				2170,
+				2241
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "a7fff45053641164",
+			"_key": "!tables.results!WishTable0000001.a7fff45053641164",
+			"type": "document",
+			"name": "Wish of Kindling",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfKindling.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfKindling01",
+			"weight": 72,
+			"range": [
+				2242,
+				2313
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "7e6a674c04b94a63",
+			"_key": "!tables.results!WishTable0000001.7e6a674c04b94a63",
+			"type": "document",
+			"name": "Wish of the Broken Bank",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheBrokenBank.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfBrokenBan1",
+			"weight": 72,
+			"range": [
+				2314,
+				2385
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "65bf6e1dda57a29c",
+			"_key": "!tables.results!WishTable0000001.65bf6e1dda57a29c",
+			"type": "document",
+			"name": "Wish of the Starless Night",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheStarlessNight.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfStarlessN1",
+			"weight": 72,
+			"range": [
+				2386,
+				2457
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "e9954e97ac0f8dc7",
+			"_key": "!tables.results!WishTable0000001.e9954e97ac0f8dc7",
+			"type": "document",
+			"name": "Wish of Greatness",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfGreatness.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreatness1",
+			"weight": 72,
+			"range": [
+				2458,
+				2529
 			],
 			"drawn": false,
 			"flags": {}
@@ -207,8 +383,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfAbundance1",
 			"weight": 75,
 			"range": [
-				1231,
-				1305
+				2530,
+				2604
 			],
 			"drawn": false,
 			"flags": {}
@@ -223,8 +399,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCrackedFa1",
 			"weight": 75,
 			"range": [
-				1306,
-				1380
+				2605,
+				2679
 			],
 			"drawn": false,
 			"flags": {}
@@ -239,8 +415,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCelestial1",
 			"weight": 40,
 			"range": [
-				1381,
-				1420
+				2680,
+				2719
 			],
 			"drawn": false,
 			"flags": {}
@@ -255,8 +431,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfLuminousS1",
 			"weight": 40,
 			"range": [
-				1421,
-				1460
+				2720,
+				2759
 			],
 			"drawn": false,
 			"flags": {}
@@ -271,14 +447,30 @@
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheFallin1",
 			"weight": 40,
 			"range": [
-				1461,
-				1500
+				2760,
+				2799
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "3469d31b8f200ba8",
+			"_key": "!tables.results!WishTable0000001.3469d31b8f200ba8",
+			"type": "document",
+			"name": "Wish of a Thousand Cranes",
+			"img": "modules/the-magic-emporium/gacha/wishes/wishOfAThousandCranes.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfThousandC1",
+			"weight": 40,
+			"range": [
+				2800,
+				2839
 			],
 			"drawn": false,
 			"flags": {}
 		}
 	],
-	"formula": "1d1500",
+	"formula": "1d2839",
 	"replacement": true,
 	"displayRoll": true,
 	"flags": {}

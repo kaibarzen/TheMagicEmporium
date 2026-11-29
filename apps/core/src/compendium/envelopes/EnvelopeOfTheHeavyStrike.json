@@ -6,7 +6,7 @@
 	"name": "Envelope of the Heavy Strike",
 	"system": {
 		"description": {
-			"value": "A battered envelope that hits hard and leaves a mark. 6 Reveals, 1 Pull, Medium Visibility, restricts to bludgeoning weapons only"
+			"value": "A battered envelope that hits hard and leaves a mark. 6 Reveals, 1 Pull, 2 Wishes, Medium Visibility, restricts to bludgeoning weapons only"
 		},
 		"rarity": "uncommon",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
 				},
 				{
 					"field": "VISIBILITY_LEVEL",

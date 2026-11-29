@@ -1,0 +1,36 @@
+{
+	"_id": "WishOfStarlessN1",
+	"_key": "!items!WishOfStarlessN1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheStarlessNight.jpg",
+	"name": "Wish of the Starless Night",
+	"system": {
+		"description": {
+			"value": "Close your eyes and make three more. +3 Wishes, -2 Visibility"
+		},
+		"rarity": "rare",
+		"price": {
+			"value": 200,
+			"denomination": "gp",
+			"valueInGP": 200
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-starless-night",
+			"operations": [
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 3
+				},
+				{
+					"field": "VISIBILITY_LEVEL",
+					"op": "SUBTRACT",
+					"value": 2
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"_id": "EnvelopeOfFinal1",
+	"_key": "!items!EnvelopeOfFinal1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheFinalDecree.jpg",
+	"name": "Envelope of the Final Decree",
+	"system": {
+		"description": {
+			"value": "Signed, sealed and beyond appeal. 8 Reveals, 4 Pulls, No Wishes, +1.5 Luck to Rarity, Medium Visibility"
+		},
+		"rarity": "legendary",
+		"price": {
+			"value": 800,
+			"denomination": "gp",
+			"valueInGP": 800
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ENVELOPE",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "SET",
+					"value": 8
+				},
+				{
+					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 4
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 0
+				},
+				{
+					"field": "RARITY_LUCK",
+					"op": "ADD",
+					"value": 1.5
+				},
+				{
+					"field": "VISIBILITY_LEVEL",
+					"op": "SET",
+					"value": 2
+				}
+			]
+		}
+	}
+}

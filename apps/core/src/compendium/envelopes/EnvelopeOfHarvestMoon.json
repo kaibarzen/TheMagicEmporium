@@ -6,7 +6,7 @@
 	"name": "Envelope of Harvest Moon",
 	"system": {
 		"description": {
-			"value": "Stitched with lantern-thread and offered at the height of the harvest moon. 3 Items, 2 Pulls, High Visibility"
+			"value": "Stitched with lantern-thread and offered at the height of the harvest moon. 3 Items, 2 Pulls, 1 Wish, High Visibility"
 		},
 		"rarity": "uncommon",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 2
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 1
 				},
 				{
 					"field": "VISIBILITY_LEVEL",

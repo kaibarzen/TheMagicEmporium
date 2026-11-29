@@ -6,7 +6,7 @@
 	"name": "Envelope of Moongate Tribute",
 	"system": {
 		"description": {
-			"value": "Left at the threshold of the moongate when the stars align. 5 Items, 3 Pulls, -0.5 to Luck to Rarity"
+			"value": "Left at the threshold of the moongate when the stars align. 5 Items, 3 Pulls, 2 Wishes, -0.5 to Luck to Rarity"
 		},
 		"rarity": "rare",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 3
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
 				},
 				{
 					"field": "RARITY_LUCK",

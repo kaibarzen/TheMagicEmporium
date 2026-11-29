@@ -6,7 +6,7 @@
 	"name": "Envelope of the Lone Star",
 	"system": {
 		"description": {
-			"value": "One star, seen clearly, claimed for your own. 4 Reveals, 1 Pull, +1 Luck to Rarity, Perfect Visibility"
+			"value": "One star, seen clearly, claimed for your own. 4 Reveals, 1 Pull, 1 Wish, +1 Luck to Rarity, Perfect Visibility"
 		},
 		"rarity": "legendary",
 		"price": {
@@ -26,6 +26,11 @@
 				},
 				{
 					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
 					"op": "SET",
 					"value": 1
 				},

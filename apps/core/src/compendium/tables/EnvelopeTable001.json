@@ -70,6 +70,22 @@
 			"flags": {}
 		},
 		{
+			"_id": "532ede9016b4e559",
+			"_key": "!tables.results!EnvelopeTable001.532ede9016b4e559",
+			"type": "document",
+			"name": "Envelope of the Steady Hand",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheSteadyHand.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfStead1",
+			"weight": 14,
+			"range": [
+				88,
+				101
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
 			"_id": "3c0c1f2da312da9d",
 			"_key": "!tables.results!EnvelopeTable001.3c0c1f2da312da9d",
 			"type": "document",
@@ -79,8 +95,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfMoong1",
 			"weight": 18,
 			"range": [
-				88,
-				105
+				102,
+				119
 			],
 			"drawn": false,
 			"flags": {}
@@ -95,8 +111,24 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfSeale1",
 			"weight": 18,
 			"range": [
-				106,
-				123
+				120,
+				137
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "8b536fe46e8ec0d7",
+			"_key": "!tables.results!EnvelopeTable001.8b536fe46e8ec0d7",
+			"type": "document",
+			"name": "Envelope of the Bastion",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheBastion.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfBasti1",
+			"weight": 18,
+			"range": [
+				138,
+				155
 			],
 			"drawn": false,
 			"flags": {}
@@ -111,8 +143,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHighB1",
 			"weight": 5,
 			"range": [
-				124,
-				128
+				156,
+				160
 			],
 			"drawn": false,
 			"flags": {}
@@ -127,8 +159,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfUnfou1",
 			"weight": 5,
 			"range": [
-				129,
-				133
+				161,
+				165
 			],
 			"drawn": false,
 			"flags": {}
@@ -143,8 +175,24 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfSilkR1",
 			"weight": 5,
 			"range": [
-				134,
-				138
+				166,
+				170
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "03824238b80ec3ef",
+			"_key": "!tables.results!EnvelopeTable001.03824238b80ec3ef",
+			"type": "document",
+			"name": "Envelope of True Neutral",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTrueNeutral.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfTrueN1",
+			"weight": 5,
+			"range": [
+				171,
+				175
 			],
 			"drawn": false,
 			"flags": {}
@@ -159,8 +207,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfAstra1",
 			"weight": 4,
 			"range": [
-				139,
-				142
+				176,
+				179
 			],
 			"drawn": false,
 			"flags": {}
@@ -175,8 +223,8 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfDrago1",
 			"weight": 4,
 			"range": [
-				143,
-				146
+				180,
+				183
 			],
 			"drawn": false,
 			"flags": {}
@@ -191,14 +239,30 @@
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfLoneS1",
 			"weight": 4,
 			"range": [
-				147,
-				150
+				184,
+				187
+			],
+			"drawn": false,
+			"flags": {}
+		},
+		{
+			"_id": "94beb4ebbe5868ac",
+			"_key": "!tables.results!EnvelopeTable001.94beb4ebbe5868ac",
+			"type": "document",
+			"name": "Envelope of the Final Decree",
+			"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheFinalDecree.jpg",
+			"description": "",
+			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfFinal1",
+			"weight": 4,
+			"range": [
+				188,
+				191
 			],
 			"drawn": false,
 			"flags": {}
 		}
 	],
-	"formula": "1d150",
+	"formula": "1d191",
 	"replacement": true,
 	"displayRoll": true,
 	"flags": {}

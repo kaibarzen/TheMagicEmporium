@@ -1,0 +1,45 @@
+{
+	"_id": "EnvelopeOfTrueN1",
+	"_key": "!items!EnvelopeOfTrueN1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTrueNeutral.jpg",
+	"name": "Envelope of True Neutral",
+	"system": {
+		"description": {
+			"value": "Neither blessed nor cursed, it tips no scale but the ones you choose. 3 Reveals, 1 Pull, 4 Wishes, Medium Visibility"
+		},
+		"rarity": "veryRare",
+		"price": {
+			"value": 400,
+			"denomination": "gp",
+			"valueInGP": 400
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ENVELOPE",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "SET",
+					"value": 3
+				},
+				{
+					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 4
+				},
+				{
+					"field": "VISIBILITY_LEVEL",
+					"op": "SET",
+					"value": 2
+				}
+			]
+		}
+	}
+}

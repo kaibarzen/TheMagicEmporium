@@ -1,0 +1,36 @@
+{
+	"_id": "WishOfDandelion1",
+	"_key": "!items!WishOfDandelion1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfDandelion.jpg",
+	"name": "Wish of the Dandelion",
+	"system": {
+		"description": {
+			"value": "One breath scatters it into many smaller wishes. +2 Wishes, -0.5 Luck to Rarity"
+		},
+		"rarity": "uncommon",
+		"price": {
+			"value": 100,
+			"denomination": "gp",
+			"valueInGP": 100
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-dandelion",
+			"operations": [
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 2
+				},
+				{
+					"field": "RARITY_LUCK",
+					"op": "SUBTRACT",
+					"value": 0.5
+				}
+			]
+		}
+	}
+}

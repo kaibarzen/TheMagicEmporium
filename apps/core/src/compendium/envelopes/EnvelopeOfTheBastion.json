@@ -1,0 +1,63 @@
+{
+	"_id": "EnvelopeOfBasti1",
+	"_key": "!items!EnvelopeOfBasti1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/envelopes/envelopeOfTheBastion.jpg",
+	"name": "Envelope of the Bastion",
+	"system": {
+		"description": {
+			"value": "Stamped with the seal of a keep that never fell. 5 Reveals, 2 Pulls, 2 Wishes, Medium Visibility, restricts to armor only"
+		},
+		"rarity": "rare",
+		"price": {
+			"value": 200,
+			"denomination": "gp",
+			"valueInGP": 200
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ENVELOPE",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "SET",
+					"value": 5
+				},
+				{
+					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "VISIBILITY_LEVEL",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "SET",
+					"value": [
+						"PADDED_ARMOR",
+						"LEATHER_ARMOR",
+						"STUDDED_LEATHER_ARMOR",
+						"HIDE_ARMOR",
+						"CHAIN_SHIRT",
+						"SCALE_MAIL",
+						"BREASTPLATE",
+						"HALF_PLATE",
+						"RING_MAIL",
+						"CHAIN_MAIL",
+						"SPLINT_ARMOR",
+						"PLATE_ARMOR"
+					]
+				}
+			]
+		}
+	}
+}

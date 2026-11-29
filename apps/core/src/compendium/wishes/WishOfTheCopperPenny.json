@@ -1,0 +1,36 @@
+{
+	"_id": "WishOfCopperPen1",
+	"_key": "!items!WishOfCopperPen1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheCopperPenny.jpg",
+	"name": "Wish of the Copper Penny",
+	"system": {
+		"description": {
+			"value": "Tossed into the well for one more look and one more try. +1 Reveal, +1 Wish"
+		},
+		"rarity": "common",
+		"price": {
+			"value": 50,
+			"denomination": "gp",
+			"valueInGP": 50
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-copper-penny",
+			"operations": [
+				{
+					"field": "REVEAL_AMOUNT",
+					"op": "ADD",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 1
+				}
+			]
+		}
+	}
+}

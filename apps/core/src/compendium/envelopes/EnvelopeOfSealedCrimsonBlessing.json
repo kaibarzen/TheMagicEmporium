@@ -6,7 +6,7 @@
 	"name": "Envelope of Sealed Crimson Blessing",
 	"system": {
 		"description": {
-			"value": "A crimson envelope sealed by fortune's hand. 6 Reveals, 2 Pulls, +0.5 Luck to Rarity, Forced to be blind"
+			"value": "A crimson envelope sealed by fortune's hand. 6 Reveals, 2 Pulls, 2 Wishes, +0.5 Luck to Rarity, Forced to be blind"
 		},
 		"rarity": "rare",
 		"price": {
@@ -26,6 +26,11 @@
 				},
 				{
 					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "WISH_AMOUNT",
 					"op": "SET",
 					"value": 2
 				},

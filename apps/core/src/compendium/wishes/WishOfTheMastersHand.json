@@ -1,0 +1,46 @@
+{
+	"_id": "WishOfMastersH1",
+	"_key": "!items!WishOfMastersH1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheMastersHand.jpg",
+	"name": "Wish of the Master's Hand",
+	"system": {
+		"description": {
+			"value": "No common tools for a master's hand. Removes simple weapons"
+		},
+		"rarity": "uncommon",
+		"price": {
+			"value": 100,
+			"denomination": "gp",
+			"valueInGP": 100
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-masters-hand",
+			"operations": [
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "REMOVE",
+					"value": [
+						"CLUB",
+						"DAGGER",
+						"GREATCLUB",
+						"HANDAXE",
+						"JAVELIN",
+						"LIGHT_HAMMER",
+						"MACE",
+						"QUARTERSTAFF",
+						"SICKLE",
+						"SPEAR",
+						"CROSSBOW_LIGHT",
+						"DART",
+						"SHORTBOW",
+						"SLING"
+					]
+				}
+			]
+		}
+	}
+}

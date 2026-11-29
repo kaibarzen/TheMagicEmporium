@@ -1,0 +1,31 @@
+{
+	"_id": "WishOfThousandC1",
+	"_key": "!items!WishOfThousandC1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfAThousandCranes.jpg",
+	"name": "Wish of a Thousand Cranes",
+	"system": {
+		"description": {
+			"value": "Folded one by one until fate had no choice but to listen. +3 Wishes"
+		},
+		"rarity": "legendary",
+		"price": {
+			"value": 800,
+			"denomination": "gp",
+			"valueInGP": 800
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-a-thousand-cranes",
+			"operations": [
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 3
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"_id": "WishOfTwinCoins1",
+	"_key": "!items!WishOfTwinCoins1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTwinCoins.jpg",
+	"name": "Wish of Twin Coins",
+	"system": {
+		"description": {
+			"value": "Two coins in the fountain, one for now and one for later. +1 Pull, +1 Wish"
+		},
+		"rarity": "uncommon",
+		"price": {
+			"value": 100,
+			"denomination": "gp",
+			"valueInGP": 100
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-twin-coins",
+			"operations": [
+				{
+					"field": "PICK_AMOUNT",
+					"op": "ADD",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "ADD",
+					"value": 1
+				}
+			]
+		}
+	}
+}

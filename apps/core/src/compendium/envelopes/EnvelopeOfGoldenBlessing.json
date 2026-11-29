@@ -6,7 +6,7 @@
 	"name": "Envelope of Golden Blessing",
 	"system": {
 		"description": {
-			"value": "Pressed in gold leaf and sealed with a prayer. 3 Items, 1 Pull, Medium Visibility"
+			"value": "Pressed in gold leaf and sealed with a prayer. 3 Items, 1 Pull, 1 Wish, Medium Visibility"
 		},
 		"rarity": "common",
 		"price": {
@@ -26,6 +26,11 @@
 				},
 				{
 					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 1
+				},
+				{
+					"field": "WISH_AMOUNT",
 					"op": "SET",
 					"value": 1
 				},

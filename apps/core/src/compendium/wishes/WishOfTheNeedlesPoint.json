@@ -1,0 +1,49 @@
+{
+	"_id": "WishOfNeedlesP1",
+	"_key": "!items!WishOfNeedlesP1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfTheNeedlesPoint.jpg",
+	"name": "Wish of the Needle's Point",
+	"system": {
+		"description": {
+			"value": "Every point finds its mark. Restricts to piercing weapons only"
+		},
+		"rarity": "uncommon",
+		"price": {
+			"value": 100,
+			"denomination": "gp",
+			"valueInGP": 100
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-the-needles-point",
+			"operations": [
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "SET",
+					"value": [
+						"DAGGER",
+						"JAVELIN",
+						"SPEAR",
+						"CROSSBOW_LIGHT",
+						"DART",
+						"SHORTBOW",
+						"LANCE",
+						"MORNINGSTAR",
+						"PIKE",
+						"RAPIER",
+						"SHORTSWORD",
+						"TRIDENT",
+						"WAR_PICK",
+						"BLOWGUN",
+						"CROSSBOW_HAND",
+						"CROSSBOW_HEAVY",
+						"LONGBOW"
+					]
+				}
+			]
+		}
+	}
+}

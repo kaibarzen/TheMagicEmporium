@@ -8,9 +8,10 @@ All workflows are in ComfyUI's **API format** (`*.api.json`) under [`workflows/`
 tools/comfy/
 ├── workflows/   ComfyUI workflows (*.api.json)
 ├── styles/      style reference images, uploaded to ComfyUI's input folder
-├── icons/       clean source icons, their render scripts, and item-icons.json (every item icon's prompt)
+├── icons/       clean source icons, their render scripts, item-icons.json (every item icon's prompt)
+│               and gacha-icons.json (every envelope's and wish's prompt)
 ├── themes/      theme-art.json (every theme background's, edge's and icon frame's prompt)
-├── scripts/     item_icon.py: generate or repaint an item icon and its cutout in one command;
+├── scripts/     item_icon.py: generate or repaint an item icon and its cutout (or envelope/wish art) in one command;
 │               theme_art.py: generate a theme background, edge or icon frame from theme-art.json
 └── out/         script output: previews, backups, filled-in workflows (git-ignored)
 ```
@@ -249,6 +250,21 @@ To make a new icon or rework one, edit its entry in `item-icons.json` first, the
 **Alternates.** A runner-up design worth keeping (e.g. for a future magic item) goes in an `alternates` map on the icon's entry, keyed by a short name, with its `seed`, `item`, `palette` and `notes`. Its files are copied to `icons/alternates/<key>.<name>.jpg` / `.cutout.png` (tracked, unlike `out/`). The script ignores `alternates`; to regenerate one, copy its fields into the entry temporarily.
 
 Always look at the preview sheet: the cutout on the checkerboard and the 40px icon. If a result is clearly bad, change the prompt or seed and run again.
+
+#### Envelope and wish art
+
+Envelope and wish images (`apps/core/public/gacha/envelopes/`, `apps/core/public/gacha/wishes/`) use the same workflows and the same rough style as item icons. Their prompts live in [`icons/gacha-icons.json`](icons/gacha-icons.json), keyed by path under `apps/core/public/gacha/` without the extension, in the same entry format as `item-icons.json`. Run them with `--set gacha`:
+
+```sh
+python3 tools/comfy/scripts/item_icon.py --set gacha wishes/wishOfKindling
+```
+
+They are shown only as plain squares, so the script skips the Recraft cutout (no `.cutout.png`, no Recraft credits) and the preview sheet shows only the image and its small sizes.
+
+Keep them in line with the existing set:
+
+- **Envelopes:** one whole, tall gift envelope tilted at a slight angle, with one emblem or one twist (split black and white, a giant wax seal) that names it. No lettering.
+- **Wishes:** the object the wish is named after, with one magical twist (dandelion seeds as tiny stars, a crown as a crossguard). Wishes that change the equipment pool are a glowing gold weapon or armour piece on deep purple strokes, like Iron Garden and Iron Wall.
 
 #### item-icon
 

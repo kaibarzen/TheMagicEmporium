@@ -6,7 +6,7 @@
 	"name": "Envelope of Common Folk",
 	"system": {
 		"description": {
-			"value": "A humble envelope tied with plain thread. 5 Reveals, 2 Pulls, restricts to accessories and everyday wear"
+			"value": "A humble envelope tied with plain thread. 5 Reveals, 2 Pulls, 2 Wishes, restricts to accessories and everyday wear"
 		},
 		"rarity": "uncommon",
 		"price": {
@@ -26,6 +26,11 @@
 				},
 				{
 					"field": "PICK_AMOUNT",
+					"op": "SET",
+					"value": 2
+				},
+				{
+					"field": "WISH_AMOUNT",
 					"op": "SET",
 					"value": 2
 				},

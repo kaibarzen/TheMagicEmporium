@@ -1,0 +1,41 @@
+{
+	"_id": "WishOfCloseQua1",
+	"_key": "!items!WishOfCloseQua1",
+	"type": "loot",
+	"img": "modules/the-magic-emporium/gacha/wishes/wishOfCloseQuarters.jpg",
+	"name": "Wish of Close Quarters",
+	"system": {
+		"description": {
+			"value": "Close enough to see their eyes. Removes ranged weapons"
+		},
+		"rarity": "common",
+		"price": {
+			"value": 50,
+			"denomination": "gp",
+			"valueInGP": 50
+		}
+	},
+	"flags": {
+		"the-magic-emporium-gacha": {
+			"type": "ITEM",
+			"id": "wish-of-close-quarters",
+			"operations": [
+				{
+					"field": "EQUIPMENT_WHITELIST",
+					"op": "REMOVE",
+					"value": [
+						"CROSSBOW_LIGHT",
+						"DART",
+						"SHORTBOW",
+						"SLING",
+						"BLOWGUN",
+						"CROSSBOW_HAND",
+						"CROSSBOW_HEAVY",
+						"LONGBOW",
+						"NET"
+					]
+				}
+			]
+		}
+	}
+}

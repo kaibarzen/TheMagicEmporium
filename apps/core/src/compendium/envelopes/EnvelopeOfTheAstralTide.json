@@ -6,7 +6,7 @@
 	"name": "Envelope of the Astral Tide",
 	"system": {
 		"description": {
-			"value": "The whole sky turns in your favor. 8 Reveals, 3 Pulls, +1 Luck to Rarity, Medium Visibility"
+			"value": "The whole sky turns in your favor. 8 Reveals, 3 Pulls, 2 Wishes, +1 Luck to Rarity, Medium Visibility"
 		},
 		"rarity": "legendary",
 		"price": {
@@ -28,6 +28,11 @@
 					"field": "PICK_AMOUNT",
 					"op": "SET",
 					"value": 3
+				},
+				{
+					"field": "WISH_AMOUNT",
+					"op": "SET",
+					"value": 2
 				},
 				{
 					"field": "RARITY_LUCK",
