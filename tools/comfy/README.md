@@ -81,13 +81,14 @@ Theme art (the backgrounds and edges a theme in `tme.themes.json` points at) liv
 ```sh
 python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16            # rerun from theme-art.json
 python3 tools/comfy/scripts/theme_art.py tentacledBottom.9x16 --seed 7   # same prompt, new variation
+python3 tools/comfy/scripts/theme_art.py --sheet tentacled                 # every edge over every background, no run
 ```
 
 Backgrounds (`armor-background`) use the `description`, `palette` and `aspect` (2:3, the size of the other backgrounds) lines. Edges (`background-edge`) use the same fields as `background-edges.json`, plus:
 
 - **`styleReference`**: paint the edge in the brushwork of this image, normally the theme's own background. It replaces the two item icon references (rough-brush.jpg stays as the second one). Always set it for theme edges: with the item icons as references, edges come out as clean outlined stickers that don't match the loose background art behind them.
 - **`style`**: a sentence added after the LOW-detail style block. The Tentacled edges ask to match the first reference's brushwork and to draw no outline, letting the shape's edge break up into dry-brush strokes while the body stays opaque for the cutout.
-- **`crop`**: `{"height": N}` keeps only the top N pixels, to cut away a solid band the subject grew out of (see below). `{"top": N}` cuts N pixels off the top instead, for a top edge that hangs a little below the border (`ivoryDesertTop.9x16`: `{"top": 95}`). Both can be combined.
+- **`crop`**: `{"height": N}` keeps only the top N pixels, to cut away a solid band the subject grew out of (see below). `{"top": N}` cuts N pixels off the top instead, for a top edge that hangs a little below the border. Both can be combined.
 - **`backdrop`**: `"green"` paints the subject on flat chroma-key green and keys it out locally instead of with Recraft. Use it for subjects that are largely white: on the white backdrop, Recraft cuts their white parts away with it (the first `popsicleFrame` lost its whole milky-white stripe). Don't hand Recraft the green painting instead: it couldn't find the subject and returned an empty frame. A green-backdrop run spends no Recraft credits, and `--rekey` cuts the saved raw painting out again without a new run.
 
 Keep theme edges at LOW detail (`detail: null`) even at 9:16: the background art they sit on is rough too.
@@ -106,7 +107,9 @@ This is what produced the Tentacled set; start new themes from its entries in `t
 
 **`palette`.** Name the subject's colour, its highlight colours and the background's colour. A dark subject needs coloured highlights to read on the dark card: "near-black slime, streaky violet and acid-green highlights, deep indigo shadows". Ask for *streaky* highlights, not *glossy* ones: "glossy" turns into smooth, cartoon shine.
 
-**Edge `subject`.** One or two big shapes, described by their silhouette and how they move ("twisted tightly around each other like the wrapped grip of a giant weapon, then splitting apart in the upper half and curling outward into loose hooks"), followed by guards against what Recraft can't cut out:
+**Edge `subject`.** One or two big shapes, described by their silhouette and how they move ("twisted tightly around each other like the wrapped grip of a giant weapon, then splitting apart in the upper half and curling outward into loose hooks"), followed by guards against what Recraft can't cut out.
+
+Edges are foreground: never the background's subject again, never a whole building, landscape or horizon, and a top edge only shows something that really hangs from above (see [Edges Are Foreground](../../documentation/Themes.md#edges-are-foreground-not-a-second-scene)). Say so in the subject: where the viewer is ("seen from directly below, as if standing under it"; "in the extreme foreground, much larger than anything in the distance"), what holds the shape up ("anchored to the top and left borders"), and "no buildings, no horizon, no sky" for a theme with a landscape. Guards:
 
 - "… in heavy strands that stay attached, no loose drops": anything dripping or stretching must stay connected to the subject
 - for top edges: "start AT the very top border and are cut off only by it, no stump or flat cut anywhere else". Without it, a tentacle can start from a flat cut in mid-air
@@ -132,8 +135,9 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 | Small floating drops, specks or strands | Fine if few; Recraft drops most. Add "no loose drops" if they're big |
 | A mirrored or evenly balanced arrangement | New seed; give the parts different sizes and lengths in the subject |
 | White parts of the subject missing from the cutout | Set `"backdrop": "green"` and run again |
+| On the edge sheet, the edge repeats a background's subject or floats in its sky | Rewrite the subject as foreground: a close-up fragment or overhang, anchored to its borders |
 
-Judge edges on the art they'll sit on, not on white: paste the cutout over the theme's background (or check it in the story) before accepting it.
+Judge edges on the art they'll sit on, not on white. After an edge run, `theme_art.py` lays the new edge over every background of its family at card size and writes the sheet to `tools/comfy/out/previews/<key>.jpg`; look at it before accepting the edge. `--sheet <family>` writes the same check for all of a family's edges at once, without a run, to `tools/comfy/out/previews/<family>-edges.jpg`.
 
 Retries spend credits too. A theme's art has a budget of 120 credits, retries included: keep a tally and ask before any run that would go past it. See [Credit budget](../../documentation/Themes.md#credit-budget-120-per-theme).
 

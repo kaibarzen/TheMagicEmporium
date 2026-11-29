@@ -281,13 +281,24 @@ Use big 9:16 edges at every strength. A small edge, such as a 1:1 knot padded to
 
 Don't add header decos or corners for a theme. Custom tentacle corners and a tentacle header deco were tried and looked bad next to the card's frame. Leave both on `AUTO` so the frame stays consistent across cards.
 
+#### Edges Are Foreground, Not a Second Scene
+
+An edge sits in front of the background, so paint it as something **right in front of the viewer**: nearer and much bigger than anything in the background art. It is never a second, smaller copy of the scene.
+
+- **Never repeat the background's subject.** If the backgrounds show towers, an edge shows no tower. Stacked on the background, it reads as a duplicate standing in front of the original.
+- **No whole buildings, landscapes, horizons or sky** in an edge. Those belong to the background's depth. An edge shows a close-up part of something, cut off by the border: a fragment, a texture, an overhang.
+- **A top edge has to hang or overhang.** It is something that really comes down from above the viewer, attached to the top border (and usually a side border too, so it is held up): a ceiling, the underside of an arch, cloth, branches, roots, comb, tentacles. Never something that stands on the ground, moved to the top: it floats.
+- **A bottom edge is close-up ground clutter** at a bigger scale than the background: rubble, a dune crest, roots, a heap of coins. Not a hill with a building on it.
+
+Themes without a scene, such as Tentacled or Honeycomb, meet this on their own: tentacles and comb can come in from any border at any size. Themes with a landscape, such as Ivory Desert, need the rule. Its first edges were a tower on a mesa and a cliff with a facade: the tower stood exactly on top of the background's own tower, and the cliff floated in the sky. They were repainted as foreground: the underside of an archway the viewer stands under, a torn awning hanging from a beam across the top, and a broken column drum on a close-up dune crest. The toppled monolith half-buried in sand already worked: it is one huge close-up fragment, not a second scene.
+
 ### 3. Generate the Art
 
 Follow [Theme art](../tools/comfy/README.md#theme-art) in the ComfyUI README. In short:
 
 1. Add every image's entry to `tools/comfy/themes/theme-art.json` first.
 2. Generate **one background first** and review it. It is the style anchor: every edge uses it as its `styleReference`, so edges are painted in the same brushwork.
-3. Generate the edges and the second background one at a time, reviewing each result before the next run.
+3. Generate the edges and the second background one at a time, reviewing each result before the next run. `theme_art.py` lays each new edge over every background of its family; check that sheet, not only the cutout (see [Edges Are Foreground](#edges-are-foreground-not-a-second-scene)).
 4. Generate at least two icon frames with the [icon frame recipe](../tools/comfy/README.md#recipe-for-icon-frames). They do **not** use the background as `styleReference`: they sit on the item icon at 130px, so they are painted in the icon style. Check each one's 130px preview before the next run.
 5. A full art set costs about nine partner runs at 1K, plus a retry or two for results with obvious flaws.
 
@@ -328,6 +339,7 @@ Add a story file for the family to `packages/ui/src/components/item/stories/them
 
 - every image request returns 200
 - no card shows art along both its top and bottom edge
+- no edge repeats a background's subject or floats in its sky. Check every edge against every background at once with `python3 tools/comfy/scripts/theme_art.py --sheet <family>`
 - the modifier text reads cleanly over the art at every strength, including a QUIET card without a background
 - the edges look painted into the background, not pasted on top. Outlined, glossy "sticker" edges mean the edge was made without the background as its `styleReference`
 - a QUIET card looks calm next to an untouched card of its rarity, and a LOUD card looks like a spectacle

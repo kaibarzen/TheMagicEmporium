@@ -824,52 +824,46 @@
 		"description": "A vast desert at dusk seen close up, painted in broad, flat, angular planes of colour like blocky palette-knife strokes: a long brutalist aqueduct of stark ivory stone with a row of tall plain arches of different widths runs across the bottom third of the image at a slant, half buried in golden ochre sand dunes, one end broken off with sand spilling from it; a huge burnt-orange terracotta mesa cliff rises behind it at the right border; warm low sunlight on the stone, long cool slate-blue shadows; the upper two thirds of the image stay mostly dark open space, a deep slate-indigo dusk sky with a few big blocky clouds. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
 		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue and dusty teal shadows, deep slate-indigo dusk sky and background"
 	},
-	"ivoryDesertTop.9x16": {
-		"workflow": "background-edge",
-		"edge": "top",
-		"aspect": "9:16",
-		"resolution": "1K",
-		"seed": 11,
-		"styleReference": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesert.jpg",
-		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
-		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue shadows",
-		"detail": null,
-		"subject": "Exactly one overhanging burnt-orange terracotta mesa cliff, cut off by the top border and the left border, a slab that juts down and to the right from the top-left corner, reaching across only about two thirds of the width and down only about a quarter of the height, its craggy underside carved into a stark ivory brutalist facade: one plain square balcony and a few tall narrow slit windows of different heights; the cliff's rock fills the very top edge of the image with no gap above it, it starts AT the top and left borders and is cut off only by them, no stump or flat cut anywhere else; the whole lower three quarters of the image stays completely empty; no falling sand, no sand streams, no dust, no ground, no sky, no clouds",
-		"file": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesertTop.9x16.png",
-		"backdrop": "green",
-		"note": "Redone three times: seed 42 drew the cliff down to two thirds of the card's height; seed 7 had a long streak of falling sand down the whole card; the next seed 7 run left a gap above the cliff, so the subject now forbids falling sand and asks for no gap at the top. Seed 11 still left a thin gap above the cliff, so its top 95 pixels are cropped off.",
-		"crop": {
-			"top": 95
-		}
-	},
 	"ivoryDesertTopArch.9x16": {
 		"workflow": "background-edge",
-		"edge": "top",
 		"aspect": "9:16",
 		"resolution": "1K",
-		"seed": 42,
 		"styleReference": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesert.jpg",
 		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
 		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue shadows",
-		"detail": null,
-		"subject": "Exactly one broken brutalist aqueduct of stark ivory stone, cut off by the top border and the right border, reaching in from the top-right corner and ending about halfway across the image in a jagged broken end, with exactly two tall plain arches of different widths hanging down to only about a third of the way down; a little golden sand piled on top of it and trickling a short way over its broken end, staying attached, no loose drops, no long stream; the aqueduct starts AT the top and right borders and is cut off only by them, no stump or flat cut anywhere else; the whole lower two thirds of the image stays completely empty; no ground, no sky, no clouds",
+		"backdrop": "green",
+		"edge": "top",
+		"seed": 7,
+		"subject": "Exactly one massive curved underside of a brutalist archway of stark ivory stone, seen from directly below in the extreme foreground, as if the viewer stands right underneath it, much larger than anything in a distant landscape: a thick, heavy curved band of plain stone that comes in from the left border about a third of the way down and sweeps up and to the right in one big curve to meet the top border about halfway across, its smooth underside facing the viewer in cool slate-blue shade with warm peach light on its outer rim; a little golden sand trickles a short way from one crack, staying attached, no loose drops; the curve starts AT the left border and ends AT the top border, cut off only by them, no stump or flat cut anywhere else; no pillar, no column, nothing reaches lower than about a third of the way down, the whole lower two thirds and the whole right half of the image stay completely empty; no buildings, no towers, no horizon, no landscape, no sky, no clouds",
 		"file": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesertTopArch.9x16.png",
-		"backdrop": "green"
+		"note": "Seed 42 drew a whole archway whose pillar ran down the full left side of the card, so the subject asks for the curved underside only. Both runs filled more of the card than the subject asks: the size limits are guides, which is fine since big edges are wanted."
+	},
+	"ivoryDesertTopAwning.9x16": {
+		"workflow": "background-edge",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"styleReference": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesert.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue shadows",
+		"backdrop": "green",
+		"edge": "top",
+		"seed": 7,
+		"subject": "Only a narrow strip along the very top of the image is painted: exactly one torn, sun-bleached cloth awning, a close-up fragment seen from just below, hanging from one weathered ivory stone beam that runs along the very top border all the way from the left border to the right border, cut off by both, so it is held up at both ends; the cloth is ivory with one broad faded burnt-orange stripe, sagging in a few heavy folds and torn into ragged tongues of very different lengths, the longest one on the right reaching only about a fifth of the way down, the others much shorter; the beam starts AT the top, left and right borders and is cut off only by them, no stump or flat cut anywhere else; the whole lower three quarters of the image stays completely empty; no ropes, no poles, no loose threads, no buildings, no towers, no horizon, no landscape, no sky, no clouds",
+		"file": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesertTopAwning.9x16.png",
+		"note": "Redone: seed 42 hung the cloth down nearly the whole card and ended the beam in mid-air. Asking for an 'extreme foreground, much larger than anything' subject made the model ignore the size limits, so the subject now opens with the size and runs the beam across the full width."
 	},
 	"ivoryDesertBottom.9x16": {
 		"workflow": "background-edge",
-		"edge": "bottom",
 		"aspect": "9:16",
 		"resolution": "1K",
-		"seed": 7,
 		"styleReference": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesert.jpg",
 		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
 		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue shadows",
-		"detail": null,
-		"subject": "Exactly one low, craggy burnt-orange terracotta mesa butte rising from the bottom border, cut off by the bottom border and the left border, no taller than a fifth of the image; on top of it, off-centre to the left, stands one short, plain brutalist tower of stark ivory stone with a few narrow slit windows, about as wide as a quarter of the image, its flat top reaching only about two fifths of the way up from the bottom; one much smaller terracotta rock spire to the right of it, much lower; the butte starts AT the bottom border and is cut off only by the bottom and left borders, no stump or flat cut anywhere else; the whole upper three fifths of the image stays completely empty; no sky, no clouds, no dunes",
-		"file": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesertBottom.9x16.png",
 		"backdrop": "green",
-		"note": "Redone: seed 42 drew the tower three quarters of the way up the card."
+		"edge": "bottom",
+		"seed": 42,
+		"subject": "Exactly one rippled crest of golden ochre sand in the extreme foreground right in front of the viewer, seen close up at eye level, much larger than anything in a distant landscape, rising from the bottom border, higher on the left and sloping down to the right; half buried in it on the left lies one huge broken drum of a plain ivory stone column, lying on its side at a slant, its broken face toward the viewer, cut off by the left border; two or three much smaller blocky ivory stone chunks of different sizes lie in the sand to the right; the sand starts AT the bottom border and is cut off only by the bottom and left borders, no stump or flat cut anywhere else; nothing reaches higher than about a third of the way up, the whole upper two thirds of the image stays completely empty; no buildings, no towers, no horizon, no landscape, no sky, no clouds",
+		"file": "apps/core/public/backgrounds/themes/ivoryDesert/ivoryDesertBottom.9x16.png"
 	},
 	"ivoryDesertBottomMonolith.9x16": {
 		"workflow": "background-edge",

@@ -50,8 +50,15 @@ Usage (from the repo root, ComfyUI running on 127.0.0.1:8188):
 It overwrites the entry's file, backs up the previous one and keeps the raw
 painting in tools/comfy/out/theme-art/. An icon frame is also checked: it
 reports how much of the middle the frame covers and writes a 130px preview
-over two item icons to tools/comfy/out/previews/<key>.png. Every run spends partner credits
-(Nano Banana, plus Recraft for edges).
+over two item icons to tools/comfy/out/previews/<key>.png. An edge is laid over
+every background of its family at card size, written to
+tools/comfy/out/previews/<key>.jpg, to check that it reads as foreground in
+front of each one. Every run spends partner credits (Nano Banana, plus Recraft
+for edges).
+
+To review a whole family's edges against its backgrounds without a run:
+
+    python3 tools/comfy/scripts/theme_art.py --sheet ivoryDesert
 """
 
 import argparse
@@ -293,14 +300,78 @@ def check_frame(key: str, target: Path) -> None:
         print("WARNING: the frame covers the middle of the icon. Look for an object painted in the middle or a shape reaching too far in, and retry with a new seed.")
 
 
+# The card the edge sheet imitates: 460px wide like the item card, at the 2:3 of the
+# background art. Real cards are as tall as their text, so this is a typical one.
+CARD_SIZE = (460, 690)
+SHEET_GAP = 10
+SHEET_COLOUR = (7, 9, 26)
+
+
+def family_of(entry: dict) -> str:
+    """The theme family an entry belongs to: the folder its file is saved in."""
+    return Path(entry["file"]).parent.name
+
+
+def card(background: Path, edge: Path | None, side: str | None) -> Image.Image:
+    """One card's art: the background cropped to cover the card, the edge across its width, anchored at its side."""
+    art = Image.open(background).convert("RGBA")
+    scale = max(CARD_SIZE[0] / art.width, CARD_SIZE[1] / art.height)
+    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
+    left, top = (art.width - CARD_SIZE[0]) // 2, (art.height - CARD_SIZE[1]) // 2
+    art = art.crop((left, top, left + CARD_SIZE[0], top + CARD_SIZE[1]))
+    if edge is not None:
+        strip = Image.open(edge).convert("RGBA")
+        strip = strip.resize((CARD_SIZE[0], round(strip.height * CARD_SIZE[0] / strip.width)), Image.LANCZOS)
+        # Anchored at its own side; the card clips whatever reaches past the other one
+        overflow = max(strip.height - CARD_SIZE[1], 0)
+        if side == "top":
+            strip = strip.crop((0, 0, CARD_SIZE[0], strip.height - overflow))
+            art.alpha_composite(strip, (0, 0))
+        else:
+            strip = strip.crop((0, overflow, CARD_SIZE[0], strip.height))
+            art.alpha_composite(strip, (0, CARD_SIZE[1] - strip.height))
+    return art
+
+
+def edge_sheet(entries: dict, family: str, edge_keys: list[str], name: str) -> Path:
+    """Lays every given edge over every background of the family: a row per edge, a column per background.
+
+    The first row is the backgrounds alone. Review it for edges that repeat a background's subject or float."""
+    backgrounds = [key for key, entry in entries.items() if family_of(entry) == family and entry["workflow"] == "armor-background"]
+    if not backgrounds:
+        sys.exit(f"No backgrounds for the family {family!r} in {PROMPTS.relative_to(REPO)}")
+    rows: list[str | None] = [None, *edge_keys]
+    width = len(backgrounds) * (CARD_SIZE[0] + SHEET_GAP) + SHEET_GAP
+    height = len(rows) * (CARD_SIZE[1] + SHEET_GAP) + SHEET_GAP
+    sheet = Image.new("RGB", (width, height), SHEET_COLOUR)
+    for row, edge_key in enumerate(rows):
+        edge = REPO / entries[edge_key]["file"] if edge_key else None
+        side = entries[edge_key]["edge"] if edge_key else None
+        for column, background_key in enumerate(backgrounds):
+            image = card(REPO / entries[background_key]["file"], edge, side)
+            sheet.paste(image.convert("RGB"), (SHEET_GAP + column * (CARD_SIZE[0] + SHEET_GAP), SHEET_GAP + row * (CARD_SIZE[1] + SHEET_GAP)))
+    path = OUT / "previews" / f"{name}.jpg"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path, quality=88)
+    return path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("key", help="entry in theme-art.json, e.g. tentacledBottom.9x16")
+    parser.add_argument("key", nargs="?", help="entry in theme-art.json, e.g. tentacledBottom.9x16")
+    parser.add_argument("--sheet", metavar="FAMILY", help="only write the edge sheet of a family (e.g. ivoryDesert): every edge over every background, no run")
     parser.add_argument("--seed", type=int, help="override the seed from theme-art.json")
     parser.add_argument("--rekey", action="store_true", help="cut the saved raw painting out again, without a new run (green backdrop only)")
     args = parser.parse_args()
 
     entries = json.loads(PROMPTS.read_text())
+    if args.sheet:
+        edges = [key for key, entry in entries.items() if family_of(entry) == args.sheet and entry["workflow"] == "background-edge"]
+        path = edge_sheet(entries, args.sheet, edges, f"{args.sheet}-edges")
+        print(f"edge sheet: {path.relative_to(REPO)} (top row: backgrounds alone; then one row per edge: {', '.join(edges)})")
+        return
+    if args.key is None:
+        parser.error("give an entry key, or --sheet FAMILY")
     entry = entries.get(args.key)
     if entry is None:
         sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
@@ -325,6 +396,9 @@ def main() -> None:
     target = save(entry, args.key, painted, final)
     if entry["workflow"] == "icon-frame":
         check_frame(args.key, target)
+    elif entry["workflow"] == "background-edge":
+        sheet = edge_sheet(entries, family_of(entry), [args.key], args.key)
+        print(f"edge over every background of its family: {sheet.relative_to(REPO)}. Check that it reads as foreground: it must not repeat a background's subject or float.")
     print(f"ok: {target.relative_to(REPO)} (seed {seed}); raw painting in {(OUT / 'theme-art').relative_to(REPO)}/")
 
 

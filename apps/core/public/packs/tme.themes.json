@@ -2063,7 +2063,7 @@
 					"edge": [
 						{
 							"side": "TOP",
-							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopAwning.9x16.png"
 						},
 						{
 							"side": "TOP",
@@ -2131,7 +2131,7 @@
 					"edge": [
 						{
 							"side": "TOP",
-							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopAwning.9x16.png"
 						},
 						{
 							"side": "TOP",
@@ -2200,7 +2200,7 @@
 					"edge": [
 						{
 							"side": "TOP",
-							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopAwning.9x16.png"
 						},
 						{
 							"side": "TOP",
