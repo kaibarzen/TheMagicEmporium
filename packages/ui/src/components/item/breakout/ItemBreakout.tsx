@@ -50,7 +50,9 @@ export const ItemBreakout = (props: ItemBreakoutProps): JSX.Element => {
 			style={{ "--rarity-color": props.rarityColor } as CSSProperties}
 		>
 			<div className={styles.halo} />
-			{props.runes === "TRIGRAMS" && <RuneRing />}
+			{props.runes !== undefined && props.runes !== null && (
+				<RuneRing runes={props.runes} />
+			)}
 			{hazy && <HeatHaze id={hazeId} />}
 			<img
 				className={hazy ? `${styles.item} ${styles.hazy}` : styles.item}

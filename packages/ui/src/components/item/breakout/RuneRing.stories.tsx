@@ -1,12 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_COLOR } from "@tme/library/src/item/rarity";
+import { RUNE_STYLES } from "@tme/shared/src/types/itemAppearance";
 import type { CSSProperties } from "react";
 import { RuneRing } from "./RuneRing";
 
 /**
  * The ring of eight trigrams that turns behind an artifact's header art, with
- * a dotted inner ring turning the other way.
+ * a dotted inner ring turning the other way. The trigrams are written as their
+ * lines (TRIGRAMS) or as their Chinese names (HANZI).
  */
 const meta = {
 	title: "Components/Item/Parts/Effects/RuneRing",
@@ -14,7 +16,13 @@ const meta = {
 	parameters: {
 		layout: "centered",
 	},
-	render: () => (
+	args: {
+		runes: "TRIGRAMS",
+	},
+	argTypes: {
+		runes: { control: "select", options: RUNE_STYLES },
+	},
+	render: (args) => (
 		<div
 			style={
 				{
@@ -30,7 +38,7 @@ const meta = {
 			}
 		>
 			<div style={{ position: "relative" }}>
-				<RuneRing />
+				<RuneRing runes={args.runes} />
 			</div>
 		</div>
 	),
@@ -41,3 +49,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+/** Each trigram written as its Chinese name */
+export const Hanzi: Story = {
+	args: { runes: "HANZI" },
+};

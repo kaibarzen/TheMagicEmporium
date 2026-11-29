@@ -88,3 +88,13 @@ export const RuneRing: Story = {
 		runes: "TRIGRAMS",
 	},
 };
+
+/** The ring writes each trigram as its Chinese name */
+export const HanziRuneRing: Story = {
+	args: {
+		src: getCutoutUrl(Icon.Greatsword),
+		alt: "Greatsword",
+		rarityColor: RARITY_COLOR[Rarity.Artifact],
+		runes: "HANZI",
+	},
+};

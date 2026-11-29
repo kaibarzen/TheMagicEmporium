@@ -158,11 +158,12 @@ export const HAZE_STYLES = ["HEAT"] as const;
 /**
  * The ring that turns behind the header art.
  * - TRIGRAMS is a ring of the eight trigrams (八卦) with a dotted inner ring turning the other way
+ * - HANZI is the same ring with each trigram written as its Chinese name (乾, 坤, 震…) instead of its lines
  */
 export type RuneStyle = (typeof RUNE_STYLES)[number];
 
 /** Every RuneStyle, for validating pack data */
-export const RUNE_STYLES = ["TRIGRAMS"] as const;
+export const RUNE_STYLES = ["TRIGRAMS", "HANZI"] as const;
 
 /**
  * How the background art is treated.

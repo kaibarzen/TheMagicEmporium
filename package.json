@@ -25,7 +25,9 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.14",
 		"@types/bun": "latest",
-		"commit-and-tag-version": "^12.7.3"
+		"@types/fontkit": "^2.0.9",
+		"commit-and-tag-version": "^12.7.3",
+		"fontkit": "^3.0.0"
 	},
 	"overrides": {
 		"react": "19.3.0-canary-6b5ea125-20260528",
