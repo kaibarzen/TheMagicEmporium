@@ -59,4 +59,8 @@ export class NumberInput {
 	public getValue = (): number => {
 		return this.value;
 	};
+
+	public isLocked = (): boolean => {
+		return this.locked;
+	};
 }

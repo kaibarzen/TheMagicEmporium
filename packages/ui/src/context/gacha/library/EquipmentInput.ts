@@ -49,4 +49,15 @@ export class EquipmentInput {
 	public getValue = (): Equipment[] => {
 		return [...this.whitelist];
 	};
+
+	public isLocked = (): boolean => {
+		return this.locked;
+	};
+
+	/**
+	 * True while every equipment type can still be drawn
+	 */
+	public isUnrestricted = (): boolean => {
+		return this.whitelist.size === Object.values(Equipment).length;
+	};
 }

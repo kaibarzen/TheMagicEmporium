@@ -84,4 +84,38 @@ describe("NumberInput", () => {
 		// ASSERT
 		expect(input.getValue()).toBe(15);
 	});
+
+	it("reports unlocked by default", () => {
+		// ARRANGE
+		const input = new NumberInput({});
+
+		// ACT
+		const locked = input.isLocked();
+
+		// ASSERT
+		expect(locked).toBe(false);
+	});
+
+	it("reports locked after a lock operation", () => {
+		// ARRANGE
+		const input = new NumberInput({});
+
+		// ACT
+		input.doOperation({ field, op: LockOperation.Lock });
+
+		// ASSERT
+		expect(input.isLocked()).toBe(true);
+	});
+
+	it("reports unlocked again after an unlock operation", () => {
+		// ARRANGE
+		const input = new NumberInput({});
+
+		// ACT
+		input.doOperation({ field, op: LockOperation.Lock });
+		input.doOperation({ field, op: LockOperation.Unlock });
+
+		// ASSERT
+		expect(input.isLocked()).toBe(false);
+	});
 });

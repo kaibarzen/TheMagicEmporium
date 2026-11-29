@@ -7,6 +7,7 @@ import { Vignette } from "./content/Vignette";
 import { DrawButton } from "./footer/DrawButton";
 import styles from "./GachaDisplay.module.css";
 import { GachaHeader } from "./header/GachaHeader";
+import { ParameterRail } from "./parameters/ParameterRail";
 import { PullOverlay } from "./pull/PullOverlay";
 
 export const GachaDisplay = () => {
@@ -23,6 +24,9 @@ export const GachaDisplay = () => {
 			<StarSystem />
 			<div className={styles.footer}>
 				<DrawButton />
+			</div>
+			<div className={styles.parameters}>
+				<ParameterRail />
 			</div>
 			<Vignette />
 			<PullOverlay />

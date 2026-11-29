@@ -39,3 +39,10 @@
 	justify-content: center;
 	padding: 24px 0 40px;
 }
+
+.parameters {
+	position: absolute;
+	right: 32px;
+	bottom: 28px;
+	z-index: 10;
+}

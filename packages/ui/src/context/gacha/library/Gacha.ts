@@ -12,6 +12,8 @@ import { Orbiter } from "./Orbiter";
 import { PullProcess } from "./PullProcess";
 import { PullSelect } from "./PullSelect";
 
+export type VisibilityLevel = 0 | 1 | 2 | 3 | 4;
+
 export class Gacha {
 	public orbiter: Orbiter = new Orbiter();
 	public inventory: Inventory = new Inventory(this);
@@ -39,7 +41,7 @@ export class Gacha {
 		);
 	};
 
-	public getVisibility = (): 0 | 1 | 2 | 3 | 4 => {
+	public getVisibility = (): VisibilityLevel => {
 		if (!this.inventory.envelopeSelected) {
 			return 4;
 		}
@@ -47,7 +49,7 @@ export class Gacha {
 		return Math.min(
 			4,
 			Math.max(0, Math.floor(this.pullProcess.visibilityLevel.getValue())),
-		) as 0 | 1 | 2 | 3 | 4;
+		) as VisibilityLevel;
 	};
 
 	/**

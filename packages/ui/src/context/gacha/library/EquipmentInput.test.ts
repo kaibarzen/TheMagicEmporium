@@ -95,4 +95,38 @@ describe("EquipmentInput", () => {
 		// ASSERT
 		expect(input.getValue()).toHaveLength(0);
 	});
+
+	it("reports locked after a lock operation", () => {
+		// ARRANGE
+		const input = new EquipmentInput();
+
+		// ACT
+		input.doOperation({ field, op: LockOperation.Lock });
+
+		// ASSERT
+		expect(input.isLocked()).toBe(true);
+	});
+
+	it("is unrestricted while every equipment type is allowed", () => {
+		// ARRANGE & ACT
+		const input = new EquipmentInput();
+
+		// ASSERT
+		expect(input.isUnrestricted()).toBe(true);
+	});
+
+	it("is restricted once the whitelist is narrowed", () => {
+		// ARRANGE
+		const input = new EquipmentInput();
+
+		// ACT
+		input.doOperation({
+			field,
+			op: ArrayOperation.Set,
+			value: [Equipment.Ring],
+		});
+
+		// ASSERT
+		expect(input.isUnrestricted()).toBe(false);
+	});
 });
