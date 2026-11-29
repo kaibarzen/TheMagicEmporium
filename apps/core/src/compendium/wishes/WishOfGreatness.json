@@ -23,11 +23,7 @@
 				{
 					"field": "EQUIPMENT_WHITELIST",
 					"op": "SET",
-					"value": [
-						"GREATCLUB",
-						"GREATAXE",
-						"GREATSWORD"
-					]
+					"value": ["GREATCLUB", "GREATAXE", "GREATSWORD"]
 				},
 				{
 					"field": "EQUIPMENT_WHITELIST",

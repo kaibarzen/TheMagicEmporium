@@ -271,7 +271,9 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 								<Smoke style={smoke.style} amount={smoke.amount} />
 							)}
 						</div>
-						{sparkles !== null && <Sparkles amount={sparkles} />}
+						{sparkles !== null && (
+							<Sparkles style={sparkles.style} amount={sparkles.amount} />
+						)}
 						{embers !== null && (
 							<Embers style={embers.style} amount={embers.amount} />
 						)}

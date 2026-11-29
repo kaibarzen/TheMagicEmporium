@@ -21,7 +21,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** AUTO: no embers. */
+/** AUTO: no embers, except STARS on artifacts. */
 export const Default: Story = {};
 
 /** BRIGHT: white-hot to orange to a dull red, like a campfire. */
@@ -47,4 +47,29 @@ export const Black: Story = {
 /** WISPS: every colour, each slowly shifting hue. */
 export const Wisps: Story = {
 	args: { item: withAppearance({ effects: { embers: "WISPS" } }) },
+};
+
+/** STARS: four-pointed stars in the card's accent colour, turning slowly as they rise. */
+export const Stars: Story = {
+	args: { item: withAppearance({ effects: { embers: "STARS" } }) },
+};
+
+/** STARS follow the accent a theme gives the card. */
+export const StarsThemed: Story = {
+	args: {
+		item: withAppearance({
+			colors: { accent: "#3fd0c9" },
+			effects: { embers: "STARS" },
+		}),
+	},
+};
+
+/** STARS follow a colour cycle as it loops. */
+export const StarsCycling: Story = {
+	args: {
+		item: withAppearance({
+			colors: { accent: ["#ff6ad5", "#8c6cff", "#3fd0c9"] },
+			effects: { embers: "STARS" },
+		}),
+	},
 };

@@ -22,7 +22,7 @@ interface QuickAccess {
 interface ModifiersMapped {
 	[key: string]: {
 		modifier: Modifier;
-		float: number[]
+		float: number[];
 	};
 }
 
@@ -174,9 +174,7 @@ export class Validator {
 				id: hash,
 			});
 
-			return actor.createEmbeddedDocuments("Item", [
-				feat.export(hash),
-			]);
+			return actor.createEmbeddedDocuments("Item", [feat.export(hash)]);
 		});
 		await Promise.all(creation);
 
@@ -243,7 +241,9 @@ export class Validator {
 				id: hash,
 			});
 
-			return actor.createEmbeddedDocuments("ActiveEffect", [effect.export(hash)]);
+			return actor.createEmbeddedDocuments("ActiveEffect", [
+				effect.export(hash),
+			]);
 		});
 		await Promise.all(creation);
 

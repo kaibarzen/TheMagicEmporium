@@ -14,10 +14,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCuriosity1",
 			"weight": 225,
-			"range": [
-				1,
-				225
-			],
+			"range": [1, 225],
 			"drawn": false,
 			"flags": {}
 		},
@@ -30,10 +27,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfDewdrop001",
 			"weight": 225,
-			"range": [
-				226,
-				450
-			],
+			"range": [226, 450],
 			"drawn": false,
 			"flags": {}
 		},
@@ -46,10 +40,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCopperPen1",
 			"weight": 225,
-			"range": [
-				451,
-				675
-			],
+			"range": [451, 675],
 			"drawn": false,
 			"flags": {}
 		},
@@ -62,10 +53,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTinySword1",
 			"weight": 225,
-			"range": [
-				676,
-				900
-			],
+			"range": [676, 900],
 			"drawn": false,
 			"flags": {}
 		},
@@ -78,10 +66,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCloseQua1",
 			"weight": 225,
-			"range": [
-				901,
-				1125
-			],
+			"range": [901, 1125],
 			"drawn": false,
 			"flags": {}
 		},
@@ -94,10 +79,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreed00001",
 			"weight": 84,
-			"range": [
-				1126,
-				1209
-			],
+			"range": [1126, 1209],
 			"drawn": false,
 			"flags": {}
 		},
@@ -110,10 +92,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfOpenHands1",
 			"weight": 84,
-			"range": [
-				1210,
-				1293
-			],
+			"range": [1210, 1293],
 			"drawn": false,
 			"flags": {}
 		},
@@ -126,10 +105,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfRisingLan1",
 			"weight": 84,
-			"range": [
-				1294,
-				1377
-			],
+			"range": [1294, 1377],
 			"drawn": false,
 			"flags": {}
 		},
@@ -142,10 +118,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronGa1",
 			"weight": 84,
-			"range": [
-				1378,
-				1461
-			],
+			"range": [1378, 1461],
 			"drawn": false,
 			"flags": {}
 		},
@@ -158,10 +131,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronWa1",
 			"weight": 84,
-			"range": [
-				1462,
-				1545
-			],
+			"range": [1462, 1545],
 			"drawn": false,
 			"flags": {}
 		},
@@ -174,10 +144,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfNeedlesP1",
 			"weight": 84,
-			"range": [
-				1546,
-				1629
-			],
+			"range": [1546, 1629],
 			"drawn": false,
 			"flags": {}
 		},
@@ -190,10 +157,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfMastersH1",
 			"weight": 84,
-			"range": [
-				1630,
-				1713
-			],
+			"range": [1630, 1713],
 			"drawn": false,
 			"flags": {}
 		},
@@ -206,10 +170,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTwinCoins1",
 			"weight": 84,
-			"range": [
-				1714,
-				1797
-			],
+			"range": [1714, 1797],
 			"drawn": false,
 			"flags": {}
 		},
@@ -222,10 +183,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfDandelion1",
 			"weight": 84,
-			"range": [
-				1798,
-				1881
-			],
+			"range": [1798, 1881],
 			"drawn": false,
 			"flags": {}
 		},
@@ -238,10 +196,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCertainty1",
 			"weight": 72,
-			"range": [
-				1882,
-				1953
-			],
+			"range": [1882, 1953],
 			"drawn": false,
 			"flags": {}
 		},
@@ -254,10 +209,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfDisciplin1",
 			"weight": 72,
-			"range": [
-				1954,
-				2025
-			],
+			"range": [1954, 2025],
 			"drawn": false,
 			"flags": {}
 		},
@@ -270,10 +222,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfFortune001",
 			"weight": 72,
-			"range": [
-				2026,
-				2097
-			],
+			"range": [2026, 2097],
 			"drawn": false,
 			"flags": {}
 		},
@@ -286,10 +235,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheBlindM1",
 			"weight": 72,
-			"range": [
-				2098,
-				2169
-			],
+			"range": [2098, 2169],
 			"drawn": false,
 			"flags": {}
 		},
@@ -302,10 +248,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheGolden1",
 			"weight": 72,
-			"range": [
-				2170,
-				2241
-			],
+			"range": [2170, 2241],
 			"drawn": false,
 			"flags": {}
 		},
@@ -318,10 +261,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfKindling01",
 			"weight": 72,
-			"range": [
-				2242,
-				2313
-			],
+			"range": [2242, 2313],
 			"drawn": false,
 			"flags": {}
 		},
@@ -334,10 +274,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfBrokenBan1",
 			"weight": 72,
-			"range": [
-				2314,
-				2385
-			],
+			"range": [2314, 2385],
 			"drawn": false,
 			"flags": {}
 		},
@@ -350,10 +287,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfStarlessN1",
 			"weight": 72,
-			"range": [
-				2386,
-				2457
-			],
+			"range": [2386, 2457],
 			"drawn": false,
 			"flags": {}
 		},
@@ -366,10 +300,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreatness1",
 			"weight": 72,
-			"range": [
-				2458,
-				2529
-			],
+			"range": [2458, 2529],
 			"drawn": false,
 			"flags": {}
 		},
@@ -382,10 +313,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfAbundance1",
 			"weight": 75,
-			"range": [
-				2530,
-				2604
-			],
+			"range": [2530, 2604],
 			"drawn": false,
 			"flags": {}
 		},
@@ -398,10 +326,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCrackedFa1",
 			"weight": 75,
-			"range": [
-				2605,
-				2679
-			],
+			"range": [2605, 2679],
 			"drawn": false,
 			"flags": {}
 		},
@@ -414,10 +339,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCelestial1",
 			"weight": 40,
-			"range": [
-				2680,
-				2719
-			],
+			"range": [2680, 2719],
 			"drawn": false,
 			"flags": {}
 		},
@@ -430,10 +352,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfLuminousS1",
 			"weight": 40,
-			"range": [
-				2720,
-				2759
-			],
+			"range": [2720, 2759],
 			"drawn": false,
 			"flags": {}
 		},
@@ -446,10 +365,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheFallin1",
 			"weight": 40,
-			"range": [
-				2760,
-				2799
-			],
+			"range": [2760, 2799],
 			"drawn": false,
 			"flags": {}
 		},
@@ -462,10 +378,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfThousandC1",
 			"weight": 40,
-			"range": [
-				2800,
-				2839
-			],
+			"range": [2800, 2839],
 			"drawn": false,
 			"flags": {}
 		}

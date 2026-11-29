@@ -14,10 +14,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfGolde1",
 			"weight": 45,
-			"range": [
-				1,
-				45
-			],
+			"range": [1, 45],
 			"drawn": false,
 			"flags": {}
 		},
@@ -30,10 +27,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfComFo1",
 			"weight": 14,
-			"range": [
-				46,
-				59
-			],
+			"range": [46, 59],
 			"drawn": false,
 			"flags": {}
 		},
@@ -46,10 +40,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHarve1",
 			"weight": 14,
-			"range": [
-				60,
-				73
-			],
+			"range": [60, 73],
 			"drawn": false,
 			"flags": {}
 		},
@@ -62,10 +53,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHeavy1",
 			"weight": 14,
-			"range": [
-				74,
-				87
-			],
+			"range": [74, 87],
 			"drawn": false,
 			"flags": {}
 		},
@@ -78,10 +66,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfStead1",
 			"weight": 14,
-			"range": [
-				88,
-				101
-			],
+			"range": [88, 101],
 			"drawn": false,
 			"flags": {}
 		},
@@ -94,10 +79,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfMoong1",
 			"weight": 18,
-			"range": [
-				102,
-				119
-			],
+			"range": [102, 119],
 			"drawn": false,
 			"flags": {}
 		},
@@ -110,10 +92,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfSeale1",
 			"weight": 18,
-			"range": [
-				120,
-				137
-			],
+			"range": [120, 137],
 			"drawn": false,
 			"flags": {}
 		},
@@ -126,10 +105,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfBasti1",
 			"weight": 18,
-			"range": [
-				138,
-				155
-			],
+			"range": [138, 155],
 			"drawn": false,
 			"flags": {}
 		},
@@ -142,10 +118,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHighB1",
 			"weight": 5,
-			"range": [
-				156,
-				160
-			],
+			"range": [156, 160],
 			"drawn": false,
 			"flags": {}
 		},
@@ -158,10 +131,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfUnfou1",
 			"weight": 5,
-			"range": [
-				161,
-				165
-			],
+			"range": [161, 165],
 			"drawn": false,
 			"flags": {}
 		},
@@ -174,10 +144,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfSilkR1",
 			"weight": 5,
-			"range": [
-				166,
-				170
-			],
+			"range": [166, 170],
 			"drawn": false,
 			"flags": {}
 		},
@@ -190,10 +157,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfTrueN1",
 			"weight": 5,
-			"range": [
-				171,
-				175
-			],
+			"range": [171, 175],
 			"drawn": false,
 			"flags": {}
 		},
@@ -206,10 +170,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfAstra1",
 			"weight": 4,
-			"range": [
-				176,
-				179
-			],
+			"range": [176, 179],
 			"drawn": false,
 			"flags": {}
 		},
@@ -222,10 +183,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfDrago1",
 			"weight": 4,
-			"range": [
-				180,
-				183
-			],
+			"range": [180, 183],
 			"drawn": false,
 			"flags": {}
 		},
@@ -238,10 +196,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfLoneS1",
 			"weight": 4,
-			"range": [
-				184,
-				187
-			],
+			"range": [184, 187],
 			"drawn": false,
 			"flags": {}
 		},
@@ -254,10 +209,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfFinal1",
 			"weight": 4,
-			"range": [
-				188,
-				191
-			],
+			"range": [188, 191],
 			"drawn": false,
 			"flags": {}
 		}

@@ -14,6 +14,7 @@ import {
 	REVEAL_STYLES,
 	RUNE_STYLES,
 	SMOKE_STYLES,
+	SPARKLE_STYLES,
 } from "@tme/shared/src/types/itemAppearance";
 
 /**
@@ -175,6 +176,7 @@ export const themeAppearanceSchema = section(
 		effects: section("Card effects", {
 			tilt: pool("Hover tilt", ["AUTO", "NONE", ...INTENSITIES]),
 			sparkles: pool("Sparkle density", ["AUTO", "NONE", ...INTENSITIES]),
+			sparkleStyle: pool("Sparkle colour", ["AUTO", ...SPARKLE_STYLES]),
 			gleam: pool("Light under the pointer", ["AUTO", ...GLEAM_STYLES]),
 			smoke: pool("Smoke behind the text", ["AUTO", "NONE", ...SMOKE_STYLES]),
 			embers: pool("Rising embers", ["AUTO", "NONE", ...EMBER_STYLES]),

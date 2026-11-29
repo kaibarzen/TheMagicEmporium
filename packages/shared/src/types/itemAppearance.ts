@@ -96,12 +96,25 @@ export const SMOKE_STYLES = [
 ] as const;
 
 /**
+ * Colour of the sparkles that twinkle over the card.
+ * - MAGIC twinkles white, pink and violet
+ * - ACCENT twinkles in the card's accent colour, from nearly white to deep,
+ *   so it follows the theme
+ */
+export type SparkleStyle = (typeof SPARKLE_STYLES)[number];
+
+/** Every SparkleStyle, for validating pack data */
+export const SPARKLE_STYLES = ["MAGIC", "ACCENT"] as const;
+
+/**
  * Colour of the embers that rise from the bottom edge, flicker and burn out.
  * - BRIGHT burns white-hot to orange to a dull red, like embers off a campfire
  * - FIRE burns a deeper, angrier red
  * - GOLDEN glitters pale gold to amber
  * - BLACK drifts up as void-black specks in a cold violet glow
  * - WISPS glow in every colour, each one slowly shifting hue
+ * - STARS are four-pointed stars in the card's accent colour, so they follow
+ *   the theme, turning slowly as they rise
  */
 export type EmberStyle = (typeof EMBER_STYLES)[number];
 
@@ -112,6 +125,7 @@ export const EMBER_STYLES = [
 	"GOLDEN",
 	"BLACK",
 	"WISPS",
+	"STARS",
 ] as const;
 
 /**
@@ -270,9 +284,12 @@ export interface ItemAppearance {
 		/**
 		 * Sparkle density; the amount scales with the number of modifiers, so
 		 * longer cards sparkle as densely as short ones. AUTO sparkles MEDIUM
-		 * when every modifier rolled its highest breakpoint. Defaults to AUTO
+		 * on artifacts and when every modifier rolled its highest breakpoint.
+		 * Defaults to AUTO
 		 */
 		sparkles?: "AUTO" | "NONE" | Intensity;
+		/** AUTO sparkles artifacts in ACCENT and everything else in MAGIC. Defaults to AUTO */
+		sparkleStyle?: "AUTO" | SparkleStyle;
 		/** AUTO sweeps very rare and legendary cards. Defaults to AUTO */
 		gleam?: "AUTO" | GleamStyle;
 		/** AUTO shows no smoke for now. Defaults to AUTO */

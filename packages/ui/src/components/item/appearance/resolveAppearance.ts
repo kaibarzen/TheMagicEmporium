@@ -17,6 +17,7 @@ import type {
 	RevealStyle,
 	RuneStyle,
 	SmokeStyle,
+	SparkleStyle,
 } from "@tme/shared/src/types/itemAppearance";
 import { type EdgeFile, getEdgeUrl } from "../background/edgeUrl";
 import { autoHaze, autoRunes } from "../breakout/autoBreakout";
@@ -34,6 +35,7 @@ import {
 	SMOKE_AMOUNT,
 } from "../particles/particleAmount";
 import { isFullSmoke } from "../particles/smokeSystem";
+import { alwaysSparkles, autoSparkleStyle } from "../sparkles/autoSparkles";
 import { sparkleAmount } from "../sparkles/sparkleDensity";
 import { autoGleam, autoTilt } from "../tilt/tilt";
 import { cycleAccent, cycleMetal } from "./colorCycle";
@@ -96,8 +98,11 @@ export interface ResolvedAppearance {
 	} | null;
 	effects: {
 		tilt: Intensity | "NONE";
-		/** Number of sparkles, or null for none */
-		sparkles: number | null;
+		/** Sparkles twinkling over the card, or null for none */
+		sparkles: {
+			style: SparkleStyle;
+			amount: number;
+		} | null;
 		/** Light that plays across the card on hover, or null for none */
 		gleam: Exclude<GleamStyle, "NONE"> | null;
 		/** Smoke curling up from the bottom edge or drifting over the whole card, or null for none */
@@ -266,11 +271,11 @@ const resolveHeaderImage = (item: AbstractItem): string | null => {
 	return resolveImage(image);
 };
 
-const resolveSparkles = (item: AbstractItem): number | null => {
+const resolveSparkleAmount = (item: AbstractItem): number | null => {
 	const sparkles = item.appearance.effects?.sparkles;
 	const modifierCount = item.getModifiers().length;
 	if (sparkles === undefined || sparkles === "AUTO") {
-		if (!item.isPerfectRoll()) {
+		if (!alwaysSparkles(item.rarity) && !item.isPerfectRoll()) {
 			return null;
 		}
 		return sparkleAmount("MEDIUM", modifierCount);
@@ -279,6 +284,23 @@ const resolveSparkles = (item: AbstractItem): number | null => {
 		return null;
 	}
 	return sparkleAmount(sparkles, modifierCount);
+};
+
+const resolveSparkles = (
+	item: AbstractItem,
+): ResolvedAppearance["effects"]["sparkles"] => {
+	const amount = resolveSparkleAmount(item);
+	if (amount === null) {
+		return null;
+	}
+	const style = item.appearance.effects?.sparkleStyle;
+	return {
+		style:
+			style === undefined || style === "AUTO"
+				? autoSparkleStyle(item.rarity)
+				: style,
+		amount,
+	};
 };
 
 const resolveGleam = (
@@ -325,7 +347,7 @@ const resolveEmbers = (
 
 const resolveReveal = (
 	reveal: "AUTO" | RevealStyle | undefined,
-	sparkles: number | null,
+	sparkles: ResolvedAppearance["effects"]["sparkles"],
 ): ResolvedAppearance["effects"]["reveal"] => {
 	if (reveal === undefined || reveal === "AUTO") {
 		return sparkles !== null ? "CIRCLE" : null;

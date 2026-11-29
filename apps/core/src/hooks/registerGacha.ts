@@ -1,6 +1,9 @@
-import {namespace} from "@tme/shared/src/namespaceConfig.ts";
-import {type GachaItem5e, GachaItemType,} from "@tme/shared/src/types/GachaItem5e.ts";
-import {gachaOverlay} from "../gacha/GachaOverlay.ts";
+import { namespace } from "@tme/shared/src/namespaceConfig.ts";
+import {
+	type GachaItem5e,
+	GachaItemType,
+} from "@tme/shared/src/types/GachaItem5e.ts";
+import { gachaOverlay } from "../gacha/GachaOverlay.ts";
 
 interface Option {
 	icon: string;

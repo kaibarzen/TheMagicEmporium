@@ -454,8 +454,52 @@ describe("resolveAppearance", () => {
 		const appearance = resolveAppearance(item);
 
 		// ASSERT
-		expect(appearance.effects.sparkles).toBe(sparkleAmount("MEDIUM", 4));
+		expect(appearance.effects.sparkles).toEqual({
+			style: "MAGIC",
+			amount: sparkleAmount("MEDIUM", 4),
+		});
 		expect(appearance.effects.reveal).toBe("CIRCLE");
+	});
+
+	it("sparkles artifacts in their accent colour whatever they rolled", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sparkles).toEqual({
+			style: "ACCENT",
+			amount: sparkleAmount("MEDIUM", item.getModifiers().length),
+		});
+	});
+
+	it("sparkles in the chosen colour", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+		item.appearance = { effects: { sparkleStyle: "MAGIC" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sparkles?.style).toBe("MAGIC");
+	});
+
+	it("keeps an artifact free of sparkles when they are NONE", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+		item.appearance = { effects: { sparkles: "NONE" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sparkles).toBeNull();
 	});
 
 	it("keeps an ordinary roll free of sparkles and reveal", () => {
@@ -477,7 +521,7 @@ describe("resolveAppearance", () => {
 		const appearance = resolveAppearance(item);
 
 		// ASSERT
-		expect(appearance.effects.sparkles).toBe(
+		expect(appearance.effects.sparkles?.amount).toBe(
 			sparkleAmount("STRONG", item.primary.length),
 		);
 		expect(appearance.effects.reveal).toBe("CIRCLE");

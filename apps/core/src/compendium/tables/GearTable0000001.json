@@ -14,10 +14,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfCloseQua1",
 			"weight": 225,
-			"range": [
-				1,
-				225
-			],
+			"range": [1, 225],
 			"drawn": false,
 			"flags": {}
 		},
@@ -30,10 +27,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTinySword1",
 			"weight": 225,
-			"range": [
-				226,
-				450
-			],
+			"range": [226, 450],
 			"drawn": false,
 			"flags": {}
 		},
@@ -46,10 +40,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfComFo1",
 			"weight": 84,
-			"range": [
-				451,
-				534
-			],
+			"range": [451, 534],
 			"drawn": false,
 			"flags": {}
 		},
@@ -62,10 +53,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfHeavy1",
 			"weight": 84,
-			"range": [
-				535,
-				618
-			],
+			"range": [535, 618],
 			"drawn": false,
 			"flags": {}
 		},
@@ -78,10 +66,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronGa1",
 			"weight": 84,
-			"range": [
-				619,
-				702
-			],
+			"range": [619, 702],
 			"drawn": false,
 			"flags": {}
 		},
@@ -94,10 +79,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfTheIronWa1",
 			"weight": 84,
-			"range": [
-				703,
-				786
-			],
+			"range": [703, 786],
 			"drawn": false,
 			"flags": {}
 		},
@@ -110,10 +92,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfMastersH1",
 			"weight": 84,
-			"range": [
-				787,
-				870
-			],
+			"range": [787, 870],
 			"drawn": false,
 			"flags": {}
 		},
@@ -126,10 +105,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfNeedlesP1",
 			"weight": 84,
-			"range": [
-				871,
-				954
-			],
+			"range": [871, 954],
 			"drawn": false,
 			"flags": {}
 		},
@@ -142,10 +118,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.envelopes.Item.EnvelopeOfBasti1",
 			"weight": 72,
-			"range": [
-				955,
-				1026
-			],
+			"range": [955, 1026],
 			"drawn": false,
 			"flags": {}
 		},
@@ -158,10 +131,7 @@
 			"description": "",
 			"documentUuid": "Compendium.the-magic-emporium.wishes.Item.WishOfGreatness1",
 			"weight": 72,
-			"range": [
-				1027,
-				1098
-			],
+			"range": [1027, 1098],
 			"drawn": false,
 			"flags": {}
 		}

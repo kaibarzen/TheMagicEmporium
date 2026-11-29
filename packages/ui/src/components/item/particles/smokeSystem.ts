@@ -153,6 +153,7 @@ const smokeSystem = (
 		draw: (ctx: CanvasRenderingContext2D, puff: Puff): void => {
 			drawPuff(ctx, puff, shade);
 		},
+		tinted: false,
 	};
 };
 

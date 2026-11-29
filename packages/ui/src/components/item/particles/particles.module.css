@@ -34,7 +34,9 @@
 	border-radius: 4px;
 }
 
+/* The colour tinted particles read, so they follow the card's accent */
 .canvas {
+	color: var(--rarity-color, #fff);
 	position: absolute;
 	inset: 0;
 	width: 100%;

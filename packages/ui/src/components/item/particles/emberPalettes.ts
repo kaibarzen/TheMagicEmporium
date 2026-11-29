@@ -1,4 +1,5 @@
 import type { EmberStyle } from "@tme/shared/src/types/itemAppearance";
+import type { Rgb } from "./particleTint";
 
 /** What a palette needs to know about an ember to colour it */
 export interface EmberShade {
@@ -8,7 +9,16 @@ export interface EmberShade {
 	hue: number;
 	/** Seconds since the ember was born */
 	age: number;
+	/** The card's accent colour, for palettes that follow the theme */
+	tint: Rgb;
 }
+
+/**
+ * Shape of an ember's core.
+ * - DOT is a round spark
+ * - STAR is a four-pointed star that slowly turns
+ */
+export type EmberShape = "DOT" | "STAR";
 
 /** How one style of ember is coloured */
 export interface EmberPalette {
@@ -24,9 +34,12 @@ export interface EmberPalette {
 	coreScale: number;
 	/** Glow radius as a multiple of the core radius */
 	haloSpread: number;
+	shape: EmberShape;
+	/** True when the palette colours embers with the shade's tint */
+	tinted: boolean;
 }
 
-type Rgb = [number, number, number];
+const WHITE: Rgb = [255, 255, 255];
 
 const mix = (a: Rgb, b: Rgb, t: number): string => {
 	return a.map((value, i) => Math.round(value + (b[i] - value) * t)).join(", ");
@@ -56,6 +69,8 @@ const glowing = (hot: Rgb, warm: Rgb, cool: Rgb): EmberPalette => {
 		haloStrength: 0.6,
 		coreScale: 1,
 		haloSpread: 5,
+		shape: "DOT",
+		tinted: false,
 	};
 };
 
@@ -77,6 +92,8 @@ export const EMBER_PALETTES: Record<EmberStyle, EmberPalette> = {
 		haloStrength: 0.75,
 		coreScale: 1.7,
 		haloSpread: 2.4,
+		shape: "DOT",
+		tinted: false,
 	},
 	WISPS: {
 		core: (shade: EmberShade, alpha: number): string => {
@@ -89,5 +106,22 @@ export const EMBER_PALETTES: Record<EmberStyle, EmberPalette> = {
 		haloStrength: 0.75,
 		coreScale: 1,
 		haloSpread: 6,
+		shape: "DOT",
+		tinted: false,
+	},
+	STARS: {
+		// Born nearly white, the core settles into the accent as it fades
+		core: (shade: EmberShade, alpha: number): string => {
+			return `rgba(${mix(shade.tint, WHITE, 0.25 + shade.heat * 0.5)}, ${alpha})`;
+		},
+		halo: (shade: EmberShade, alpha: number): string => {
+			return `rgba(${shade.tint.join(", ")}, ${alpha})`;
+		},
+		coreBlend: "lighter",
+		haloStrength: 0.7,
+		coreScale: 4,
+		haloSpread: 2,
+		shape: "STAR",
+		tinted: true,
 	},
 };

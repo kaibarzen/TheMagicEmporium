@@ -30,21 +30,19 @@ export const registerTooltip = () => {
 				delete tooltipElement.dataset["tooltip-class"];
 				delete tooltipElement.dataset["tooltip-direction"];
 
-				let abstract : AbstractItem | null = null;
+				let abstract: AbstractItem | null = null;
 
 				tooltipElement.addEventListener("mouseenter", (e: MouseEvent) => {
+					if (!abstract) {
+						abstract = AbstractItem.createFromDocument(data);
+					}
 
-						if (!abstract) {
-							abstract = AbstractItem.createFromDocument(data);
-						}
+					if (!abstract) {
+						return;
+					}
 
-						if(!abstract){
-							return
-						}
-
-						tooltip.showNextTo(e, abstract);
-					},
-				);
+					tooltip.showNextTo(e, abstract);
+				});
 
 				tooltipElement.addEventListener("mouseleave", () => tooltip.hide());
 			});
