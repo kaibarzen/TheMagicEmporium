@@ -441,3 +441,36 @@ export const PopsicleLoud: Story = {
 		),
 	},
 };
+
+/** Ivory Desert, quiet (common): always a new name; a terracotta mesa or ivory ruin along the top or bottom, and the desert art, are each only a chance. */
+export const IvoryDesertQuiet: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.IVORY_DESERT_QUIET",
+			Rarity.Common,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Ivory Desert, moderate (rare): always a mesa or ivory ruin at the top or bottom; good chances for the desert art, dust, a sun gleam and mild sparkles. */
+export const IvoryDesertModerate: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.IVORY_DESERT_MODERATE",
+			Rarity.Rare,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Ivory Desert, loud (legendary): everything at once: shimmering (wobbling) or parallax desert art, an edge, blowing golden sand, dust, a gleam, sparkles and a strong tilt. */
+export const IvoryDesertLoud: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.IVORY_DESERT_LOUD",
+			Rarity.Legendary,
+			Equipment.Greatsword,
+		),
+	},
+};

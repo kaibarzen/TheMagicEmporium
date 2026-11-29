@@ -87,7 +87,7 @@ Backgrounds (`armor-background`) use the `description`, `palette` and `aspect` (
 
 - **`styleReference`**: paint the edge in the brushwork of this image, normally the theme's own background. It replaces the two item icon references (rough-brush.jpg stays as the second one). Always set it for theme edges: with the item icons as references, edges come out as clean outlined stickers that don't match the loose background art behind them.
 - **`style`**: a sentence added after the LOW-detail style block. The Tentacled edges ask to match the first reference's brushwork and to draw no outline, letting the shape's edge break up into dry-brush strokes while the body stays opaque for the cutout.
-- **`crop`**: `{"height": N}` keeps only the top N pixels, to cut away a solid band the subject grew out of (see below).
+- **`crop`**: `{"height": N}` keeps only the top N pixels, to cut away a solid band the subject grew out of (see below). `{"top": N}` cuts N pixels off the top instead, for a top edge that hangs a little below the border (`ivoryDesertTop.9x16`: `{"top": 95}`). Both can be combined.
 - **`backdrop`**: `"green"` paints the subject on flat chroma-key green and keys it out locally instead of with Recraft. Use it for subjects that are largely white: on the white backdrop, Recraft cuts their white parts away with it (the first `popsicleFrame` lost its whole milky-white stripe). Don't hand Recraft the green painting instead: it couldn't find the subject and returned an empty frame. A green-backdrop run spends no Recraft credits, and `--rekey` cuts the saved raw painting out again without a new run.
 
 Keep theme edges at LOW detail (`detail: null`) even at 9:16: the background art they sit on is rough too.
@@ -127,6 +127,7 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 | --- | --- |
 | A part starts from a flat cut away from its border (a stump) | New seed; add the "start AT the border" guard |
 | A solid band or puddle along its own border | Measure where the band starts and set `crop` (Tentacled bottom: `{"height": 1236}`) |
+| A gap between a top edge and the top border | Measure where the subject starts and set `crop.top`; on a bottom edge, a gap below it is cut with `crop.height` |
 | A dark outline around the shape, smooth gloss, neat round details | Missing `styleReference`, or gloss words in the prompt |
 | Small floating drops, specks or strands | Fine if few; Recraft drops most. Add "no loose drops" if they're big |
 | A mirrored or evenly balanced arrangement | New seed; give the parts different sizes and lengths in the subject |

@@ -2013,6 +2013,217 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.IVORY_DESERT_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Sun-Bleached {base}",
+				"{rarity} Sandworn {base}",
+				"{rarity} Ivory {base}",
+				"{rarity} Mesa-Born {base}",
+				"{rarity} Dune-Dusted {base}",
+				"{rarity} Terracotta {base}",
+				"{rarity} {adjective} {base} of the Mesa",
+				"{rarity} {adjective} {base} of Ivory Sands"
+			],
+			"description": [
+				"Fine orange sand trickles from its seams. Shaken empty, it is full again by morning.",
+				"One corner is set with a chip of pale ivory stone, smooth and warm as if it had lain in the sun all day.",
+				"It stays warm long after dark, like a rock the desert sun has baked all afternoon.",
+				"It smells of dry dust and hot stone, and a little sand gathers wherever it is set down.",
+				"It was dug out of a dune at the foot of a red mesa. The wind has worn every edge of it smooth.",
+				"In bright light its shadow is a long, square tower, whatever shape the item really is.",
+				"It lay on the windowsill of a pale tower for a hundred summers, and it is bleached the colour of old bone.",
+				"A faint, dry wind blows from it on still days, carrying the scent of sun-baked rock.",
+				"It was traded at a caravan stop below the mesas. Sand still spills out of it whenever it is unwrapped.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrame.png",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrameArch.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesert.jpg",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertAqueduct.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopArch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottomMonolith.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.IVORY_DESERT_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Sun-Bleached {base}",
+				"{rarity} Ivory-Clad {base}",
+				"{rarity} Mesa-Carved {base}",
+				"{rarity} Tower-Hewn {base}",
+				"{rarity} Sand-Pouring {base}",
+				"{rarity} Bone-White {base}",
+				"{rarity} {adjective} {base} of the Ivory Tower",
+				"{rarity} {adjective} {base} of the Silent Mesa",
+				"{rarity} {adjective} {base} of Endless Dunes"
+			],
+			"description": [
+				"Plain slabs of ivory stone have grown over part of it, square and smooth, cut with thin slits like tower windows.",
+				"A thin stream of sand pours from it without end and vanishes before it touches the ground.",
+				"Held to the ear, it echoes like a vast empty hall, with slow footsteps somewhere far above.",
+				"Its owner's shadow falls long and sharp, as if the sun were always setting behind them.",
+				"It was pried from the wall of a pale tower standing alone on a mesa. The ivory still creeps over it, one slab at a time.",
+				"Its ivory crust is cool at noon and warm at midnight, like the stone of a desert ruin.",
+				"Burnt-orange dust settles on everything near it, and the air around it smells of a hot, dry wind.",
+				"It was found in the bed of an aqueduct that once carried water across the desert. Sand still runs through it like water.",
+				"Tiny square windows open and close in its ivory crust, far too small to see into.",
+				"It was buried under a dune for an age. The wind keeps trying to bury it again."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrame.png",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrameArch.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesert.jpg",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertAqueduct.jpg",
+						null
+					],
+					"blur": ["PARTIAL", null],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopArch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottomMonolith.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.IVORY_DESERT_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Monolithic {base}",
+				"{rarity} Ivory-Clad {base}",
+				"{rarity} Tower-Born {base}",
+				"{rarity} Dune-Calling {base}",
+				"{rarity} Sun-Scorched {base}",
+				"{rarity} Colossal Ivory {base}",
+				"{rarity} {adjective} {base} of the Last Tower",
+				"{rarity} {adjective} {base} of a Thousand Dunes",
+				"{rarity} {adjective} {base} of the Empty Spire"
+			],
+			"description": [
+				"It is a sliver of ivory tower, plain and blocky, with narrow windows that glow faintly at dusk.",
+				"Wherever it rests, sand drifts in from nowhere and slowly piles into a small dune around it.",
+				"Whenever its owner looks to the horizon, a lone ivory tower stands there on a red mesa. It never comes any closer.",
+				"The air around it is dry and hot, and light falls on it as if the sun were always low over a desert.",
+				"It was the keystone of a tower that stood alone in the desert. The tower fell when it was taken, and the dunes swallowed the rest.",
+				"Echoes of footsteps and distant closing doors come from inside it, though it is solid stone.",
+				"It was carried out of an empty city of pale towers, the only thing that ever left it.",
+				"Sand pours from it without end, and at night it piles into the shape of stairs.",
+				"Its owner's footprints fill with sand behind them, and the wind at their back sounds like a whole desert moving."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrame.png",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertFrameArch.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesert.jpg",
+						"{backgroundPath}/themes/ivoryDesert/ivoryDesertAqueduct.jpg"
+					],
+					"blur": ["WOBBLE", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertTopArch.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/ivoryDesert/ivoryDesertBottomMonolith.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["GOLDEN"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["SWEEP", "HOLO"],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

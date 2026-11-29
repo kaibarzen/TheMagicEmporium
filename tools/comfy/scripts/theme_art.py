@@ -23,7 +23,7 @@ file name without the extension:
         "detail": null,                   # MODERATE-detail sentence, or null for the LOW-detail base prompt
         "styleReference": "apps/...",     # optional: paint in the brushwork of this image, usually the theme's background
         "style": "...",                   # optional: sentence added after the LOW-detail style block
-        "crop": {"height": 1236},         # optional: keep only the top N pixels of the result
+        "crop": {"height": 1236},         # optional: keep only the top N pixels of the result; "top": N cuts N pixels off the top
         "backdrop": "green"               # optional: paint on green and key it out locally instead of Recraft
     }
 
@@ -249,7 +249,8 @@ def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
 
     image = Image.open(io.BytesIO(final))
     if "crop" in entry:
-        image = image.crop((0, 0, image.width, entry["crop"]["height"]))
+        crop = entry["crop"]
+        image = image.crop((0, crop.get("top", 0), image.width, crop.get("height", image.height)))
     if target.suffix == ".jpg":
         image.convert("RGB").save(target, quality=90)
     else:
