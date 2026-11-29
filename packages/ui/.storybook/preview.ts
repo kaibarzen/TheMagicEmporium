@@ -61,7 +61,6 @@ const preview: Preview = {
 								],
 								"Effects",
 								["Tilt", "Gleam", "Sparkles", "Reveal", "Embers", "Smoke"],
-								"Themes",
 							],
 							"Parts",
 							[
@@ -87,6 +86,7 @@ const preview: Preview = {
 						],
 						"*",
 					],
+					"Themes",
 					"*",
 				],
 			},

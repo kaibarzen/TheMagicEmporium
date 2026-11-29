@@ -324,7 +324,7 @@ Weigh smoke toward the plain `BLACK`/`WHITE` style on LOUD: `_FULL` smoke drifts
 
 ### 5. Add Stories and Check the Cards
 
-Add a story per strength to `packages/ui/src/components/item/stories/themes/Themes.stories.tsx` (`themedItemFixture("TME.<FAMILY>_<STRENGTH>", <rarity>, <base>)`, with a base the theme can roll on: `Equipment.Greatsword` for weapon themes, `Equipment.Breastplate` for themes that leave weapons out), then look at every strength in Storybook. Every reload rolls the pools again, so reload a few times per story. Check that:
+Add a story file for the family to `packages/ui/src/components/item/stories/themes/<Family>.stories.tsx`, copying an existing one (title `Themes/<Family>`). Its `Icons` story (the `Default` export) lays every icon frame the theme rolls over the icons of a few bases through `ThemeIcons`. Its `Quiet`, `Moderate` and `Loud` stories show each strength at common, rare and legendary through `ThemeLineup`, which applies the theme to two different bases side by side. Look at every story in Storybook. Every reload rolls the pools again, so reload a few times per story. Check that:
 
 - every image request returns 200
 - no card shows art along both its top and bottom edge

@@ -7,6 +7,11 @@ import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.deta
 import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import type { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_LABEL } from "@tme/library/src/item/rarity";
+import { generateBackgroundUrl } from "@tme/library/src/misc/generateBackgroundUrl";
+import {
+	type ThemeSchema,
+	validateTheme,
+} from "@tme/library/src/schemas/themes/theme.schema";
 import { Theme } from "@tme/library/src/themes/Theme";
 import themesPack from "../../../../../apps/core/public/packs/tme.themes.json";
 import { linearFortitudeFixture } from "../modifiers/linear/linearFortitude";
@@ -14,16 +19,34 @@ import { tieredFuryFixture } from "../modifiers/tiered/tieredFury";
 import { tieredStealthFixture } from "../modifiers/tiered/tieredStealth";
 import { uniqueBloodthirstyFixture } from "../modifiers/unique/uniqueBloodthirsty";
 
-const loadShippedTheme = (identifier: string): Theme => {
+/** The validated definition of one of the shipped themes in tme.themes.json */
+const findShippedDefinition = (identifier: string): ThemeSchema => {
 	const definition = themesPack.themes.find(
 		(entry) => entry.identifier === identifier,
 	);
-	const theme =
-		definition === undefined ? null : Theme.create(definition, true);
-	if (theme === null) {
+	if (definition === undefined || !validateTheme(definition)) {
 		throw new Error(`No valid shipped theme ${identifier}`);
 	}
-	return theme;
+	return definition;
+};
+
+/** One of the shipped themes from tme.themes.json, enabled */
+export const loadShippedTheme = (identifier: string): Theme => {
+	return new Theme(findShippedDefinition(identifier));
+};
+
+/**
+ * Every icon frame image a shipped theme can roll, as URLs. Leaves out
+ * "AUTO", "NONE" and null entries, so a theme without frame art gives an
+ * empty list.
+ */
+export const shippedThemeFrames = (identifier: string): string[] => {
+	const pool = findShippedDefinition(identifier).appearance.icon?.frame ?? [];
+	return pool
+		.filter((frame): frame is string => {
+			return frame !== null && frame !== "AUTO" && frame !== "NONE";
+		})
+		.map((frame) => generateBackgroundUrl(frame));
 };
 
 /**
@@ -57,5 +80,20 @@ export const themedItemFixture = (
 		adjective: details.adjectives[0],
 		base: details.title,
 	});
+	return item;
+};
+
+/**
+ * A themed item, as themedItemFixture rolls it, whose icon frame is the given
+ * image instead of a rolled one.
+ */
+export const framedItemFixture = (
+	identifier: string,
+	rarity: Rarity,
+	base: Equipment,
+	frame: string,
+): AbstractItem => {
+	const item = themedItemFixture(identifier, rarity, base);
+	item.appearance = { ...item.appearance, icon: { frame } };
 	return item;
 };
