@@ -81,6 +81,36 @@ describe("Header", () => {
 		expect(screen.getAllByTestId("rarity-pip")).toHaveLength(5);
 	});
 
+	it("shows six divider diamonds for artifacts", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="The Ashen Vow"
+				rarity={Rarity.Artifact}
+				base={Equipment.Greatsword}
+				currency={0}
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getAllByTestId("rarity-pip")).toHaveLength(6);
+	});
+
+	it("labels artifacts as Artifact", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="The Ashen Vow"
+				rarity={Rarity.Artifact}
+				base={Equipment.Greatsword}
+				currency={0}
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getByText("Artifact")).toBeInTheDocument();
+	});
+
 	it("renders the base equipment title", () => {
 		// ARRANGE & ACT
 		render(

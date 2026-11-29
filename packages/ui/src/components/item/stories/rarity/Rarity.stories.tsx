@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { JSX } from "react";
+import { artifactAshenVowFixture } from "../../../../fixtures/items/artifactAshenVowFixture";
 import { commonFixture } from "../../../../fixtures/items/commonFixture";
 import { legendaryNoBackgroundFixture } from "../../../../fixtures/items/legendaryNoBackgroundFixture";
 import { rareFixture } from "../../../../fixtures/items/rareFixture";
@@ -14,6 +15,7 @@ const LINEUP = [
 	rareFixture,
 	veryRareFixture,
 	legendaryNoBackgroundFixture,
+	artifactAshenVowFixture,
 ];
 
 /**
@@ -54,6 +56,15 @@ export const VeryRare: Story = {
 /** A legendary item: gold frame, tilts STRONG and sweeps a gleam on hover. */
 export const Legendary: Story = {
 	args: { item: legendaryNoBackgroundFixture },
+};
+
+/**
+ * An artifact: a one-of-a-kind item with a hand-written name, description,
+ * lore and hand-picked modifiers. Bloodrust frame, tilts STRONG, smoulders
+ * and sweeps a gleam on hover.
+ */
+export const Artifact: Story = {
+	args: { item: artifactAshenVowFixture },
 };
 
 /** Every rarity side by side, without the surrounding aura. */

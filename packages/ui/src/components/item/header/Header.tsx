@@ -1,6 +1,7 @@
 import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_LABEL, rarityRank } from "@tme/library/src/item/rarity";
 import { type CSSProperties, type ReactElement, useMemo } from "react";
 import { joinClasses } from "../../../utils/joinClasses";
 import {
@@ -33,14 +34,7 @@ const RARITY_HALO: Record<Rarity, number | null> = {
 	[Rarity.Rare]: 10,
 	[Rarity.VeryRare]: 14,
 	[Rarity.Legendary]: 18,
-};
-
-const RARITY_LABEL: Record<Rarity, string> = {
-	[Rarity.Common]: "Common",
-	[Rarity.Uncommon]: "Uncommon",
-	[Rarity.Rare]: "Rare",
-	[Rarity.VeryRare]: "Very Rare",
-	[Rarity.Legendary]: "Legendary",
+	[Rarity.Artifact]: 22,
 };
 
 /** How many diamonds sit in the centre of the divider. */
@@ -50,6 +44,7 @@ const RARITY_RANK: Record<Rarity, number> = {
 	[Rarity.Rare]: 3,
 	[Rarity.VeryRare]: 4,
 	[Rarity.Legendary]: 5,
+	[Rarity.Artifact]: 6,
 };
 
 /** Extra class for the item name: plain ink at the bottom, gilded at the top. */
@@ -59,6 +54,7 @@ const RARITY_NAME_CLASS: Record<Rarity, string | null> = {
 	[Rarity.Rare]: null,
 	[Rarity.VeryRare]: styles.nameGilded,
 	[Rarity.Legendary]: `${styles.nameGilded} ${styles.nameShimmer}`,
+	[Rarity.Artifact]: `${styles.nameGilded} ${styles.nameShimmer}`,
 };
 
 const formatCurrency = (gp: number): string =>
@@ -164,7 +160,7 @@ export const Header = (props: HeaderProps): ReactElement => {
 	const colors = props.colors ?? rarityColors(props.rarity);
 	const color = colors.accent;
 	const halo = RARITY_HALO[props.rarity];
-	const isLegendary = props.rarity === Rarity.Legendary;
+	const isGoldPrice = rarityRank(props.rarity) >= rarityRank(Rarity.Legendary);
 
 	const strippedName = useMemo((): string => {
 		const prefix = RARITY_LABEL[props.rarity];
@@ -241,7 +237,7 @@ export const Header = (props: HeaderProps): ReactElement => {
 					</svg>
 					<span
 						className={
-							isLegendary
+							isGoldPrice
 								? `${styles.metaText} ${styles.metaGold}`
 								: styles.metaText
 						}

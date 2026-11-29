@@ -1,15 +1,8 @@
-import { Rarity } from "@tme/library/src/item/item.types";
+import type { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_COLOR } from "@tme/library/src/item/rarity";
 import type { CSSProperties } from "react";
 import { type Metal, metalVars, RARITY_METAL } from "../metal/metal";
 import { COLOR_CYCLE_CLASS } from "./colorCycle";
-
-export const RARITY_COLOR: Record<Rarity, string> = {
-	[Rarity.Common]: "#9d9d9d",
-	[Rarity.Uncommon]: "#4fc978",
-	[Rarity.Rare]: "#5b9de8",
-	[Rarity.VeryRare]: "#b88ce8",
-	[Rarity.Legendary]: "#ee7e3e",
-};
 
 /** The two colours a card is themed with */
 export interface CardColors {

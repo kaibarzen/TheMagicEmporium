@@ -18,4 +18,5 @@ export const RARITY_CORNER_DETAIL: Record<Rarity, CornerDetail> = {
 	[Rarity.Rare]: CornerDetail.Full,
 	[Rarity.VeryRare]: CornerDetail.Full,
 	[Rarity.Legendary]: CornerDetail.Ornate,
+	[Rarity.Artifact]: CornerDetail.Ornate,
 };

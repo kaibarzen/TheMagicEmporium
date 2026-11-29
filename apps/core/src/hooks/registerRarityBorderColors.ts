@@ -1,6 +1,7 @@
+import { isRarity, RARITY_COLOR } from "@tme/library/src/item/rarity";
 import type { Actor5e } from "@tme/shared/src/types/actor5e.ts";
 
-export const registerRarityBorderColors = () => {
+export const registerRarityBorderColors = (): void => {
 	Hooks.on(
 		"renderActorSheetV2",
 		(_sheet: unknown, html: HTMLElement, actor: Actor5e, _token: unknown) => {
@@ -14,28 +15,13 @@ export const registerRarityBorderColors = () => {
 					return;
 				}
 
-				const img = element.querySelector("img") as HTMLImageElement;
-
-				switch (data.system.rarity) {
-					case "common":
-						img.style.borderColor = "#9d9d9d";
-						break;
-					case "uncommon":
-						img.style.borderColor = "#4fc978";
-						break;
-					case "rare":
-						img.style.borderColor = "#5b9de8";
-						break;
-					case "veryRare":
-						img.style.borderColor = "#b88ce8";
-						break;
-					case "legendary":
-						img.style.borderColor = "#ee7e3e";
-						break;
-					case "artifact":
-						img.style.borderColor = "#d4a64a";
-						break;
+				const rarity = data.system.rarity;
+				if (!isRarity(rarity)) {
+					return;
 				}
+
+				const img = element.querySelector("img") as HTMLImageElement;
+				img.style.borderColor = RARITY_COLOR[rarity];
 			});
 		},
 	);

@@ -3,10 +3,10 @@ import {
 	formatItemName,
 } from "@tme/library/src/forge/itemName";
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
-import { equipmentRarity } from "@tme/library/src/item/equipment/equipment.adjectives";
 import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import type { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_LABEL } from "@tme/library/src/item/rarity";
 import { Theme } from "@tme/library/src/themes/Theme";
 import themesPack from "../../../../../apps/core/public/packs/tme.themes.json";
 import { linearFortitudeFixture } from "../modifiers/linear/linearFortitude";
@@ -53,7 +53,7 @@ export const themedItemFixture = (
 
 	const pattern = theme.applyTo(item);
 	item.name = formatItemName(pattern ?? DEFAULT_NAME_PATTERN, {
-		rarity: equipmentRarity[item.rarity],
+		rarity: RARITY_LABEL[item.rarity],
 		adjective: details.adjectives[0],
 		base: details.title,
 	});

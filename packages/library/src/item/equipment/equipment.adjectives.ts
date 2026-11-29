@@ -1,13 +1,3 @@
-import { Rarity } from "../item.types";
-
-export const equipmentRarity: Record<Rarity, string> = {
-	[Rarity.Common]: "Common",
-	[Rarity.Uncommon]: "Uncommon",
-	[Rarity.Rare]: "Rare",
-	[Rarity.VeryRare]: "Very Rare",
-	[Rarity.Legendary]: "Legendary",
-};
-
 export const equipmentAdjectives = {
 	armorWithArmorClass: [
 		// Condition/Appearance

@@ -8,6 +8,7 @@ const RARITY_CLOUD: Record<Rarity, CloudVariant | null> = {
 	[Rarity.Rare]: DEFAULT_CLOUD_VARIANT,
 	[Rarity.VeryRare]: DEFAULT_CLOUD_VARIANT,
 	[Rarity.Legendary]: DEFAULT_CLOUD_VARIANT,
+	[Rarity.Artifact]: DEFAULT_CLOUD_VARIANT,
 };
 
 export const autoCloud = (rarity: Rarity): CloudVariant | null => {

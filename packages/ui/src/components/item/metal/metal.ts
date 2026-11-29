@@ -66,12 +66,23 @@ const GOLD: Metal = {
 	text: "#a89468",
 };
 
+/** Rust-red copper, PoE's unique hue pushed redder, for one-of-a-kind artifacts */
+const BLOODRUST: Metal = {
+	pale: "#f6d2bf",
+	hi: "#e0946c",
+	base: "#b0603f",
+	dim: "#6e3422",
+	lo: "#4e2c22",
+	text: "#a8806e",
+};
+
 export const RARITY_METAL: Record<Rarity, Metal> = {
 	[Rarity.Common]: IRON,
 	[Rarity.Uncommon]: BRONZE,
 	[Rarity.Rare]: SILVER,
 	[Rarity.VeryRare]: AMETHYST,
 	[Rarity.Legendary]: GOLD,
+	[Rarity.Artifact]: BLOODRUST,
 };
 
 /**

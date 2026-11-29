@@ -1,19 +1,12 @@
 import { Forge } from "@tme/library/src/forge/Forge";
 import type { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { rarityRank } from "@tme/library/src/item/rarity";
 import { makeAutoObservable, runInAction } from "mobx";
 import type { Gacha } from "./Gacha";
 import { PullProcess } from "./PullProcess";
 
 export type PullPhase = "summoning" | "selecting" | "revealing";
-
-const rarityOrder: Rarity[] = [
-	Rarity.Common,
-	Rarity.Uncommon,
-	Rarity.Rare,
-	Rarity.VeryRare,
-	Rarity.Legendary,
-];
 
 export class PullSelect {
 	private gacha: Gacha;
@@ -34,7 +27,7 @@ export class PullSelect {
 	public get maxRarity(): Rarity {
 		let max = Rarity.Common;
 		for (const item of this.items) {
-			if (rarityOrder.indexOf(item.rarity) > rarityOrder.indexOf(max)) {
+			if (rarityRank(item.rarity) > rarityRank(max)) {
 				max = item.rarity;
 			}
 		}

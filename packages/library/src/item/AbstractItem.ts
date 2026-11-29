@@ -6,15 +6,7 @@ import { registry } from "../registry/Registry";
 import { equipmentDetails } from "./equipment/equipment.details";
 import { Equipment } from "./equipment/equipment.types";
 import { Rarity } from "./item.types";
-
-// TODO Refactor: Unify this across the codebase
-export const rarityLabel: Record<Rarity, string> = {
-	[Rarity.Common]: "Common",
-	[Rarity.Uncommon]: "Uncommon",
-	[Rarity.Rare]: "Rare",
-	[Rarity.VeryRare]: "Very Rare",
-	[Rarity.Legendary]: "Legendary",
-};
+import { RARITY_LABEL } from "./rarity";
 
 /**
  * Represents an abstracted magic item, no fluff
@@ -102,11 +94,11 @@ export class AbstractItem {
 	};
 
 	public getNameWithoutRarity = (): string => {
-		return this.name.replace(`${rarityLabel[this.rarity]}`, "");
+		return this.name.replace(`${RARITY_LABEL[this.rarity]}`, "");
 	};
 
 	public getRarityLabel = (): string => {
-		return rarityLabel[this.rarity];
+		return RARITY_LABEL[this.rarity];
 	};
 
 	public getEquipmentLabel = (): string => {

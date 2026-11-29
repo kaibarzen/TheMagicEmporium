@@ -1,6 +1,7 @@
 import type { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_LABEL } from "@tme/library/src/item/rarity";
 import { generateIconUrl } from "@tme/library/src/misc/generateIconUrl";
 import type { AppliedModifier } from "@tme/library/src/modifiers/Modifier";
 import { AnimatePresence, motion } from "framer-motion";
@@ -24,20 +25,13 @@ interface PullItemProps {
 	revealDelay?: number;
 }
 
-const rarityLabel: Record<Rarity, string> = {
-	[Rarity.Common]: "Common",
-	[Rarity.Uncommon]: "Uncommon",
-	[Rarity.Rare]: "Rare",
-	[Rarity.VeryRare]: "Very Rare",
-	[Rarity.Legendary]: "Legendary",
-};
-
 const rarityStyle: Record<Rarity, string> = {
 	[Rarity.Common]: styles.rarityCommon,
 	[Rarity.Uncommon]: styles.rarityUncommon,
 	[Rarity.Rare]: styles.rarityRare,
 	[Rarity.VeryRare]: styles.rarityVeryRare,
 	[Rarity.Legendary]: styles.rarityLegendary,
+	[Rarity.Artifact]: styles.rarityArtifact,
 };
 
 const rarityRootStyle: Record<Rarity, string> = {
@@ -46,6 +40,7 @@ const rarityRootStyle: Record<Rarity, string> = {
 	[Rarity.Rare]: styles.rootRare,
 	[Rarity.VeryRare]: styles.rootVeryRare,
 	[Rarity.Legendary]: styles.rootLegendary,
+	[Rarity.Artifact]: styles.rootArtifact,
 };
 
 interface RaritySpringConfig {
@@ -60,6 +55,7 @@ const raritySpring: Record<Rarity, RaritySpringConfig> = {
 	[Rarity.Rare]: { damping: 11, stiffness: 170, mass: 0.85 },
 	[Rarity.VeryRare]: { damping: 11, stiffness: 170, mass: 0.85 },
 	[Rarity.Legendary]: { damping: 11, stiffness: 170, mass: 0.85 },
+	[Rarity.Artifact]: { damping: 11, stiffness: 170, mass: 0.85 },
 };
 
 const rarityFlashColor: Record<Rarity, string> = {
@@ -68,6 +64,7 @@ const rarityFlashColor: Record<Rarity, string> = {
 	[Rarity.Rare]: "rgba(90, 150, 240, 0.38)",
 	[Rarity.VeryRare]: "rgba(170, 100, 240, 0.48)",
 	[Rarity.Legendary]: "rgba(212, 166, 74, 0.65)",
+	[Rarity.Artifact]: "rgba(224, 80, 42, 0.7)",
 };
 
 export const PullItem = (props: PullItemProps): JSX.Element => {
@@ -287,7 +284,7 @@ export const PullItem = (props: PullItemProps): JSX.Element => {
 										exit={{ opacity: 0 }}
 										transition={{ duration: 0.35, ease: "easeOut" }}
 									>
-										{rarityLabel[props.item.rarity]}
+										{RARITY_LABEL[props.item.rarity]}
 									</motion.span>
 								) : (
 									<motion.span

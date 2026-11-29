@@ -1,7 +1,7 @@
-import { equipmentRarity } from "../item/equipment/equipment.adjectives";
 import { equipmentDetails } from "../item/equipment/equipment.details";
 import { Equipment } from "../item/equipment/equipment.types";
-import { Rarity } from "../item/item.types";
+import type { Rarity } from "../item/item.types";
+import { RARITY_LABEL, rarityRank } from "../item/rarity";
 import { logger } from "../logger";
 import { generateBackgroundUrl } from "../misc/generateBackgroundUrl";
 import { pickRandom } from "../misc/pickRandom";
@@ -115,14 +115,6 @@ export class Forge {
 		return theme.applyTo(process.abstractItem);
 	};
 
-	private static rarityOrder = [
-		Rarity.Common,
-		Rarity.Uncommon,
-		Rarity.Rare,
-		Rarity.VeryRare,
-		Rarity.Legendary,
-	];
-
 	private static getTemplate = (
 		luck: number,
 		forcedRarity?: Rarity,
@@ -142,8 +134,8 @@ export class Forge {
 		}
 
 		return candidates.reduce((best, current) => {
-			const bestRank = Forge.rarityOrder.indexOf(best.rarity);
-			const currentRank = Forge.rarityOrder.indexOf(current.rarity);
+			const bestRank = rarityRank(best.rarity);
+			const currentRank = rarityRank(current.rarity);
 			return luck > 0
 				? currentRank > bestRank
 					? current
@@ -264,7 +256,7 @@ export class Forge {
 		process.abstractItem.name = formatItemName(
 			pattern ?? DEFAULT_NAME_PATTERN,
 			{
-				rarity: equipmentRarity[process.abstractItem.rarity],
+				rarity: RARITY_LABEL[process.abstractItem.rarity],
 				adjective,
 				base,
 			},

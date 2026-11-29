@@ -11,6 +11,7 @@ const RARITY_TILT: Record<Rarity, Intensity | "NONE"> = {
 	[Rarity.Rare]: "NONE",
 	[Rarity.VeryRare]: "MEDIUM",
 	[Rarity.Legendary]: "STRONG",
+	[Rarity.Artifact]: "STRONG",
 };
 
 export const autoTilt = (rarity: Rarity): Intensity | "NONE" => {
@@ -24,6 +25,7 @@ const RARITY_GLEAM: Record<Rarity, GleamStyle> = {
 	[Rarity.Rare]: "NONE",
 	[Rarity.VeryRare]: "SWEEP",
 	[Rarity.Legendary]: "SWEEP",
+	[Rarity.Artifact]: "SWEEP",
 };
 
 export const autoGleam = (rarity: Rarity): GleamStyle => {

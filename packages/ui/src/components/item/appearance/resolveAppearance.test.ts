@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { RARITY_COLOR } from "@tme/library/src/item/rarity";
 import { legendarySkulltakerFixture } from "../../../fixtures/items/legendarySkulltakerFixture";
 import { veryRarePerfectFixture } from "../../../fixtures/items/veryRarePerfectFixture";
 import { CloudVariant } from "../clouds/CloudDecoration";
@@ -15,7 +16,6 @@ import {
 } from "../particles/particleAmount";
 import { sparkleAmount } from "../sparkles/sparkleDensity";
 import { cycleAccent, cycleMetal } from "./colorCycle";
-import { RARITY_COLOR } from "./colors";
 import { resolveAppearance } from "./resolveAppearance";
 
 describe("resolveAppearance", () => {

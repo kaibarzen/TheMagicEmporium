@@ -239,10 +239,11 @@
 }
 
 /*
- * Legendary: the gold frame smoulders. An ember glow breathes around the
- * border, on top of the usual frame shadows.
+ * Legendary and artifact: the frame smoulders. An ember glow breathes around
+ * the border, on top of the usual frame shadows.
  */
-.card[data-rarity="legendary"] .edge {
+.card[data-rarity="legendary"] .edge,
+.card[data-rarity="artifact"] .edge {
 	box-shadow:
 		inset 0 0 0 1px color-mix(in srgb, var(--metal) 50%, transparent),
 		inset 0 0 60px color-mix(in srgb, var(--ember) 10%, transparent),
@@ -267,7 +268,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.card[data-rarity="legendary"] .edge {
+	.card[data-rarity="legendary"] .edge,
+	.card[data-rarity="artifact"] .edge {
 		animation: none;
 	}
 }
@@ -335,8 +337,9 @@
 	transition-duration: 150ms;
 }
 
-/* Legendary embers flare up while the card is held */
-.tilt[data-tilting] .card[data-rarity="legendary"] .edge {
+/* Legendary and artifact embers flare up while the card is held */
+.tilt[data-tilting] .card[data-rarity="legendary"] .edge,
+.tilt[data-tilting] .card[data-rarity="artifact"] .edge {
 	box-shadow:
 		inset 0 0 0 1px color-mix(in srgb, var(--metal) 60%, transparent),
 		inset 0 0 60px color-mix(in srgb, var(--ember) 14%, transparent),
@@ -381,7 +384,8 @@
 		radial-gradient(circle at 100% 100%, #000, transparent var(--corner));
 }
 
-.card[data-rarity="legendary"] .sweep {
+.card[data-rarity="legendary"] .sweep,
+.card[data-rarity="artifact"] .sweep {
 	--glint: color-mix(
 		in srgb,
 		color-mix(in srgb, var(--metal-pale) 75%, var(--ember)) 70%,
