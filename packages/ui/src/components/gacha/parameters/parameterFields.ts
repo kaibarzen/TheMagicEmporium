@@ -13,6 +13,33 @@ export const fieldLabels: Record<Field, string> = {
 	[Field.RarityLuck]: "Rarity Luck",
 	[Field.FloatLuck]: "Modifier Luck",
 	[Field.EquipmentWhitelist]: "Equipment",
+	[Field.WishAmount]: "Wishes",
+};
+
+/**
+ * Order the pull parameters are listed in, shared by the rail and the
+ * envelope and wish tooltips
+ */
+export const fieldOrder: Field[] = [
+	Field.WishAmount,
+	Field.RevealAmount,
+	Field.PickAmount,
+	Field.VisibilityLevel,
+	Field.RarityLuck,
+	Field.FloatLuck,
+	Field.EquipmentWhitelist,
+];
+
+/**
+ * Sorts anything tied to a field into `fieldOrder`, keeping the existing order
+ * of entries for the same field
+ */
+export const sortByFieldOrder = <T extends { field: Field }>(
+	entries: T[],
+): T[] => {
+	return [...entries].sort(
+		(a, b) => fieldOrder.indexOf(a.field) - fieldOrder.indexOf(b.field),
+	);
 };
 
 export const visibilityLabels: Record<VisibilityLevel, string> = {
@@ -40,6 +67,8 @@ export const fieldGlyph = (field: Field, blind: boolean): Glyph => {
 			return Glyph.Sparkle;
 		case Field.EquipmentWhitelist:
 			return Glyph.Sword;
+		case Field.WishAmount:
+			return Glyph.Orbit;
 	}
 };
 

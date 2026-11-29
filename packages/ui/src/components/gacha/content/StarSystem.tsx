@@ -1,6 +1,9 @@
+import { motion } from "framer-motion";
 import { observer } from "mobx-react-lite";
 import type { JSX } from "react";
 import { useGachaContext } from "../../../context/gacha/useGachaContext";
+import { animationDelay } from "../animationDelay";
+import { EnvelopeInput } from "../input/EnvelopeInput";
 import { Envelope } from "./envelopes/Envelope";
 import styles from "./StarSystem.module.css";
 import { WishNode } from "./wishes/WishNode";
@@ -45,8 +48,10 @@ const StarField = (): JSX.Element => (
 
 /**
  * The sun (envelope) with its wish planets. Each node's transform makes it its
- * own stacking context, so the envelope node is raised while its select is
- * open; otherwise the wish nodes would paint over its orbit and tooltip.
+ * own stacking context, so the envelope input node is raised while its select
+ * is open; otherwise the wish nodes would paint over its orbit and tooltip.
+ * The sun artwork is a separate node that is never raised, so opening the
+ * select doesn't lift the wish orbit trails over the wish planets.
  */
 export const StarSystem = observer((): JSX.Element => {
 	const context = useGachaContext();
@@ -57,10 +62,26 @@ export const StarSystem = observer((): JSX.Element => {
 			<StarField />
 			<div className={styles.origin}>
 				<div
-					className={`${styles.node} ${envelopeOpen ? styles.nodeOpen : ""}`}
+					className={styles.node}
 					style={{ transform: "translate(-50%, -50%)" }}
 				>
 					<Envelope orbitalPositions={WISH_POSITIONS} />
+				</div>
+				<div
+					className={`${styles.node} ${envelopeOpen ? styles.nodeOpen : ""}`}
+					style={{ transform: "translate(-50%, -50%)" }}
+				>
+					<motion.div
+						initial={{ opacity: 0, scale: 0.85 }}
+						animate={{ opacity: 1, scale: 1 }}
+						transition={{
+							delay: animationDelay.placeholder,
+							duration: 0.7,
+							ease: [0.34, 1.56, 0.64, 1],
+						}}
+					>
+						<EnvelopeInput />
+					</motion.div>
 				</div>
 				{WISH_POSITIONS.map((p, i) => {
 					return (

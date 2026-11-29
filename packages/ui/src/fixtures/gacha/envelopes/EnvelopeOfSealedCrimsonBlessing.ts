@@ -18,7 +18,7 @@ export const envelopeOfSealedCrimsonBlessingFixture: GachaItem5e<EnvelopeFlag> =
 			quantity: 99,
 			description: {
 				value:
-					"A crimson envelope sealed by fortune's hand. 6 Reveals, 2 Pulls, +0.5 Luck to Rarity, Forced to be blind",
+					"A crimson envelope sealed by fortune's hand. 6 Reveals, 2 Pulls, 1 Wish, +0.5 Luck to Rarity, Forced to be blind",
 			},
 		},
 		flags: {
@@ -27,6 +27,7 @@ export const envelopeOfSealedCrimsonBlessingFixture: GachaItem5e<EnvelopeFlag> =
 				operations: [
 					{ field: Field.RevealAmount, op: NumberOperation.Set, value: 6 },
 					{ field: Field.PickAmount, op: NumberOperation.Set, value: 2 },
+					{ field: Field.WishAmount, op: NumberOperation.Set, value: 1 },
 					{ field: Field.RarityLuck, op: NumberOperation.Add, value: 0.5 },
 					{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 0 },
 					{ field: Field.VisibilityLevel, op: LockOperation.Lock },

@@ -10,6 +10,9 @@ import styles from "./EnvelopeInput.module.css";
 import { computeOrbitPosition, ORBIT_RADIUS, SVG_HALF } from "./orbitGeometry";
 import { Tooltip } from "./Tooltip";
 
+const LOCK_PATH =
+	"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z";
+
 interface WishInputProps {
 	index: number;
 }
@@ -20,6 +23,7 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 	const [tileRef, animateTile] = useAnimate<HTMLDivElement>();
 
 	const open = context.inventory.isWishSelectOpen[props.index];
+	const closed = !context.isWishSlotOpen(props.index);
 	const selected = context.inventory.getWish(props.index);
 	const all = context.inventory.getAvailableWishes(props.index);
 
@@ -35,10 +39,13 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 		hoveredIndex !== -1 ? computeOrbitPosition(hoveredIndex, all.length) : null;
 
 	const handleTileClick = useCallback((): void => {
+		if (closed) {
+			return;
+		}
 		context.inventory.clearPreview();
 		context.inventory.isWishSelectOpen[props.index] =
 			!context.inventory.isWishSelectOpen[props.index];
-	}, [all.length]);
+	}, [all.length, closed]);
 
 	const handleSelect = useCallback(
 		(wish: GachaItem5e<WishFlag>): void => {
@@ -208,7 +215,7 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 														fill="currentColor"
 														aria-hidden="true"
 													>
-														<path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+														<path d={LOCK_PATH} />
 													</svg>
 												</motion.div>
 											)}
@@ -239,10 +246,11 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 			</div>
 			<motion.div
 				ref={tileRef}
-				className={`${styles.root} ${open ? styles.rootOpen : ""}`}
+				className={`${styles.root} ${open ? styles.rootOpen : ""} ${closed ? styles.rootClosed : ""}`}
 				onClick={handleTileClick}
+				aria-disabled={closed}
 				initial="rest"
-				whileHover="hover"
+				whileHover={closed ? undefined : "hover"}
 				variants={{
 					rest: { scale: 1 },
 					hover: {
@@ -292,7 +300,18 @@ export const WishInput = observer((props: WishInputProps): JSX.Element => {
 				</AnimatePresence>
 				{!selected && (
 					<div className={styles.iconWrap}>
-						<span className={styles.icon}>✦</span>
+						{closed ? (
+							<svg
+								className={styles.closedIcon}
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								aria-label="Wish slot closed"
+							>
+								<path d={LOCK_PATH} />
+							</svg>
+						) : (
+							<span className={styles.icon}>✦</span>
+						)}
 					</div>
 				)}
 			</motion.div>

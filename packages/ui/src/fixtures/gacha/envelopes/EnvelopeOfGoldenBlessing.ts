@@ -16,7 +16,7 @@ export const envelopeOfGoldenBlessingFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Pressed in gold leaf and sealed with a prayer. 3 Items, 1 Pull, Medium Visibility",
+				"Pressed in gold leaf and sealed with a prayer. 3 Items, 1 Pull, 3 Wishes, Medium Visibility",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfGoldenBlessingFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 3 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 3 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 2 },
 			],
 		},

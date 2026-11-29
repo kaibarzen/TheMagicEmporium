@@ -16,7 +16,7 @@ export const envelopeOfTheAstralTideFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"The whole sky turns in your favor. 8 Reveals, 3 Pulls, +1 Luck to Rarity, Medium Visibility",
+				"The whole sky turns in your favor. 8 Reveals, 3 Pulls, 4 Wishes, +1 Luck to Rarity, Medium Visibility",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfTheAstralTideFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 8 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 3 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 4 },
 				{ field: Field.RarityLuck, op: NumberOperation.Add, value: 1 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 2 },
 			],

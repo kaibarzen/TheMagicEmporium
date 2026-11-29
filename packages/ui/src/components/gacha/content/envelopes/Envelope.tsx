@@ -1,7 +1,4 @@
-import { motion } from "framer-motion";
 import type { JSX } from "react";
-import { animationDelay } from "../../animationDelay";
-import { EnvelopeInput } from "../../input/EnvelopeInput";
 import { Circles } from "./Circles";
 import styles from "./Envelope.module.css";
 import { Orbit } from "./Orbit";
@@ -17,6 +14,11 @@ export interface EnvelopeProps {
 	orbitalPositions?: readonly OrbitalCoord[];
 }
 
+/**
+ * The decorative sun artwork behind the envelope input: rings, sunburst,
+ * orbiting diamonds and the orbit trails of the wish planets. It never takes
+ * input and is never raised, so it stays beneath the wish planets.
+ */
 export const Envelope = (props: EnvelopeProps): JSX.Element => (
 	<div className={styles.root}>
 		<Circles />
@@ -40,19 +42,6 @@ export const Envelope = (props: EnvelopeProps): JSX.Element => (
 		<Sunburst />
 		<div className={styles.diamondsLayer}>
 			<Orbit />
-		</div>
-		<div className={styles.center}>
-			<motion.div
-				initial={{ opacity: 0, scale: 0.85 }}
-				animate={{ opacity: 1, scale: 1 }}
-				transition={{
-					delay: animationDelay.placeholder,
-					duration: 0.7,
-					ease: [0.34, 1.56, 0.64, 1],
-				}}
-			>
-				<EnvelopeInput />
-			</motion.div>
 		</div>
 	</div>
 );

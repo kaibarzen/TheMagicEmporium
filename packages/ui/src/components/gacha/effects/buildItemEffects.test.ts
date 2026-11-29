@@ -11,13 +11,14 @@ import { envelopeOfHighBlessingFixture } from "../../../fixtures/gacha/envelopes
 import { envelopeOfSealedCrimsonBlessingFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfSealedCrimsonBlessing";
 import { envelopeOfTheHeavyStrikeFixture } from "../../../fixtures/gacha/envelopes/EnvelopeOfTheHeavyStrike";
 import { wishOfCertaintyFixture } from "../../../fixtures/gacha/wishes/WishOfCertainty";
+import { wishOfGreedFixture } from "../../../fixtures/gacha/wishes/WishOfGreed";
 import { wishOfTheBlindMonkFixture } from "../../../fixtures/gacha/wishes/WishOfTheBlindMonk";
 import { Glyph } from "../parameters/ParameterGlyph";
 import { ParameterDetailKind } from "../parameters/parameter.types";
 import { buildItemEffects } from "./buildItemEffects";
 
 describe("buildItemEffects", () => {
-	it("lists what an envelope sets, in authored order", () => {
+	it("lists what an envelope sets, in rail order", () => {
 		// ARRANGE & ACT
 		const result = buildItemEffects(envelopeOfTheHeavyStrikeFixture);
 
@@ -26,10 +27,23 @@ describe("buildItemEffects", () => {
 		expect(
 			result.effects.map((effect) => [effect.label, effect.value]),
 		).toEqual([
+			["Wishes", "1"],
 			["Reveals", "6"],
 			["Pulls", "1"],
 			["Visibility", "Moderate"],
 			["Equipment", "9 types"],
+		]);
+	});
+
+	it("lists the wish change first", () => {
+		// ARRANGE & ACT
+		const result = buildItemEffects(wishOfGreedFixture);
+
+		// ASSERT
+		expect(result.effects.map((effect) => effect.label)).toEqual([
+			"Wishes",
+			"Pulls",
+			"Rarity Luck",
 		]);
 	});
 

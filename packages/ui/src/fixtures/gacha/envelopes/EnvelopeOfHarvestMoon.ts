@@ -16,7 +16,7 @@ export const envelopeOfHarvestMoonFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Stitched with lantern-thread and offered at the height of the harvest moon. 3 Items, 2 Pulls, High Visibility",
+				"Stitched with lantern-thread and offered at the height of the harvest moon. 3 Items, 2 Pulls, 2 Wishes, High Visibility",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfHarvestMoonFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 3 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 2 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 2 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 3 },
 			],
 		},

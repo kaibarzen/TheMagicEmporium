@@ -16,7 +16,7 @@ export const envelopeOfHighBlessingFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"A single thread of gold binds this envelope, holding one promise and one alone. 1 Reveal, 1 Pull, +2 Luck to Rarity",
+				"A single thread of gold binds this envelope, holding one promise and one alone. 1 Reveal, 1 Pull, 1 Wish, +2 Luck to Rarity",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfHighBlessingFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 1 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 1 },
 				{ field: Field.RarityLuck, op: NumberOperation.Add, value: 2 },
 			],
 		},

@@ -16,7 +16,7 @@ export const envelopeOfTheSilkRoadFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Traded across a thousand leagues of silk and sand. 12 Reveals, 1 Pull",
+				"Traded across a thousand leagues of silk and sand. 12 Reveals, 1 Pull, 3 Wishes",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfTheSilkRoadFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 12 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 3 },
 			],
 		},
 	},

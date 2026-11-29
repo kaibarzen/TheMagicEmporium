@@ -1,0 +1,170 @@
+<title>Wishes Glyph Candidates</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one card per candidate, each showing the gem big and a real-size rail beside it. Single dark look, same as the gacha screen. */
+:root {
+	--night: #07091a;
+	--panel: #0e1124;
+	--line: rgba(212, 166, 74, 0.22);
+	--gold: #d4a64a;
+	--gold-pale: #f3dca0;
+	--ink: #1a1208;
+	--text: #e8dcc0;
+	--muted: #9a8f78;
+	--display: "Cinzel Decorative", "Cinzel", Georgia, serif;
+	--label: "Cinzel", Georgia, serif;
+	--body: "Inter", system-ui, sans-serif;
+	color-scheme: dark;
+}
+body {
+	background: var(--night);
+	color: var(--text);
+	font-family: var(--body);
+	padding-left: max(16px, env(safe-area-inset-left, 0px));
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+	padding-block: 40px 56px;
+}
+main { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+h1 {
+	font-family: var(--display);
+	font-weight: 400;
+	font-size: 1.6rem;
+	letter-spacing: 0.08em;
+	color: var(--gold-pale);
+	margin: 0;
+	text-wrap: balance;
+}
+.intro { color: var(--muted); max-width: 65ch; line-height: 1.55; margin: 8px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.card {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	padding: 20px;
+	display: grid;
+	gap: 16px;
+	align-content: start;
+	min-width: 0;
+}
+.card.current { border-style: dashed; }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.name { font-family: var(--label); font-weight: 600; letter-spacing: 0.06em; color: var(--gold-pale); font-size: 1.05rem; }
+.tag {
+	font-family: var(--label);
+	font-size: 0.68rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--gold);
+	white-space: nowrap;
+}
+.why { margin: 0; color: var(--muted); line-height: 1.5; font-size: 0.9rem; }
+.stage { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.big { display: flex; gap: 14px; }
+.big .gem { width: 72px; height: 72px; }
+.rail { display: grid; gap: 7px; }
+.row { display: flex; align-items: center; gap: 9px; font-family: var(--label); font-size: 12px; letter-spacing: 0.05em; color: var(--text); }
+.row .gem { width: 20px; height: 20px; }
+.row .value { margin-left: auto; padding-left: 14px; color: var(--gold-pale); font-variant-numeric: tabular-nums; }
+.row.dim { opacity: 0.45; }
+
+/* Same construction as ParameterGem: rotated diamond at 20% inset, glyph at 50% */
+.gem { position: relative; flex-shrink: 0; }
+.gem .diamond {
+	position: absolute;
+	inset: 20%;
+	transform: rotate(45deg);
+	border: 1px solid var(--gold);
+	background: linear-gradient(135deg, var(--gold-pale), #c9a84c 55%, #8f6f2a);
+	box-shadow: 0 0 8px rgba(212, 166, 74, 0.45);
+}
+.gem .glyph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.gem .glyph svg { width: 50%; height: 50%; display: block; }
+.gem.locked .diamond { background: var(--night); box-shadow: none; }
+.gem.locked .glyph { color: #f0c96a; }
+.caption { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 6px; }
+.big figure { margin: 0; }
+</style>
+
+<main>
+	<header>
+		<h1>Wishes glyph candidates</h1>
+		<p class="intro">Each candidate is drawn on the real gem: gold when open, dark when locked. The rail beside it is real size (20px gem, about a 10px glyph), between its neighbours, so you can judge how it reads and whether it stands apart from Reveals, Pulls and Modifier Luck.</p>
+	</header>
+	<section class="grid" id="grid" aria-label="Candidates"></section>
+</main>
+
+<script>
+const neighbours = {
+	reveal: { label: "Reveals", value: "6", svg: '<path d="M12 3l7 9-7 9-7-9z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>' },
+	pull: { label: "Pulls", value: "2", svg: '<path d="M12 3l7 9-7 9-7-9z" fill="currentColor"/>' },
+	sparkle: { label: "Modifier Luck", value: "+0.2", svg: '<path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/>' },
+};
+
+const candidates = [
+	{
+		name: "Orbit",
+		tag: "Recommended",
+		why: "A sun with one planet on its ring, the same picture as the envelope and its wish planets on screen. The two solid dots stay readable at 10px.",
+		svg: '<path d="M14.5 4.4A8 8 0 1 1 4.4 9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="6.3" cy="6.3" r="2.6" fill="currentColor"/>',
+	},
+	{
+		name: "Shooting Star",
+		tag: "Strong",
+		why: "Wishing on a falling star. Ties in with the draw button text, \"surrender your wishes to the stars\". The trail keeps it apart from the four-point Modifier Luck sparkle.",
+		svg: '<path d="M16 2.5l1.7 3.8 3.8 1.7-3.8 1.7L16 13.5l-1.7-3.8L10.5 8l3.8-1.7z" fill="currentColor"/><path d="M10 14L4 20M13 17l-2.5 2.5M7 11l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+	},
+	{
+		name: "Sky Lantern",
+		tag: "Thematic",
+		why: "A rising lantern carrying a wish, which fits the Eastern celestial theme and the Wish of Rising Lanterns. A simple shape, but it reads as \"lantern\" more than \"slot\".",
+		svg: '<path d="M6.5 4h11l-2 11.5h-7z" fill="currentColor"/><path d="M9.5 18.5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="21.2" r="1.4" fill="currentColor"/>',
+	},
+	{
+		name: "Wish Coin",
+		tag: "Thematic",
+		why: "A round coin with a square hole, tossed into a well for a wish. Matches the Eastern theme and the coin-like gems, but it can read as currency or price.",
+		svg: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM9.4 9.4v5.2h5.2V9.4z" fill="currentColor" fill-rule="evenodd"/>',
+	},
+	{
+		name: "Wish Slot",
+		tag: "Literal",
+		why: "The cut-corner frame with a star inside, the same mark as an empty wish tile. Clearest about what the number counts, but the inner star blurs at 10px.",
+		svg: '<path d="M4 4h12l4 4v12H8l-4-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2L7.5 12l3.2-1.3z" fill="currentColor"/>',
+	},
+	{
+		name: "Ringed Planet",
+		tag: "Current",
+		current: true,
+		why: "What's in the code now. Recognizable when large, but at rail size the tilted ring and the body merge into a smudge.",
+		svg: '<path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M7.2 9.4C3.6 11.2 1.8 13.2 2.5 14.5c1 1.8 6.7.9 12.6-2s9.9-6.4 8.9-8.2c-.6-1.1-3-1.1-6.2-.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+	},
+];
+
+const gem = (svg, locked) =>
+	`<span class="gem${locked ? " locked" : ""}"><span class="diamond"></span><span class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span></span>`;
+
+const row = (label, value, svg, dim) =>
+	`<div class="row${dim ? " dim" : ""}">${gem(svg, false)}<span>${label}</span><span class="value">${value}</span></div>`;
+
+document.getElementById("grid").innerHTML = candidates
+	.map(
+		(c) => `
+	<article class="card${c.current ? " current" : ""}">
+		<div class="head"><span class="name">${c.name}</span><span class="tag">${c.tag}</span></div>
+		<div class="stage">
+			<div class="big">
+				<figure>${gem(c.svg, false)}<figcaption class="caption">Open</figcaption></figure>
+				<figure>${gem(c.svg, true)}<figcaption class="caption">Locked</figcaption></figure>
+			</div>
+			<div class="rail" aria-label="Rail at real size">
+				${row("Wishes", "3", c.svg, false)}
+				${row(neighbours.reveal.label, neighbours.reveal.value, neighbours.reveal.svg, true)}
+				${row(neighbours.pull.label, neighbours.pull.value, neighbours.pull.svg, true)}
+				${row(neighbours.sparkle.label, neighbours.sparkle.value, neighbours.sparkle.svg, true)}
+			</div>
+		</div>
+		<p class="why">${c.why}</p>
+	</article>`,
+	)
+	.join("");
+</script>

@@ -9,6 +9,7 @@ export enum Field {
 	PickAmount = "PICK_AMOUNT",
 	VisibilityLevel = "VISIBILITY_LEVEL",
 	EquipmentWhitelist = "EQUIPMENT_WHITELIST",
+	WishAmount = "WISH_AMOUNT",
 }
 
 export enum NumberOperation {

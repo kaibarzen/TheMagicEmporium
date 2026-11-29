@@ -16,7 +16,7 @@ export const envelopeOfMoongateTributeFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Left at the threshold of the moongate when the stars align. 5 Items, 3 Pulls, -0.5 to Luck to Rarity",
+				"Left at the threshold of the moongate when the stars align. 5 Items, 3 Pulls, 2 Wishes, -0.5 to Luck to Rarity",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfMoongateTributeFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 5 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 3 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 2 },
 				{ field: Field.RarityLuck, op: NumberOperation.Subtract, value: 0.5 },
 			],
 		},

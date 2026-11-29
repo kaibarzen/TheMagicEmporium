@@ -17,7 +17,7 @@ export const envelopeOfTheHeavyStrikeFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"A battered envelope that hits hard and leaves a mark. 6 Reveals, 1 Pull, Medium Visibility, restricts to bludgeoning weapons only",
+				"A battered envelope that hits hard and leaves a mark. 6 Reveals, 1 Pull, 1 Wish, Medium Visibility, restricts to bludgeoning weapons only",
 		},
 	},
 	flags: {
@@ -26,6 +26,7 @@ export const envelopeOfTheHeavyStrikeFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 6 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 1 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 2 },
 				{
 					field: Field.EquipmentWhitelist,

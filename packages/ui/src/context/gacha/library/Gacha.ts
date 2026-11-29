@@ -54,15 +54,21 @@ export class Gacha {
 		makeAutoObservable(this);
 	}
 
-	public onInputUpdate = () => {
-		this.pullProcess = PullProcess.fromOperations(
-			this.inventory.getAllOperations(),
-		);
+	public onInputUpdate = (): void => {
+		this.pullProcess = this.inventory.resolveSelected();
+		this.inventory.closeWishSlotsFrom(this.pullProcess.getWishSlots());
 
 		this.orbiter.adjustOrbiters(
 			this.pullProcess.pickAmount.getValue(),
 			this.pullProcess.revealAmount.getValue(),
 		);
+	};
+
+	/**
+	 * Whether wish slot `index` can hold a wish in the current pull
+	 */
+	public isWishSlotOpen = (index: number): boolean => {
+		return index < this.pullProcess.getWishSlots();
 	};
 
 	public getVisibility = (): VisibilityLevel => {
@@ -81,9 +87,7 @@ export class Gacha {
 		if (preview === null) {
 			return null;
 		}
-		const process = PullProcess.fromOperations(
-			this.inventory.getOperations(preview.selection),
-		);
+		const process = this.inventory.resolve(preview.selection);
 		return {
 			item: preview.item,
 			replaces: preview.replaces,
@@ -116,6 +120,7 @@ export class Gacha {
 	public setOpen = (actor?: Actor5e, initial?: GachaItem5e) => {
 		this.inventory.dispose();
 		this.inventory = new Inventory(this, actor);
+		this.onInputUpdate();
 
 		if (
 			initial &&

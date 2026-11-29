@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { namespace } from "@tme/shared/src/namespaceConfig";
 import { Gacha } from "./Gacha";
 import { Inventory } from "./Inventory";
+import { PullProcess } from "./PullProcess";
 
 const freshInventory = (): Inventory => {
 	// In fixture mode (no actor) the inventory exposes the bundled envelope and
@@ -58,20 +59,40 @@ describe("Inventory (fixture mode)", () => {
 		expect(otherSlot?.locked).toBe(true);
 	});
 
-	it("aggregates operations from the selected envelope and wishes", () => {
+	it("resolves the pull from the selected envelope", () => {
 		// ARRANGE
 		const inventory = freshInventory();
 		const envelope = inventory.getActorEnvelopes()[0];
-		const envelopeOps = envelope.flags[namespace.gacha.id].operations;
+		const expected = PullProcess.fromOperations(
+			envelope.flags[namespace.gacha.id].operations,
+		);
 
 		// ACT
-		const before = inventory.getAllOperations();
 		inventory.setEnvelope(envelope);
-		const after = inventory.getAllOperations();
+		const resolved = inventory.resolveSelected();
 
 		// ASSERT
-		expect(before).toEqual([]);
-		expect(after).toEqual(envelopeOps);
+		expect(resolved.revealAmount.getValue()).toBe(
+			expected.revealAmount.getValue(),
+		);
+		expect(resolved.pickAmount.getValue()).toBe(expected.pickAmount.getValue());
+	});
+
+	it("empties and closes the wish slots that close", () => {
+		// ARRANGE
+		const inventory = freshInventory();
+		const [first, second] = inventory.getActorWishes();
+		inventory.setWish(0, first);
+		inventory.setWish(1, second);
+		inventory.isWishSelectOpen[1] = true;
+
+		// ACT
+		inventory.closeWishSlotsFrom(1);
+
+		// ASSERT
+		expect(inventory.getWish(0)?.id).toBe(first.id);
+		expect(inventory.getWish(1)).toBeNull();
+		expect(inventory.isWishSelectOpen[1]).toBe(false);
 	});
 
 	it("clears the selected envelope when set to null", () => {
@@ -163,22 +184,25 @@ describe("Inventory (fixture mode)", () => {
 		expect(inventory.preview).toBeNull();
 	});
 
-	it("orders a selection's operations envelope first, then wishes", () => {
+	it("applies a selection's wishes after its envelope", () => {
 		// ARRANGE
 		const inventory = freshInventory();
 		const envelope = inventory.getActorEnvelopes()[0];
 		const wish = inventory.getActorWishes()[0];
-
-		// ACT
-		const operations = inventory.getOperations({
-			envelope,
-			wishes: [null, wish],
-		});
-
-		// ASSERT
-		expect(operations).toEqual([
+		const expected = PullProcess.fromOperations([
 			...envelope.flags[namespace.gacha.id].operations,
 			...wish.flags[namespace.gacha.id].operations,
 		]);
+
+		// ACT
+		const resolved = inventory.resolve({ envelope, wishes: [null, wish] });
+
+		// ASSERT
+		expect(resolved.revealAmount.getValue()).toBe(
+			expected.revealAmount.getValue(),
+		);
+		expect(resolved.pickAmount.getValue()).toBe(expected.pickAmount.getValue());
+		expect(resolved.rarityLuck.getValue()).toBe(expected.rarityLuck.getValue());
+		expect(resolved.floatLuck.getValue()).toBe(expected.floatLuck.getValue());
 	});
 });

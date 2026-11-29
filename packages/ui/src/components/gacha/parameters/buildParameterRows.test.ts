@@ -28,7 +28,7 @@ const findRow = (
 };
 
 describe("buildParameterRows", () => {
-	it("lists the six parameters in rail order", () => {
+	it("lists the seven parameters in rail order", () => {
 		// ARRANGE
 		const process = new PullProcess();
 
@@ -37,6 +37,7 @@ describe("buildParameterRows", () => {
 
 		// ASSERT
 		expect(ids).toEqual([
+			"wishes",
 			"reveals",
 			"pulls",
 			"visibility",
@@ -44,6 +45,24 @@ describe("buildParameterRows", () => {
 			"modifierLuck",
 			"equipment",
 		]);
+	});
+
+	it("shows at most four wishes, since more have no effect", () => {
+		// ARRANGE
+		const process = new PullProcess();
+		process.applyOperation({
+			field: Field.WishAmount,
+			op: NumberOperation.Set,
+			value: 6,
+		});
+
+		// ACT
+		const row = findRow(process, "wishes");
+
+		// ASSERT
+		expect(row.value).toBe("4");
+		expect(row.magnitude).toBe(4);
+		expect(row.glyph).toBe(Glyph.Orbit);
 	});
 
 	it("shows reveal and pull amounts", () => {

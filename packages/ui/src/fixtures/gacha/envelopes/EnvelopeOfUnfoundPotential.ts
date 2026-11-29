@@ -16,7 +16,7 @@ export const envelopeOfUnfoundPotentialFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Wax-sealed against the light. What lies within could be anything, and that is precisely the point. 6 Pulls, 0 Reveals",
+				"Wax-sealed against the light. What lies within could be anything, and that is precisely the point. 6 Pulls, 4 Wishes, 0 Reveals",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfUnfoundPotentialFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 0 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 6 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 4 },
 			],
 		},
 	},

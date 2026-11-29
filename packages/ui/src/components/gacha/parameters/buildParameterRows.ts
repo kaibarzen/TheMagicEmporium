@@ -2,7 +2,10 @@ import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.deta
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Field } from "@tme/shared/src/types/GachaItem5e";
 import type { VisibilityLevel } from "../../../context/gacha/library/Gacha";
-import type { PullProcess } from "../../../context/gacha/library/PullProcess";
+import {
+	MAX_WISH_SLOTS,
+	type PullProcess,
+} from "../../../context/gacha/library/PullProcess";
 import type { Glyph } from "./ParameterGlyph";
 import { ParameterDetailKind, type ParameterDetails } from "./parameter.types";
 import {
@@ -10,6 +13,7 @@ import {
 	fieldLabels,
 	formatEquipmentCount,
 	formatLuck,
+	sortByFieldOrder,
 	visibilityLabels,
 } from "./parameterFields";
 
@@ -88,13 +92,25 @@ const buildEquipmentDetails = (process: PullProcess): ParameterDetails => {
 };
 
 /**
- * Turns the resolved pull parameters into the rows shown by the parameter rail
+ * Turns the resolved pull parameters into the rows shown by the parameter
+ * rail, in `fieldOrder`
  */
 export const buildParameterRows = (
 	process: PullProcess,
 	visibility: VisibilityLevel,
 ): ParameterRowModel[] => {
-	return [
+	const rows: ParameterRowModel[] = [
+		{
+			id: "wishes",
+			field: Field.WishAmount,
+			label: fieldLabels[Field.WishAmount],
+			value: String(process.getWishSlots()),
+			glyph: fieldGlyph(Field.WishAmount, false),
+			locked: process.wishAmount.isLocked(),
+			description: `How many wishes you can add to the draw. Each wish opens or closes only the slots after its own. More than ${MAX_WISH_SLOTS} has no effect.`,
+			details: noDetails,
+			magnitude: process.getWishSlots(),
+		},
 		{
 			id: "reveals",
 			field: Field.RevealAmount,
@@ -172,4 +188,5 @@ export const buildParameterRows = (
 			magnitude: null,
 		},
 	];
+	return sortByFieldOrder(rows);
 };

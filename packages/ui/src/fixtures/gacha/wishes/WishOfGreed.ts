@@ -15,7 +15,7 @@ export const wishOfGreedFixture: GachaItem5e<WishFlag> = {
 	system: {
 		quantity: 99,
 		description: {
-			value: "More. Always more. +2 Pulls, -1 Luck to Rarity",
+			value: "More. Always more. +2 Pulls, -1 Luck to Rarity, -1 Wish",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const wishOfGreedFixture: GachaItem5e<WishFlag> = {
 			operations: [
 				{ field: Field.PickAmount, op: NumberOperation.Add, value: 2 },
 				{ field: Field.RarityLuck, op: NumberOperation.Subtract, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Subtract, value: 1 },
 			],
 		},
 	},

@@ -23,6 +23,7 @@ import {
 	fieldGlyph,
 	fieldLabels,
 	formatEquipmentCount,
+	sortByFieldOrder,
 	visibilityLabels,
 } from "../parameters/parameterFields";
 
@@ -266,9 +267,10 @@ const buildNotes = (
 
 /**
  * Describes what an envelope or wish does to the pull, read straight from its
- * operations: one effect per value change in authored order, plus notes for
- * the locks it sets or breaks. A field that is only locked or unlocked gets
- * its own row.
+ * operations: one effect per value change, plus notes for the locks it sets
+ * or breaks. Effects follow the rail's field order, and changes to the same
+ * field keep their authored order. A field that is only locked or unlocked
+ * gets its own row.
  */
 export const buildItemEffects = (item: GachaItem5e): ItemEffects => {
 	const flag = item.flags[namespace.gacha.id];
@@ -310,7 +312,7 @@ export const buildItemEffects = (item: GachaItem5e): ItemEffects => {
 
 	return {
 		title: flag.type === GachaItemType.Envelope ? "Your draw" : "Changes",
-		effects: effects.map((effect) => ({
+		effects: sortByFieldOrder(effects).map((effect) => ({
 			...effect,
 			locked: locked.includes(effect.field),
 			unlocks: unlocked.includes(effect.field),

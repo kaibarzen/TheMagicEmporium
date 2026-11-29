@@ -93,6 +93,25 @@
 	filter: drop-shadow(0 0 16px rgba(212, 166, 74, 0.45));
 }
 
+/* A wish slot the pull doesn't open: dimmed and inert */
+.rootClosed {
+	cursor: not-allowed;
+	opacity: 0.4;
+	border-color: rgba(212, 166, 74, 0.15);
+	transition: opacity 0.3s;
+}
+
+.rootClosed:hover {
+	border-color: rgba(212, 166, 74, 0.15);
+	filter: none;
+}
+
+.closedIcon {
+	width: 17px;
+	height: 17px;
+	color: rgba(212, 166, 74, 0.45);
+}
+
 /* ── Corner decorations ───────────────────────────── */
 
 .corner {

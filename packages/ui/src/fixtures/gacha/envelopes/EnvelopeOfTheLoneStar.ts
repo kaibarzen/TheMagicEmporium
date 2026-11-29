@@ -16,7 +16,7 @@ export const envelopeOfTheLoneStarFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"One star, seen clearly, claimed for your own. 4 Reveals, 1 Pull, +1 Luck to Rarity, Perfect Visibility",
+				"One star, seen clearly, claimed for your own. 4 Reveals, 1 Pull, No Wishes, +1 Luck to Rarity, Perfect Visibility",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfTheLoneStarFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 4 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 1 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 0 },
 				{ field: Field.RarityLuck, op: NumberOperation.Add, value: 1 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 4 },
 			],

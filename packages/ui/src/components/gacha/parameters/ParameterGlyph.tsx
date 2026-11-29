@@ -9,6 +9,7 @@ export enum Glyph {
 	Star = "STAR",
 	Sparkle = "SPARKLE",
 	Sword = "SWORD",
+	Orbit = "ORBIT",
 }
 
 interface ParameterGlyphProps {
@@ -27,6 +28,7 @@ const viewBoxes: Record<Glyph, string> = {
 	[Glyph.Star]: "0 -0.75 24 24",
 	[Glyph.Sparkle]: "0 0 24 24",
 	[Glyph.Sword]: "-0.25 0.25 24 24",
+	[Glyph.Orbit]: "0 0 24 24",
 };
 
 const renderPath = (glyph: Glyph): JSX.Element => {
@@ -86,6 +88,20 @@ const renderPath = (glyph: Glyph): JSX.Element => {
 					strokeWidth={3}
 					strokeLinecap="round"
 				/>
+			);
+		case Glyph.Orbit:
+			return (
+				<g fill="currentColor">
+					<path
+						d="M14.5 4.4A8 8 0 1 1 4.4 9.5"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth={2.4}
+						strokeLinecap="round"
+					/>
+					<circle cx="12" cy="12" r="2.6" />
+					<circle cx="6.3" cy="6.3" r="2.6" />
+				</g>
 			);
 	}
 };

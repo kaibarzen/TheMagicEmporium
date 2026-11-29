@@ -42,7 +42,7 @@ const describePreview = (preview: PullPreview): string => {
 };
 
 /**
- * Vertical readout of the resolved pull parameters (reveals, pulls,
+ * Vertical readout of the resolved pull parameters (wishes, reveals, pulls,
  * visibility, luck, equipment) and their lock state. Only shown once an
  * envelope is selected or previewed, since the parameters are meaningless
  * without one. While an envelope or wish is hovered it previews the pull

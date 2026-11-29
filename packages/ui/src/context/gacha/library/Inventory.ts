@@ -3,7 +3,6 @@ import { Item as RealItem } from "@tme/library/src/item/Item";
 import { namespace } from "@tme/shared/src/namespaceConfig";
 import type { Actor5e } from "@tme/shared/src/types/actor5e";
 import {
-	type AllOperations,
 	type EnvelopeFlag,
 	type GachaItem5e,
 	GachaItemType,
@@ -23,6 +22,7 @@ import { wishOfGreedFixture } from "../../../fixtures/gacha/wishes/WishOfGreed";
 import { wishOfRisingLanternsFixture } from "../../../fixtures/gacha/wishes/WishOfRisingLanterns";
 import { wishOfTheBlindMonkFixture } from "../../../fixtures/gacha/wishes/WishOfTheBlindMonk";
 import type { Gacha } from "./Gacha";
+import { MAX_WISH_SLOTS, PullProcess } from "./PullProcess";
 
 export type Envelope = GachaItem5e<EnvelopeFlag>;
 
@@ -66,13 +66,14 @@ export class Inventory {
 	public envelopeSelected: Envelope | null = null;
 	public isEnvelopeSelectOpen: boolean = false;
 
-	public wishesSelected: (GachaItem5e<WishFlag> | null)[] = [
-		null,
-		null,
-		null,
-		null,
-	];
-	public isWishSelectOpen: boolean[] = [false, false, false, false];
+	public wishesSelected: (GachaItem5e<WishFlag> | null)[] = Array.from(
+		{ length: MAX_WISH_SLOTS },
+		() => null,
+	);
+	public isWishSelectOpen: boolean[] = Array.from(
+		{ length: MAX_WISH_SLOTS },
+		() => false,
+	);
 
 	/**
 	 * Set while the player hovers an envelope or wish they could pick, so the
@@ -245,23 +246,34 @@ export class Inventory {
 	};
 
 	/**
-	 * Operations of a selection in the order they apply: the envelope first, then
-	 * each wish slot
+	 * Resolves the pull a selection produces: the envelope's operations first,
+	 * then each open wish slot's in order
 	 */
-	public getOperations = (selection: InputSelection): AllOperations[] => {
-		const envelopeOps =
-			selection.envelope?.flags[namespace.gacha.id].operations ?? [];
-		const wishOps = selection.wishes.flatMap(
-			(wish) => wish?.flags[namespace.gacha.id].operations ?? [],
+	public resolve = (selection: InputSelection): PullProcess => {
+		return PullProcess.fromSlots(
+			selection.envelope?.flags[namespace.gacha.id].operations ?? [],
+			selection.wishes.map(
+				(wish) => wish?.flags[namespace.gacha.id].operations ?? [],
+			),
 		);
-		return [...envelopeOps, ...wishOps];
 	};
 
-	public getAllOperations = (): AllOperations[] => {
-		return this.getOperations({
+	public resolveSelected = (): PullProcess => {
+		return this.resolve({
 			envelope: this.envelopeSelected,
 			wishes: this.wishesSelected,
 		});
+	};
+
+	/**
+	 * Empties and closes every wish slot from `open` onwards. Those slots never
+	 * apply to the pull, so clearing them leaves the pull unchanged.
+	 */
+	public closeWishSlotsFrom = (open: number): void => {
+		for (let index = open; index < MAX_WISH_SLOTS; index++) {
+			this.wishesSelected[index] = null;
+			this.isWishSelectOpen[index] = false;
+		}
 	};
 
 	public queueConsumeItem = (): void => {

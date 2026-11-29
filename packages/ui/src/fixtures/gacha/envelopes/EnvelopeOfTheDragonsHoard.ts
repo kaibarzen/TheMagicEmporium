@@ -16,7 +16,7 @@ export const envelopeOfTheDragonsHoardFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"Spilled from a hoard too vast to count. 6 Reveals, 5 Pulls, Medium Visibility",
+				"Spilled from a hoard too vast to count. 6 Reveals, 5 Pulls, 3 Wishes, Medium Visibility",
 		},
 	},
 	flags: {
@@ -25,6 +25,7 @@ export const envelopeOfTheDragonsHoardFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 6 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 5 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 3 },
 				{ field: Field.VisibilityLevel, op: NumberOperation.Set, value: 2 },
 			],
 		},

@@ -17,7 +17,7 @@ export const envelopeOfCommonFolkFixture: GachaItem5e<EnvelopeFlag> = {
 		quantity: 99,
 		description: {
 			value:
-				"A humble envelope tied with plain thread. 5 Reveals, 2 Pulls, restricts to accessories and everyday wear",
+				"A humble envelope tied with plain thread. 5 Reveals, 2 Pulls, 2 Wishes, restricts to accessories and everyday wear",
 		},
 	},
 	flags: {
@@ -26,6 +26,7 @@ export const envelopeOfCommonFolkFixture: GachaItem5e<EnvelopeFlag> = {
 			operations: [
 				{ field: Field.RevealAmount, op: NumberOperation.Set, value: 5 },
 				{ field: Field.PickAmount, op: NumberOperation.Set, value: 2 },
+				{ field: Field.WishAmount, op: NumberOperation.Set, value: 2 },
 				{
 					field: Field.EquipmentWhitelist,
 					op: ArrayOperation.Set,
