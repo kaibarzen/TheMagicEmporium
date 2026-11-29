@@ -2224,6 +2224,218 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.MIDNIGHT_FLOWER_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Night-Blooming {base}",
+				"{rarity} Budding {base}",
+				"{rarity} Dusk-Petaled {base}",
+				"{rarity} Pollen-Dusted {base}",
+				"{rarity} Iris-Wound {base}",
+				"{rarity} Twilight {base}",
+				"{rarity} {adjective} {base} of the Night Bloom",
+				"{rarity} {adjective} {base} of Midnight Petals"
+			],
+			"description": [
+				"A single glowing bud has sprouted from it. It opens a little wider every night and closes again at dawn.",
+				"A fine dust of silver pollen clings to it and glitters in the dark. Wiped away, it is back by nightfall.",
+				"It always looks as if it were lying in deep shade, even in full sunlight.",
+				"A thin green tendril has wound itself around it, too tightly to pull loose without tearing.",
+				"Candles burn a little dimmer when it is near, as if it were quietly drinking their light.",
+				"It smells faintly of night-blooming flowers, strongest in the hour after midnight.",
+				"It was left out overnight in a meadow of glowing irises. A pale petal is still pressed into it, glowing softly.",
+				"It was found tangled in a hedge of night-blooming vines, and a few shoots still cling to it.",
+				"It spent a season buried in a moonless garden. Now a small violet flower blooms on it whenever it is left in the dark.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrame.png",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrameHang.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlower.jpg",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerCanopy.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTopArc.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottomTangle.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.MIDNIGHT_FLOWER_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Night-Blooming {base}",
+				"{rarity} Vine-Wrapped {base}",
+				"{rarity} Iris-Crowned {base}",
+				"{rarity} Light-Drinking {base}",
+				"{rarity} Starlit {base}",
+				"{rarity} Glowpetal {base}",
+				"{rarity} {adjective} {base} of the Midnight Flower",
+				"{rarity} {adjective} {base} of Silver Pollen",
+				"{rarity} {adjective} {base} of Endless Night"
+			],
+			"description": [
+				"Iris flowers bloom straight out of it, their pale petals glowing blue and violet from within.",
+				"Vines have grown all over it, and their buds open one by one as the sun goes down.",
+				"Around it, it is always midnight: shadows deepen and the air turns cool and still.",
+				"Silver pollen drifts slowly off its petals and glows for a moment before it fades.",
+				"It drinks the light around it. Torches gutter when it comes near, and its flowers glow brighter for it.",
+				"Its blossoms turn to follow its owner, the way other flowers follow the sun.",
+				"Night moths circle it in slow spirals, dusted silver with its pollen.",
+				"A violet glow beats softly inside its largest bloom, slow and steady like a sleeping heartbeat.",
+				"It lay for a year in a garden where the sun never rose. The flowers that grew over it there never closed again.",
+				"It was cut free from a thicket of glowing vines. They still grow on it, a finger's width each night."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrame.png",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrameHang.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlower.jpg",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerCanopy.jpg",
+						null
+					],
+					"blur": ["PARTIAL", null],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTopArc.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottomTangle.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["BLACK", null],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.MIDNIGHT_FLOWER_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Midnight-Blooming {base}",
+				"{rarity} Vine-Wrapped {base}",
+				"{rarity} Nightfall {base}",
+				"{rarity} Light-Devouring {base}",
+				"{rarity} Starbloom {base}",
+				"{rarity} Everdark {base}",
+				"{rarity} {adjective} {base} of the Midnight Flower",
+				"{rarity} {adjective} {base} of Eternal Midnight",
+				"{rarity} {adjective} {base} of a Thousand Blooms"
+			],
+			"description": [
+				"It is more garden than item: vines bind it, irises crowd every inch of it, and new buds keep opening in the dark.",
+				"Night falls wherever it rests. Stars come out above it, even indoors, even at noon.",
+				"It swallows every light that comes near it and gives back only the soft glow of its flowers.",
+				"Silver pollen pours off it like a slow snowfall and settles in glowing drifts around its owner's feet.",
+				"Flowers bloom in its owner's footsteps and glow there until the next sunrise.",
+				"At midnight its blossoms open wide and turn their glowing hearts toward the sky, as if calling to something up there.",
+				"When its owner sleeps, its vines reach out and cover them like a blanket of glowing flowers.",
+				"It was the heart of a meadow where it was always midnight. The meadow faded when it was taken, and its last flowers followed.",
+				"It was found at the bottom of a night garden, buried under a hundred years of fallen petals.",
+				"It was never forged. It grew out of the dark, petal by petal, in a garden no sun has ever touched."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrame.png",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerFrameHang.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/midnightFlower/midnightFlower.jpg",
+						"{backgroundPath}/themes/midnightFlower/midnightFlowerCanopy.jpg"
+					],
+					"blur": ["WOBBLE", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerTopArc.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/midnightFlower/midnightFlowerBottomTangle.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["STARS", "BLACK"],
+					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
+					"gleam": ["SWEEP", "HOLO"],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

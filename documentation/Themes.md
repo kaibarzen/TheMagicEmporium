@@ -176,6 +176,7 @@ Before writing, decide what each strength shows. It escalates, the same way the 
 | Forest Floor | A cushion of moss, a toadstool that grows back, dew and the smell of damp earth | A little patch of forest floor grows on it, and it brings deep, restful sleep | It is the forest floor: moss spreads around it, animals bed down near it, and a drowsy green quiet follows it |
 | Popsicle | Pastel frost that never melts, a sweet smell, a drop of syrup that comes back | Broad stripes of pastel ice grow over it, it drips without end and keeps its owner cool | It is a giant ice pop: pastel melt pools around it and an endless summer night follows it |
 | Ivory Desert | Sand that trickles from its seams, a chip of sun-warmed ivory stone, a shadow shaped like a tower | Blocky ivory stone grows over it like a tower wall, sand pours from it and empty halls echo inside it | It is a piece of the last tower: dunes gather around it and a lone tower waits on every horizon |
+| Midnight Flower | One glowing bud, a dusting of silver pollen, and it always looks as if it lay in shade | Glowing irises bloom out of it, vines wrap it and it drinks the light: around it, it is always midnight | It is more garden than item: night falls wherever it rests, stars come out above it and silver pollen falls like snow |
 
 Pick two or three directions for the family first, write a sample line for each, and choose the arc from those. Mixing two directions often works best: Forest Wisps combines "reclaimed by the forest" with "lost souls".
 
@@ -185,7 +186,7 @@ Pick two or three directions for the family first, write a sample line for each,
 - **Every line is different.** Vary the material and the opening words. Ten lines that all start with "The grip is..." read like one line said ten times.
 - **No names.** People stay unnamed and in the background ("a traveler", "a lost child"). A named person or place fits only one item.
 - **Flavor, not rules.** The behavior may have a mild feel ("has to be pried loose, sucker by sucker") but nothing quantifiable and nothing that affects anyone besides the item and its wielder.
-- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt; Iron is plain and earthy, a village smithy with a little folklore; Bloodbath is the wet, sticky aftermath of a slaughter; Hoard is glittering greed with a dragon's menace behind it; Honeycomb is warm, sticky and droning, a hive's sweetness with a swarm's quiet menace; Forest Floor is the one gentle family, a sunlit, restful patch of moss with no menace at all, kept apart from Forest Wisps' eerie night woods by its daylight and calm; Popsicle is cool, sweet and light-hearted, a pastel summer night whose only bite is a brain freeze. Ivory Desert is vast, silent and sun-bleached, the awe of empty monuments on red mesas: lonely rather than menacing, with heat, sand and echoes in place of a threat. Keep each family's tone distinct, so two themes never read alike.
+- **Go as dark as the family wants.** Tentacled is body horror; Forest Wisps is eerie folklore; Witchfire is a grim, vengeful witch hunt; Iron is plain and earthy, a village smithy with a little folklore; Bloodbath is the wet, sticky aftermath of a slaughter; Hoard is glittering greed with a dragon's menace behind it; Honeycomb is warm, sticky and droning, a hive's sweetness with a swarm's quiet menace; Forest Floor is the one gentle family, a sunlit, restful patch of moss with no menace at all, kept apart from Forest Wisps' eerie night woods by its daylight and calm; Popsicle is cool, sweet and light-hearted, a pastel summer night whose only bite is a brain freeze. Ivory Desert is vast, silent and sun-bleached, the awe of empty monuments on red mesas: lonely rather than menacing, with heat, sand and echoes in place of a threat. Midnight Flower is still, luminous wonder, a garden at midnight that nobody else is awake to see: lovely, with one faint uncanny note in how the item drinks the light around it, and kept apart from Forest Wisps by having no ghosts or lost souls, from Forest Floor by its night and glow, and from Popsicle by its deep, quiet calm. Keep each family's tone distinct, so two themes never read alike.
 
 Pool size: nine or ten lines per strength. QUIET adds one `null`, so now and then a common item has no description.
 
@@ -211,22 +212,23 @@ A plain family may stop short of the top: it can leave out a strength and drop t
 
 The built-in families. The placeholder families are disabled (`weight: 0`) until they're reworked to the rules above:
 
-| Family         | QUIET | MODERATE | LOUD | Status   |
-|----------------|:-----:|:--------:|:----:|----------|
-| `SPECTRAL`     |   ✓   |    ✓     |  ✓   | disabled |
-| `INFERNAL`     |   ✓   |    ✓     |  ✓   | disabled |
-| `BLOODBOUND`   |   ✓   |    ✓     |  ✓   | disabled |
-| `GILDED`       |   ✓   |    ✓     |  ✓   | disabled |
-| `TENTACLED`    |   ✓   |    ✓     |  ✓   | active   |
-| `FOREST_WISPS` |   ✓   |    ✓     |  ✓   | active   |
-| `WITCHFIRE`    |   ✓   |    ✓     |  ✓   | active   |
-| `IRON`         |   ✓   | rare only |      | active   |
-| `BLOODBATH`    |   ✓   |    ✓     |  ✓   | active   |
-| `HOARD`        |   ✓   |    ✓     |  ✓   | active   |
-| `HONEYCOMB`    |   ✓   |    ✓     |  ✓   | active   |
-| `FOREST_FLOOR` |   ✓   |    ✓     |  ✓   | active   |
-| `POPSICLE`     |   ✓   |    ✓     |  ✓   | active   |
-| `IVORY_DESERT` |   ✓   |    ✓     |  ✓   | active   |
+| Family            | QUIET | MODERATE | LOUD | Status   |
+|-------------------|:-----:|:--------:|:----:|----------|
+| `SPECTRAL`        |   ✓   |    ✓     |  ✓   | disabled |
+| `INFERNAL`        |   ✓   |    ✓     |  ✓   | disabled |
+| `BLOODBOUND`      |   ✓   |    ✓     |  ✓   | disabled |
+| `GILDED`          |   ✓   |    ✓     |  ✓   | disabled |
+| `TENTACLED`       |   ✓   |    ✓     |  ✓   | active   |
+| `FOREST_WISPS`    |   ✓   |    ✓     |  ✓   | active   |
+| `WITCHFIRE`       |   ✓   |    ✓     |  ✓   | active   |
+| `IRON`            |   ✓   | rare only |      | active   |
+| `BLOODBATH`       |   ✓   |    ✓     |  ✓   | active   |
+| `HOARD`           |   ✓   |    ✓     |  ✓   | active   |
+| `HONEYCOMB`       |   ✓   |    ✓     |  ✓   | active   |
+| `FOREST_FLOOR`    |   ✓   |    ✓     |  ✓   | active   |
+| `POPSICLE`        |   ✓   |    ✓     |  ✓   | active   |
+| `IVORY_DESERT`    |   ✓   |    ✓     |  ✓   | active   |
+| `MIDNIGHT_FLOWER` |   ✓   |    ✓     |  ✓   | active   |
 
 ### Theme Art
 
@@ -236,7 +238,7 @@ Art made for a theme lives in `apps/core/public/backgrounds/themes/<family>/` an
 "edge": [{ "side": "BOTTOM", "image": "{backgroundPath}/themes/tentacled/tentacledBottom.9x16.png" }]
 ```
 
-The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky). A theme that fits all but a few items leaves them out with `blacklistedBy` instead: `IRON` (crude bars, chains, tongs and an anvil) makes the item out of iron, which suits weapons, armor and trinkets but not clothes, so it blacklists `ARMOR_CLOTHES`. `BLOODBATH` (pools of blood and blood-drenched gear: a helmet hanging from a chain, a tabard and helmet on a post, a gauntlet reaching up) soaks gear in blood: it is meant for everything but weapons, so it blacklists `WEAPON` and rolls on armor, clothes and accessories. `HOARD` (a dragon's lair of gold: a gold chain with a ruby amulet, a coin heap with a tipped goblet, a dragon claw clutching a ruby) buries the item in treasure, which suits anything, so it has no whitelist or blacklist. Neither has `HONEYCOMB` (a wild hive of comb and running honey: flat sheets of comb hanging from the top, a heap of broken comb slabs at the bottom), since honey and wax can grow over anything. Nor has `FOREST_FLOOR` (a calm, sunlit forest floor: moss cushions, red toadstools, ferns, shelf fungi on a mossy branch, a snail on a mossy stone), since moss grows on anything. Nor has `POPSICLE` (giant pastel ice pops in broad white, sky-blue and pink stripes, melting on a dusky night): frost and ice cover anything. Every Popsicle image shows one giant ice pop, two at most with the second one small, so the cards stay uncluttered. Nor has `IVORY_DESERT` (brutalist towers and aqueducts of stark ivory stone on burnt-orange mesas and ochre dunes under a slate dusk sky, after the palette of a desert style study): sand and sun-bleached stone suit anything. Its edges and frames are largely ivory, so they are all painted on the green backdrop.
+The prompts that made it are in `tools/comfy/themes/theme-art.json`, so it can be regenerated or extended later. A theme whose art only makes sense on some items narrows itself with `whitelistedBy`: the `TENTACLED` family shows a weapon grip swallowed by tentacles, so it only rolls on `WEAPON` items. `FOREST_WISPS` (mossy roots, ferns and vines holding glowing wisps) fits anything, so it has no whitelist. Neither has `WITCHFIRE` (a charred pyre stake, scorched rope and swirling coral flames under an indigo night sky). A theme that fits all but a few items leaves them out with `blacklistedBy` instead: `IRON` (crude bars, chains, tongs and an anvil) makes the item out of iron, which suits weapons, armor and trinkets but not clothes, so it blacklists `ARMOR_CLOTHES`. `BLOODBATH` (pools of blood and blood-drenched gear: a helmet hanging from a chain, a tabard and helmet on a post, a gauntlet reaching up) soaks gear in blood: it is meant for everything but weapons, so it blacklists `WEAPON` and rolls on armor, clothes and accessories. `HOARD` (a dragon's lair of gold: a gold chain with a ruby amulet, a coin heap with a tipped goblet, a dragon claw clutching a ruby) buries the item in treasure, which suits anything, so it has no whitelist or blacklist. Neither has `HONEYCOMB` (a wild hive of comb and running honey: flat sheets of comb hanging from the top, a heap of broken comb slabs at the bottom), since honey and wax can grow over anything. Nor has `FOREST_FLOOR` (a calm, sunlit forest floor: moss cushions, red toadstools, ferns, shelf fungi on a mossy branch, a snail on a mossy stone), since moss grows on anything. Nor has `POPSICLE` (giant pastel ice pops in broad white, sky-blue and pink stripes, melting on a dusky night): frost and ice cover anything. Every Popsicle image shows one giant ice pop, two at most with the second one small, so the cards stay uncluttered. Nor has `IVORY_DESERT` (brutalist towers and aqueducts of stark ivory stone on burnt-orange mesas and ochre dunes under a slate dusk sky, after the palette of a desert style study): sand and sun-bleached stone suit anything. Its edges and frames are largely ivory, so they are all painted on the green backdrop. Nor has `MIDNIGHT_FLOWER` (twisting vines and glowing iris-like flowers in a light-drinking indigo night, shedding silver pollen, after the mood of a painting of glowing irises): flowers can grow out of anything. Its art shows only plants, never an item, and its edges and frames stay on the white backdrop, since a green backdrop would key out the sage-green vines.
 
 ### Themes Never Change Colours
 
@@ -296,11 +298,22 @@ Themes without a scene, such as Tentacled or Honeycomb, meet this on their own: 
 
 Follow [Theme art](../tools/comfy/README.md#theme-art) in the ComfyUI README. In short:
 
-1. Add every image's entry to `tools/comfy/themes/theme-art.json` first.
-2. Generate **one background first** and review it. It is the style anchor: every edge uses it as its `styleReference`, so edges are painted in the same brushwork.
+1. Generate **one background first**, then stop: show it together with the theme's description (idea, tone, palette, arc) and wait for consent before going any further. See [One Background, Then Consent](#one-background-then-consent).
+2. Once the background is approved, add every other image's entry to `tools/comfy/themes/theme-art.json`. The approved background is the style anchor: every edge uses it as its `styleReference`, so edges are painted in the same brushwork.
 3. Generate the edges and the second background one at a time, reviewing each result before the next run. `theme_art.py` lays each new edge over every background of its family; check that sheet, not only the cutout (see [Edges Are Foreground](#edges-are-foreground-not-a-second-scene)).
 4. Generate at least two icon frames with the [icon frame recipe](../tools/comfy/README.md#recipe-for-icon-frames). They do **not** use the background as `styleReference`: they sit on the item icon at 130px, so they are painted in the icon style. Check each one's 130px preview before the next run.
 5. A full art set costs about nine partner runs at 1K, plus a retry or two for results with obvious flaws.
+
+#### One Background, Then Consent
+
+A weak background makes every edge after it weak, and redoing a whole set costs far more than redoing one image. So a new theme always starts with exactly one background and a written theme description, and nothing else is generated until that background is approved:
+
+- **Make it fit the existing themes first.** Compare it side by side with the other themes' backgrounds (Honeycomb and Forest Floor are good references): the same big flat blocks of colour, chunky dry-brush strokes and simple shapes. A reference image from outside the project sets the mood and palette, never the rendering. Don't ask for more detail, and paint glow and light as flat strokes of light colour, not a soft airbrushed haze.
+- **Show only the theme's own subject.** No weapons, armour or other items in the scene unless the theme is about them.
+- **Iterate on the one background** until it is approved, rerunning the same entry. Revisions only touch that entry in `theme-art.json`.
+- **Only after consent** add the remaining entries and generate the second background, the edges and the frames.
+
+Midnight Flower took three runs to get here. The first painted irises around a sword in a finer, softer style. The second dropped the sword but its airbrushed glow and extra detail still didn't fit. The third was painted in flat, graphic gouache with the flowers growing at random spots along vines.
 
 #### Credit Budget: 120 per Theme
 

@@ -904,5 +904,98 @@
 		"palette": "sun-bleached ivory and bone-white stone, burnt orange and terracotta mesa rock, golden ochre sand, streaky warm peach sunlight highlights, cool slate-blue shadows",
 		"subject": "One very thick broken brutalist aqueduct of stark ivory stone with two big plain arches of different widths, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, hanging down from the top-right corner along the right border to about two thirds of the way down, ending in one blocky broken end; and one much smaller craggy burnt-orange terracotta rock in the bottom-left corner, cut off by the borders; no specks, no loose sand; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
 		"backdrop": "green"
+	},
+	"midnightFlower": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlower.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark night thicket seen close up, with no weapons, armour or objects, only plants: thick twisting flowering vines creep in from the bottom-left corner and the bottom border, coiling and climbing up the left side and trailing across the bottom, their tendrils curling loosely; glowing iris-like flowers bloom at random spots along the vines, one big open bloom, a few smaller ones and some closed glowing buds, scattered unevenly at different heights and facing different ways, each flower lit from within and casting a few bold strokes of blue, violet and magenta light onto the vines around it; tiny silvery pollen specks drift up off the petals; the darkness around them is deep, as if the night swallows every other light; the upper half and the middle stay mostly dark open space, a deep indigo night with a few faint stars",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, silvery-white pollen specks, dark blue-green and dusky sage vines and leaves, blue-black shadows, deep indigo night background",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom, and the vines are simple chunky shapes without fine detail."
+	},
+	"midnightFlowerCanopy": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerCanopy.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dark night thicket seen from below, with no weapons, armour or objects, only plants: heavy flowering vines hang down from the top border and the top-right corner like a ragged curtain of different lengths, their tendrils curling, and a few shorter vines climb up from the bottom-left corner; glowing iris-like flowers dangle from the hanging vines at random spots, one big open bloom near the top right, a few smaller ones and some closed glowing buds at uneven heights, facing different ways, each lit from within and casting a few bold strokes of blue, violet and magenta light onto the vines; tiny silvery pollen specks sift down from the petals; the darkness around them is deep, as if the night swallows every other light; the middle and lower half stay mostly dark open space, a deep indigo night with a few faint stars. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, silvery-white pollen specks, dark blue-green and dusky sage vines and leaves, blue-black shadows, deep indigo night background",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom, and the vines are simple chunky shapes without fine detail."
+	},
+	"midnightFlowerBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlower.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"detail": null,
+		"subject": "Exactly one thick twisting flowering vine rising from the bottom border near the left, coiling once around itself and climbing to only about half of the way up, a few curling tendrils and broad leaves along it; growing from it at random spots, exactly one big open glowing iris-like bloom near its top, one much smaller bloom lower down facing the other way, and two closed glowing buds of different sizes; one much shorter vine with a single bud curls up from the bottom-right; the vines start AT the bottom border and are cut off only by it, no stump or flat cut anywhere else; no ground, no wide band along the border, no loose petals; the whole upper half of the image stays completely empty"
+	},
+	"midnightFlowerBottomTangle.9x16": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerBottomTangle.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlower.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"detail": null,
+		"subject": "A low, lopsided tangle of thick flowering vines rising from the bottom border, highest on the right at about a third of the way up and sloping down to the left, its top a ragged line of curling tendrils and broad leaves; scattered unevenly through it, exactly three glowing iris-like blooms of clearly different sizes facing different ways and a few closed glowing buds; the vines start AT the bottom border and are cut off only by it, no stump or flat cut anywhere else; no ground, no wide band along the border, no loose petals; the whole upper two thirds of the image stays completely empty"
+	},
+	"midnightFlowerTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlower.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"detail": null,
+		"subject": "Only the upper part of the image is painted, nothing reaches lower than about half of the way down: exactly two separate flowering vines hanging straight down from the top border, both in the right half of the image, of clearly different lengths: the longer one ends about half of the way down in a loose curling tendril, the shorter one ends about a quarter of the way down; hanging from them at random spots, exactly one big open glowing iris-like bloom on the longer vine, one much smaller bloom on the shorter one, and two closed glowing buds at uneven heights; a few broad leaves; both vines start AT the very top border and are cut off only by it, no stump or flat cut anywhere else; nothing runs along the top border, no beam, no arch, no bar, no vine running sideways, no third vine, no vines along the side borders, no loose petals; the whole left half and the whole lower half of the image stay completely empty",
+		"note": "Redone: seed 42 hung vines almost the full height down both sides and joined them in a bar along the top border. Seed 7 still runs further down than asked, which is fine since big edges are wanted."
+	},
+	"midnightFlowerTopArc.9x16": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerTopArc.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlower.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"detail": null,
+		"subject": "Only the top-left corner area is painted, nothing reaches lower than about a third of the way down or further right than about two thirds across: exactly one thick flowering vine reaching in from the top-left corner, sagging down in one loose arc and climbing back up to meet the top border about two thirds of the way across, so it hangs like a swag held at both ends; broad leaves and a few short curling tendrils along it; growing from it at random spots, one big open glowing iris-like bloom hanging from the lowest point of the arc, one much smaller bloom near the left and a few closed glowing buds of different sizes; the vine starts AT the left border and ends AT the top border, cut off only by them, no stump or flat cut anywhere else; no second vine, no vines along the side borders, no loose petals; the whole right third and the whole lower two thirds of the image stay completely empty",
+		"note": "Asked for a small swag in the top-left; seed 42 drew a vine down the left border arcing over to the top-right instead. Kept: it is held at its borders and differs from the other top edge."
+	},
+	"midnightFlowerFrame": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerFrame.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, a few streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"subject": "One thick twisting flowering vine, no taller than a fifth of the image, lying flat against the bottom border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the bottom-left corner and running along the bottom border to about two thirds of the way across, ending in one short curling tendril; with exactly one big open glowing iris-like bloom sitting in the bottom-left corner, cut off by the left border, and one closed glowing bud further along; and one much smaller sprig with one small bloom hanging from the top-right corner, cut off by both borders; one bold solid shape each, a few broad blocky leaves, no thin stems, no specks, no loose petals, no shadow on the ground; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"note": "Redone twice: climbing up the left border, the vine and its bloom always leaned into the middle (13% and 18% covered), so it lies along the bottom border instead. It covers 14%: only the edge of the big corner bloom and the bud reach past the outer fifth, and the 130px preview leaves the icon clear."
+	},
+	"midnightFlowerFrameHang": {
+		"file": "apps/core/public/backgrounds/themes/midnightFlower/midnightFlowerFrameHang.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, a few streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
+		"subject": "One thick flowering vine with a few broad blocky leaves, no taller than a fifth of the image, lying flat against the top border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the top-right corner and running along the top border to about two thirds of the way across, ending in one short curling tendril; with exactly one big glowing iris-like bloom hanging from it right in the top-right corner, cut off by the right border, and two closed glowing buds of different sizes dangling a short way below the vine; and one much smaller curl of vine with one bud in the bottom-left corner, cut off by both borders; one bold solid shape each, no thin stems, no specks, no loose petals; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
 	}
 }

@@ -9,7 +9,8 @@ file name without the extension:
         "aspect": "2:3",
         "seed": 42,
         "description": "...",             # the prompt's "Description:" line
-        "palette": "..."                  # the prompt's colour palette line
+        "palette": "...",                 # the prompt's colour palette line
+        "style": "..."                    # optional: sentence added after the rough-sketch style sentence
     }
     "tentacledBottom.9x16": {
         "file": "apps/core/public/backgrounds/themes/tentacled/tentacledBottom.9x16.png",
@@ -129,8 +130,15 @@ def replace_line(prompt: str, prefix: str, value: str) -> str:
 
 def replace_sentence(prompt: str, old: str, new: str) -> str:
     if prompt.count(old) != 1:
-        sys.exit("The workflow's LOW-detail sentences changed; update LOW_DETAIL in theme_art.py")
+        sys.exit("The workflow's style sentences changed; update LOW_DETAIL or BACKGROUND_STYLE in theme_art.py")
     return prompt.replace(old, new)
+
+
+# The style sentence of armor-background; a background's optional "style" is added after it
+BACKGROUND_STYLE = (
+    "The art style should be rough concept art sketches without much detail: bold, loose dry-brush strokes, "
+    "visible bristle texture, chunky angular brushwork, scattered paint specks."
+)
 
 
 # The colour the workflows paint the subject on, before Recraft cuts it away
@@ -217,6 +225,8 @@ def background_workflow(key: str, entry: dict, seed: int) -> dict:
     prompt = wf["4"]["inputs"]["prompt"]
     prompt = replace_line(prompt, "Description:", entry["description"])
     prompt = replace_line(prompt, "Use following color palette:", entry["palette"])
+    if entry.get("style"):
+        prompt = replace_sentence(prompt, BACKGROUND_STYLE, f"{BACKGROUND_STYLE} {entry['style']}")
     wf["4"]["inputs"].update({"prompt": prompt, "seed": seed, "model.aspect_ratio": entry["aspect"]})
     wf["5"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}"
     return wf
@@ -265,9 +275,11 @@ def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
     return target
 
 
-# How much of a frame's middle (the central three fifths) may be opaque: curl tips
-# reaching in are fine, anything more covers the item icon
-FRAME_CENTRE_LIMIT = 0.1
+# How much of a frame's middle (the central three fifths) may be opaque. Up to
+# FRAME_CENTRE_OK is fine; between it and FRAME_CENTRE_LIMIT the frame needs the
+# user's confirmation; above FRAME_CENTRE_LIMIT it covers the item icon and is redone
+FRAME_CENTRE_OK = 0.15
+FRAME_CENTRE_LIMIT = 0.25
 FRAME_PREVIEW_ICONS = [
     REPO / "apps/core/public/icons/melee/martial/greatsword.jpg",
     REPO / "apps/core/public/icons/melee/martial/warhammer.jpg",
@@ -295,9 +307,11 @@ def check_frame(key: str, target: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     preview.save(path)
 
-    print(f"frame centre covered: {covered:.0%} (limit {FRAME_CENTRE_LIMIT:.0%}); preview at {FRAME_PREVIEW_SIZE}px in {path.relative_to(REPO)}")
+    print(f"frame centre covered: {covered:.0%} (fine up to {FRAME_CENTRE_OK:.0%}, limit {FRAME_CENTRE_LIMIT:.0%}); preview at {FRAME_PREVIEW_SIZE}px in {path.relative_to(REPO)}")
     if covered > FRAME_CENTRE_LIMIT:
         print("WARNING: the frame covers the middle of the icon. Look for an object painted in the middle or a shape reaching too far in, and retry with a new seed.")
+    elif covered > FRAME_CENTRE_OK:
+        print("CONFIRM: the frame reaches into the middle of the icon. Show the preview to the user and ask before keeping it.")
 
 
 # The card the edge sheet imitates: 460px wide like the item card, at the 2:3 of the

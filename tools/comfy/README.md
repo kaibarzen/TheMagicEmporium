@@ -101,7 +101,9 @@ Rock-like subjects (crystals, ice) tend to grow out of a solid mound or band alo
 
 This is what produced the Tentacled set; start new themes from its entries in `theme-art.json`.
 
-**Order.** Generate one background first and review it, then point every edge's `styleReference` at it. The background is the style anchor, so a weak background means weak edges.
+**Order.** Generate one background first, show it with the theme's description and **wait for consent** before generating anything else (see [One Background, Then Consent](../../documentation/Themes.md#one-background-then-consent)). Then point every edge's `styleReference` at it. The background is the style anchor, so a weak background means weak edges.
+
+**Background `style`.** An optional sentence added after the workflow's rough-sketch style sentence, like an edge's `style`. Midnight Flower uses it to keep its glow flat and graphic ("the glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom"), which glowing subjects otherwise drift into. Don't use it to ask for more detail: that pulls the background away from the other themes.
 
 **Background `description`.** One concrete scene seen close up, with the subject pushed to the top and/or bottom and the middle left as "mostly dark open space": the card's modifier text sits there. Tentacled: "A dark abyss seen close up, where a writhing mass of black slime tentacles coils upward from the bottom and wraps around the hilt of a lone sword in the centre, its grip swallowed by the tentacles; the upper half stays mostly dark open space".
 
@@ -171,12 +173,20 @@ An icon frame is a square laid over the item icon on the pull cards, where it is
 
 The workflow already forbids painting any object in the empty middle. Keep that sentence if you edit its prompt: the item icon references make the model fill the middle with an item (two Tentacled runs painted a key and a dagger there).
 
-**Check every result.** `theme_art.py` checks each icon frame after the run. It prints how much of the middle (the central three fifths) is opaque, warns above 10%, and writes a 130px preview over two item icons to `tools/comfy/out/previews/<key>.png`. Accepted frames cover 0–9%; rejected runs covered 14–36%. A result a little over 10% can still be fine when it is only a curl tip or a glow beside the icon: the warning means look closely, not reject. Look at the preview, not at the full-size painting: the frame has to read at card size. Then retry right away with a new seed if it shows one of these:
+**Check every result.** `theme_art.py` checks each icon frame after the run. It prints how much of the middle (the central three fifths) is opaque and writes a 130px preview over two item icons to `tools/comfy/out/previews/<key>.png`. The coverage decides what happens next:
+
+| Covered | What to do |
+| --- | --- |
+| Up to 15% | Fine: keep it if the preview has none of the flaws below |
+| 15–25% | Prints `CONFIRM`: show the preview to the user and ask before keeping it |
+| Over 25% | Prints `WARNING`: it covers the icon, retry with a new seed |
+
+Accepted frames cover 0–14% (`midnightFlowerFrame` covers 14%: only the edge of a corner bloom reaches in). The number alone doesn't decide, though: a frame under 15% is still redone when the coverage is an object or a shape swinging into the middle (the 14% `witchfireFrameFlames` run was a flame swelling over the left third). Look at the preview, not at the full-size painting: the frame has to read at card size. Then retry right away with a new seed if it shows one of these:
 
 | Flaw | Fix |
 | --- | --- |
-| An item or object in the middle (warning above 10%) | New seed; check the workflow's "Do NOT paint an item" sentence is still there |
-| A shape swinging into the middle (warning above 10%) | New seed; add "hugging the borders closely and staying within the outer fifth" |
+| An item or object in the middle | New seed; check the workflow's "Do NOT paint an item" sentence is still there |
+| A shape swinging into the middle | New seed; add "hugging the borders closely and staying within the outer fifth" |
 | Thin strands, small suckers, fine detail in the preview | Missing guard words, or a `styleReference` was set |
 | A shape starting from a flat cut away from the border | New seed; add the "starts AT a border" guard |
 | A mirrored or evenly balanced pair | New seed; make one shape "much smaller" and start it at a different corner |
