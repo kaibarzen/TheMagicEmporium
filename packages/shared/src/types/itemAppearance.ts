@@ -166,6 +166,19 @@ export type RuneStyle = (typeof RUNE_STYLES)[number];
 export const RUNE_STYLES = ["TRIGRAMS", "HANZI"] as const;
 
 /**
+ * How an artifact's six rarity diamonds sit on the divider under its name.
+ * Other rarities always show their diamonds in a row.
+ * - ROW lines them up side by side, like every other rarity
+ * - GRADUATED lines them up, swelling from small at the ends to large in the middle
+ * - ROSETTE turns them outward in a ring around a bright hub
+ * - CLUSTER tiles four into one large diamond, flanked by a smaller one on each side
+ */
+export type PipLayout = (typeof PIP_LAYOUTS)[number];
+
+/** Every PipLayout, for validating pack data */
+export const PIP_LAYOUTS = ["ROW", "GRADUATED", "ROSETTE", "CLUSTER"] as const;
+
+/**
  * How the background art is treated.
  * - LIGHT softens the whole card evenly
  * - PARTIAL stays sharp behind the header and blurs progressively toward the modifiers
@@ -261,6 +274,8 @@ export interface ItemAppearance {
 		haze?: "AUTO" | "NONE" | HazeStyle;
 		/** AUTO turns a ring of TRIGRAMS behind the header art on artifacts. Defaults to AUTO */
 		runes?: "AUTO" | "NONE" | RuneStyle;
+		/** Arrangement of an artifact's rarity diamonds; ignored on other rarities. AUTO uses CLUSTER. Defaults to AUTO */
+		pips?: "AUTO" | PipLayout;
 	};
 	icon?: {
 		/**

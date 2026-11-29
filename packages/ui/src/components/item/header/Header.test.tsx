@@ -4,6 +4,7 @@ import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { metalFromColor, RARITY_METAL } from "../metal/metal";
 import { Header } from "./Header";
+import { arrangeArtifactPips, arrangeRow } from "./pipLayout";
 
 describe("Header", () => {
 	it("shows the rarity label", () => {
@@ -240,5 +241,61 @@ describe("Header", () => {
 
 		// ASSERT
 		expect(view.container.querySelectorAll("p")).toHaveLength(0);
+	});
+
+	it("tiles an artifact's diamonds into a cluster by default", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="The Ashen Vow"
+				rarity={Rarity.Artifact}
+				base={Equipment.Greatsword}
+				currency={0}
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getAllByTestId("rarity-pip")).toHaveLength(6);
+		expect(
+			screen.getByTestId("rarity-pip-divider").getAttribute("height"),
+		).toBe(String(arrangeArtifactPips("CLUSTER").height));
+	});
+
+	it("arranges an artifact's diamonds in the layout it asks for", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="The Ashen Vow"
+				rarity={Rarity.Artifact}
+				base={Equipment.Greatsword}
+				currency={0}
+				pips="ROSETTE"
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getAllByTestId("rarity-pip")).toHaveLength(6);
+		expect(
+			screen.getByTestId("rarity-pip-divider").getAttribute("height"),
+		).toBe(String(arrangeArtifactPips("ROSETTE").height));
+	});
+
+	it("keeps other rarities' diamonds in a row whatever layout is asked for", () => {
+		// ARRANGE & ACT
+		render(
+			<Header
+				name="Dawnbreaker"
+				rarity={Rarity.Legendary}
+				base={Equipment.Greatsword}
+				currency={0}
+				pips="ROSETTE"
+			/>,
+		);
+
+		// ASSERT
+		expect(screen.getAllByTestId("rarity-pip")).toHaveLength(5);
+		expect(
+			screen.getByTestId("rarity-pip-divider").getAttribute("height"),
+		).toBe(String(arrangeRow(5).height));
 	});
 });

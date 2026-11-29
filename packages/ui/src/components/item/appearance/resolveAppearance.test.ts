@@ -49,6 +49,31 @@ describe("resolveAppearance", () => {
 		expect(appearance.effects.cracks).toBeNull();
 	});
 
+	it("tiles artifact diamonds into a CLUSTER on AUTO", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.pips).toBe("CLUSTER");
+	});
+
+	it("keeps the diamond layout the appearance asks for", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.rarity = Rarity.Artifact;
+		item.appearance = { header: { pips: "ROSETTE" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.header.pips).toBe("ROSETTE");
+	});
+
 	it("gives any rarity the haze, runes, border and cracks it asks for", () => {
 		// ARRANGE
 		const item = new AbstractItem();

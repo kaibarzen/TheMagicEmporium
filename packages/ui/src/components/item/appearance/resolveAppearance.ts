@@ -14,6 +14,7 @@ import type {
 	HeaderDeco,
 	Intensity,
 	ItemAppearance,
+	PipLayout,
 	RevealStyle,
 	RuneStyle,
 	SmokeStyle,
@@ -27,6 +28,7 @@ import { CloudVariant } from "../clouds/CloudDecoration";
 import { CornerVariant, DEFAULT_CORNER_VARIANT } from "../corners/CardCorners";
 import { CornerDetail, RARITY_CORNER_DETAIL } from "../corners/cornerDetail";
 import { autoBorder, autoCracks } from "../frame/autoFrame";
+import { DEFAULT_ARTIFACT_PIPS } from "../header/pipLayout";
 import { getFrameUrl } from "../icon/frameUrl";
 import { type Metal, metalFromColor } from "../metal/metal";
 import {
@@ -86,6 +88,8 @@ export interface ResolvedAppearance {
 		haze: HazeStyle | null;
 		/** Ring turning behind the header art, or null for none */
 		runes: RuneStyle | null;
+		/** Arrangement of the rarity diamonds under the name; only artifacts use it */
+		pips: PipLayout;
 	};
 	icon: {
 		/** Square frame laid over the item icon, or null for none */
@@ -375,6 +379,13 @@ const resolveStyle = <Style extends string>(
 	return value;
 };
 
+const resolvePips = (pips: "AUTO" | PipLayout | undefined): PipLayout => {
+	if (pips === undefined || pips === "AUTO") {
+		return DEFAULT_ARTIFACT_PIPS;
+	}
+	return pips;
+};
+
 export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 	const appearance = item.appearance;
 
@@ -400,6 +411,7 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 			deco: resolveDeco(item),
 			haze: resolveStyle(appearance.header?.haze, autoHaze(item.rarity)),
 			runes: resolveStyle(appearance.header?.runes, autoRunes(item.rarity)),
+			pips: resolvePips(appearance.header?.pips),
 		},
 		icon: {
 			frame: resolveFrame(appearance.icon?.frame, backgroundImage),

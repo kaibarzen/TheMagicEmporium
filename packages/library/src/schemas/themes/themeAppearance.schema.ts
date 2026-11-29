@@ -11,6 +11,7 @@ import {
 	HEADER_DECOS,
 	INTENSITIES,
 	type ItemAppearance,
+	PIP_LAYOUTS,
 	REVEAL_STYLES,
 	RUNE_STYLES,
 	SMOKE_STYLES,
@@ -166,6 +167,10 @@ export const themeAppearanceSchema = section(
 				"NONE",
 				...RUNE_STYLES,
 			]),
+			pips: pool(
+				"Arrangement of an artifact's rarity diamonds under its name; other rarities keep a row",
+				["AUTO", ...PIP_LAYOUTS],
+			),
 		}),
 		icon: section("Art on the item's icon", {
 			frame: pool(

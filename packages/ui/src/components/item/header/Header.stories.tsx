@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
+import { PIP_LAYOUTS } from "@tme/shared/src/types/itemAppearance";
 import { veilpiercerFixture } from "../../../fixtures/items/veilpiercerFixture";
 import { Header, type HeaderProps } from "./Header";
 
@@ -15,6 +16,9 @@ const meta = {
 			values: [{ name: "dark", value: "#040510" }],
 		},
 	},
+	argTypes: {
+		pips: { control: "select", options: PIP_LAYOUTS },
+	},
 	render: (props: HeaderProps) => (
 		<div style={{ background: "#040510", width: "460px", padding: "28px" }}>
 			<Header
@@ -24,6 +28,7 @@ const meta = {
 				currency={props.currency}
 				description={props.description}
 				lore={props.lore}
+				pips={props.pips}
 			/>
 		</div>
 	),
@@ -89,6 +94,39 @@ export const Legendary: Story = {
 		rarity: Rarity.Legendary,
 		base: Equipment.Greatsword,
 		currency: 50000,
+	},
+};
+
+/** An artifact: six diamonds, tiled into a cluster unless the appearance picks another layout. */
+export const Artifact: Story = {
+	args: {
+		name: "The Ashen Vow",
+		rarity: Rarity.Artifact,
+		base: Equipment.Greatsword,
+		currency: 250000,
+		pips: "CLUSTER",
+	},
+};
+
+/** An artifact whose diamonds swell toward the middle. */
+export const ArtifactGraduated: Story = {
+	args: {
+		name: "The Ashen Vow",
+		rarity: Rarity.Artifact,
+		base: Equipment.Greatsword,
+		currency: 250000,
+		pips: "GRADUATED",
+	},
+};
+
+/** An artifact whose diamonds turn outward in a ring. */
+export const ArtifactRosette: Story = {
+	args: {
+		name: "The Ashen Vow",
+		rarity: Rarity.Artifact,
+		base: Equipment.Greatsword,
+		currency: 250000,
+		pips: "ROSETTE",
 	},
 };
 

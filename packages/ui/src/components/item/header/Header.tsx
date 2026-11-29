@@ -2,6 +2,7 @@ import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.deta
 import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_LABEL, rarityRank } from "@tme/library/src/item/rarity";
+import type { PipLayout } from "@tme/shared/src/types/itemAppearance";
 import { type CSSProperties, type ReactElement, useMemo } from "react";
 import { joinClasses } from "../../../utils/joinClasses";
 import {
@@ -13,6 +14,13 @@ import {
 import { METAL } from "../metal/metal";
 import depth from "../tilt/depth.module.css";
 import styles from "./Header.module.css";
+import {
+	arrangeArtifactPips,
+	arrangeRow,
+	DEFAULT_ARTIFACT_PIPS,
+	type PipArrangement,
+} from "./pipLayout";
+import { RarityDivider } from "./RarityDivider";
 
 export interface HeaderProps {
 	name: string;
@@ -25,6 +33,8 @@ export interface HeaderProps {
 	lore?: string | null;
 	/** Overrides the rarity's accent and metal */
 	colors?: CardColors;
+	/** Arrangement of an artifact's diamonds; other rarities always show a row. Defaults to CLUSTER */
+	pips?: PipLayout;
 }
 
 /** How strongly the halo glows behind the header, in percent; null means no halo. */
@@ -37,7 +47,7 @@ const RARITY_HALO: Record<Rarity, number | null> = {
 	[Rarity.Artifact]: 22,
 };
 
-/** How many diamonds sit in the centre of the divider. */
+/** How many diamonds sit in the centre of the divider. Artifacts always have six. */
 const RARITY_RANK: Record<Rarity, number> = {
 	[Rarity.Common]: 1,
 	[Rarity.Uncommon]: 2,
@@ -57,6 +67,14 @@ const RARITY_NAME_CLASS: Record<Rarity, string | null> = {
 	[Rarity.Artifact]: `${styles.nameGilded} ${styles.nameShimmer}`,
 };
 
+/** Where the divider's diamonds sit: in a row, unless an artifact asks for another layout */
+const arrangePips = (rarity: Rarity, layout: PipLayout): PipArrangement => {
+	if (rarity === Rarity.Artifact) {
+		return arrangeArtifactPips(layout);
+	}
+	return arrangeRow(RARITY_RANK[rarity]);
+};
+
 const formatCurrency = (gp: number): string =>
 	`${gp.toLocaleString("en-US")} gp`;
 
@@ -74,84 +92,6 @@ const Diamond = (props: DiamondProps): ReactElement => {
 			viewBox="0 0 6 6"
 		>
 			<path d="M3 0 L6 3 L3 6 L0 3 Z" style={{ fill: props.fill }} />
-		</svg>
-	);
-};
-
-const DIVIDER_WIDTH = 180;
-const DIVIDER_CENTER = DIVIDER_WIDTH / 2;
-/** Half-width of one outlined diamond. */
-const PIP_RADIUS = 6;
-/** Space between neighbouring diamonds, and between the outer diamonds and the side ornaments. */
-const PIP_GAP = 8;
-/** Distance between the centres of neighbouring diamonds. */
-const PIP_STEP = PIP_RADIUS * 2 + PIP_GAP;
-
-interface DividerProps {
-	count: number;
-	fill: string;
-}
-
-/** Ornamental divider whose centre holds `count` outlined, rarity-filled diamonds. */
-const Divider = (props: DividerProps): ReactElement => {
-	const halfGroup = PIP_RADIUS + ((props.count - 1) * PIP_STEP) / 2;
-	const leftEdge = DIVIDER_CENTER - halfGroup;
-	const rightEdge = DIVIDER_CENTER + halfGroup;
-	const firstCenter = leftEdge + PIP_RADIUS;
-
-	return (
-		<svg
-			aria-hidden="true"
-			width={DIVIDER_WIDTH}
-			height="14"
-			viewBox={`0 0 ${DIVIDER_WIDTH} 14`}
-		>
-			<path
-				d={`M6 7 H${leftEdge - PIP_GAP * 2}`}
-				style={{ stroke: METAL.lo }}
-				strokeWidth="1"
-			/>
-			<path
-				d={`M${rightEdge + PIP_GAP * 2} 7 H${DIVIDER_WIDTH - 6}`}
-				style={{ stroke: METAL.lo }}
-				strokeWidth="1"
-			/>
-			<circle cx="3" cy="7" r="1.3" style={{ fill: METAL.lo }} />
-			<circle
-				cx={DIVIDER_WIDTH - 3}
-				cy="7"
-				r="1.3"
-				style={{ fill: METAL.lo }}
-			/>
-			<circle
-				cx={leftEdge - PIP_GAP}
-				cy="7"
-				r="1.3"
-				style={{ fill: METAL.text }}
-			/>
-			<circle
-				cx={rightEdge + PIP_GAP}
-				cy="7"
-				r="1.3"
-				style={{ fill: METAL.text }}
-			/>
-			{Array.from({ length: props.count }, (_, index: number): ReactElement => {
-				const cx = firstCenter + index * PIP_STEP;
-				return (
-					<g key={index} data-testid="rarity-pip">
-						<path
-							d={`M${cx} 1 L${cx + 6} 7 L${cx} 13 L${cx - 6} 7 Z`}
-							fill="none"
-							style={{ stroke: METAL.text }}
-							strokeWidth="1"
-						/>
-						<path
-							d={`M${cx} 4.5 L${cx + 2.5} 7 L${cx} 9.5 L${cx - 2.5} 7 Z`}
-							style={{ fill: props.fill }}
-						/>
-					</g>
-				);
-			})}
 		</svg>
 	);
 };
@@ -204,7 +144,13 @@ export const Header = (props: HeaderProps): ReactElement => {
 				</div>
 			</div>
 
-			<Divider count={RARITY_RANK[props.rarity]} fill={color} />
+			<RarityDivider
+				arrangement={arrangePips(
+					props.rarity,
+					props.pips ?? DEFAULT_ARTIFACT_PIPS,
+				)}
+				fill={color}
+			/>
 
 			{props.description && (
 				<p className={styles.description}>{props.description}</p>
