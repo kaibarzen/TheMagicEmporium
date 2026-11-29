@@ -66,27 +66,29 @@ const buildVisibilityDetails = (
 };
 
 const buildEquipmentDetails = (process: PullProcess): ParameterDetails => {
+	const title = "Included";
 	if (process.equipmentWhitelist.isUnrestricted()) {
-		return noDetails;
+		return {
+			kind: ParameterDetailKind.Text,
+			title,
+			text: "Every type of equipment.",
+		};
 	}
 	const allowed = new Set(process.equipmentWhitelist.getValue());
+	if (allowed.size === 0) {
+		return {
+			kind: ParameterDetailKind.Text,
+			title,
+			text: "Nothing, so you can't draw.",
+		};
+	}
 	return {
 		kind: ParameterDetailKind.List,
+		title,
 		entries: Object.values(Equipment)
 			.filter((equipment) => allowed.has(equipment))
 			.map((equipment) => equipmentDetails[equipment].title),
 	};
-};
-
-const describeEquipment = (process: PullProcess): string => {
-	const base = "Which kinds of equipment can be drawn.";
-	if (process.equipmentWhitelist.isUnrestricted()) {
-		return `${base} Every type is currently included.`;
-	}
-	if (process.equipmentWhitelist.getValue().length === 0) {
-		return `${base} Nothing is included, so you can't draw.`;
-	}
-	return `${base} Currently included:`;
 };
 
 /**
@@ -132,9 +134,12 @@ export const buildParameterRows = (
 			value: formatLuck(process.rarityLuck.getValue()),
 			glyph: Glyph.Star,
 			locked: process.rarityLuck.isLocked(),
-			description:
-				"Shifts the odds toward rarer items. Negative luck favours common ones.",
-			details: noDetails,
+			description: "Makes rarer items more likely.",
+			details: {
+				kind: ParameterDetailKind.Text,
+				title: "How it works",
+				text: "Each item's rarity is rolled once, plus once more for every full point of luck, the rarest result is kept.",
+			},
 		},
 		{
 			id: "modifierLuck",
@@ -142,9 +147,12 @@ export const buildParameterRows = (
 			value: formatLuck(process.floatLuck.getValue()),
 			glyph: Glyph.Sparkle,
 			locked: process.floatLuck.isLocked(),
-			description:
-				"Pushes the modifiers on each item toward stronger rolls. Negative luck weakens them.",
-			details: noDetails,
+			description: "Makes the modifiers on each item stronger.",
+			details: {
+				kind: ParameterDetailKind.Text,
+				title: "How it works",
+				text: "Each modifier's strength is rolled once, plus once more for every full point of luck, the strongest result is kept.",
+			},
 		},
 		{
 			id: "equipment",
@@ -152,7 +160,7 @@ export const buildParameterRows = (
 			value: formatEquipment(process),
 			glyph: Glyph.Sword,
 			locked: process.equipmentWhitelist.isLocked(),
-			description: describeEquipment(process),
+			description: "Which kinds of equipment can be drawn.",
 			details: buildEquipmentDetails(process),
 		},
 	];

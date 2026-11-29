@@ -55,9 +55,10 @@ describe("ParameterTooltip", () => {
 				id="tooltip"
 				label="Equipment"
 				value="2 types"
-				description="Which kinds of equipment can be drawn. Currently included:"
+				description="Which kinds of equipment can be drawn."
 				details={{
 					kind: ParameterDetailKind.List,
+					title: "Included",
 					entries: ["Ring", "Amulet"],
 				}}
 				locked={false}

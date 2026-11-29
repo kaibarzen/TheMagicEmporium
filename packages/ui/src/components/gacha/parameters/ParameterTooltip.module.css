@@ -163,6 +163,30 @@
 	transform: rotate(45deg);
 }
 
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding-top: 8px;
+	border-top: 1px solid rgba(212, 166, 74, 0.2);
+}
+
+.sectionTitle {
+	font-family: "Cinzel", serif;
+	font-size: 9px;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: rgba(212, 166, 74, 0.85);
+}
+
+.sectionText {
+	margin: 0;
+	font-family: "Cormorant Garamond", serif;
+	font-size: 14px;
+	line-height: 1.35;
+	color: #efe2c2;
+}
+
 .locked {
 	display: flex;
 	align-items: center;

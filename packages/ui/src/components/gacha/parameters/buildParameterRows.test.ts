@@ -194,11 +194,12 @@ describe("buildParameterRows", () => {
 		// ASSERT
 		expect(equipment.details).toEqual({
 			kind: ParameterDetailKind.List,
+			title: "Included",
 			entries: ["Amulet", "Light Hammer"],
 		});
 	});
 
-	it("does not list equipment while every type is included", () => {
+	it("states that every equipment type is included while unrestricted", () => {
 		// ARRANGE
 		const process = new PullProcess();
 
@@ -206,7 +207,27 @@ describe("buildParameterRows", () => {
 		const equipment = findRow(process, "equipment");
 
 		// ASSERT
-		expect(equipment.details).toEqual({ kind: ParameterDetailKind.None });
-		expect(equipment.description).toContain("Every type is currently included");
+		expect(equipment.details).toEqual({
+			kind: ParameterDetailKind.Text,
+			title: "Included",
+			text: "Every type of equipment.",
+		});
+	});
+
+	it("explains how luck works without a worked example", () => {
+		// ARRANGE
+		const process = new PullProcess();
+		process.applyOperation({
+			field: Field.RarityLuck,
+			op: NumberOperation.Set,
+			value: 2,
+		});
+
+		// ACT
+		const rarityLuck = findRow(process, "rarityLuck");
+
+		// ASSERT
+		expect(rarityLuck.description).toBe("Makes rarer items more likely.");
+		expect(rarityLuck.details.kind).toBe(ParameterDetailKind.Text);
 	});
 });

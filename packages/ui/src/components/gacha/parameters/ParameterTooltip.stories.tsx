@@ -20,9 +20,12 @@ const meta = {
 		id: "parameter-tooltip-story",
 		label: "Rarity Luck",
 		value: "+1",
-		description:
-			"Shifts the odds toward rarer items. Negative luck favours common ones.",
-		details: { kind: ParameterDetailKind.None },
+		description: "Makes rarer items more likely.",
+		details: {
+			kind: ParameterDetailKind.Text,
+			title: "How it works",
+			text: "Each item's rarity is rolled once, plus once more for every full point of luck, and the rarest result is kept.",
+		},
 		locked: false,
 	},
 	render: (args) => (
@@ -75,9 +78,10 @@ export const EquipmentRestricted: Story = {
 	args: {
 		label: "Equipment",
 		value: "9 types",
-		description: "Which kinds of equipment can be drawn. Currently included:",
+		description: "Which kinds of equipment can be drawn.",
 		details: {
 			kind: ParameterDetailKind.List,
+			title: "Included",
 			entries: [
 				"Club",
 				"Greatclub",
@@ -89,6 +93,20 @@ export const EquipmentRestricted: Story = {
 				"Maul",
 				"Warhammer",
 			],
+		},
+		locked: false,
+	},
+};
+
+export const EquipmentUnrestricted: Story = {
+	args: {
+		label: "Equipment",
+		value: "All",
+		description: "Which kinds of equipment can be drawn.",
+		details: {
+			kind: ParameterDetailKind.Text,
+			title: "Included",
+			text: "Every type of equipment.",
 		},
 		locked: false,
 	},

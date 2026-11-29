@@ -50,13 +50,23 @@ const renderDetails = (details: ParameterDetails): JSX.Element | null => {
 			);
 		case ParameterDetailKind.List:
 			return (
-				<ul className={styles.list}>
-					{details.entries.map((entry) => (
-						<li key={entry} className={styles.listEntry}>
-							{entry}
-						</li>
-					))}
-				</ul>
+				<div className={styles.section}>
+					<span className={styles.sectionTitle}>{details.title}</span>
+					<ul className={styles.list}>
+						{details.entries.map((entry) => (
+							<li key={entry} className={styles.listEntry}>
+								{entry}
+							</li>
+						))}
+					</ul>
+				</div>
+			);
+		case ParameterDetailKind.Text:
+			return (
+				<div className={styles.section}>
+					<span className={styles.sectionTitle}>{details.title}</span>
+					<p className={styles.sectionText}>{details.text}</p>
+				</div>
 			);
 	}
 };
