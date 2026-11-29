@@ -716,5 +716,96 @@
 		"file": "apps/core/public/backgrounds/themes/forestFloor/forestFloorFrameFern.png",
 		"palette": "soft bright yellow-green and deep moss green moss, warm chestnut-brown bark, red toadstool caps with a few big white spots, streaky pale golden-green highlights, deep teal-green shadows",
 		"subject": "One very thick, broad fern frond with a few big blocky leaflets and no thin stems, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, hanging down from the top-right corner along the right border to about two thirds of the way down, its tip curled into one big simple curl; and one much smaller mossy clump with one red toadstool with white spots in the bottom-left corner, cut off by the borders; no specks, no loose leaves; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
+	},
+	"popsicle": {
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicle.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A single colossal ice pop seen close up on a dark, calm summer night, so huge that it fills the whole lower half of the image: it leans in diagonally from the bottom-right corner, its thick wooden stick cut off by the bottom border, its icy body split into only three very broad slanted pastel stripes, each one a big wide block of colour covering about a third of the ice pop: milky white, pale sky blue and soft baby pink, one corner bitten off, slow thick drips of melted syrup running down its side; a thin cold mist curls around it; only this one ice pop, no others; the upper half of the image stays mostly dark open space in deep dusky blue-grey",
+		"palette": "soft pastel colours: mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows and background"
+	},
+	"popsicleMelt": {
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleMelt.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "One colossal ice pop seen close up on a dark, calm summer night, so huge that it spans the whole width of the image: it lies on its side across the bottom, cut off by the left border, its wooden stick pointing up to the right and cut off by the right border; its icy body split into only three very broad pastel stripes, each one a big wide block of colour: pale sky blue, milky white and soft baby pink; it is half-melted, its lower side sinking into a soft shallow puddle of pastel melted syrup along the bottom border, a thin cold mist curls over it; only this one ice pop, no others; the upper two thirds of the image stay mostly dark open space in deep dusky blue-grey. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
+		"palette": "soft pastel colours: mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows and background"
+	},
+	"popsicleTop.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/popsicle/popsicle.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"detail": null,
+		"subject": "Exactly one colossal ice pop and no others, about half as wide as the image, hanging down from the top border at a slant to the right, its wooden stick cut off by the top border on the left, its icy body split into only three very broad pastel stripes, each one a big wide block of colour: soft baby pink, milky white and pale sky blue, its rounded end about halfway down with one big bite taken out of it; two thick drips of melted syrup of different lengths hang from it in heavy strands that stay attached, no loose drops; the stick starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else; the whole lower half of the image stays completely empty; no puddle, no ice cubes",
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleTop.9x16.png"
+	},
+	"popsicleTopSwirl.9x16": {
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/popsicle/popsicle.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"detail": null,
+		"subject": "Exactly one colossal ice pop and no others, so big that it is cut off by both the top border and the right border, reaching in diagonally from the top-right corner and pointing down to the left, its rounded tip ending about a third of the way down; its icy body split into only three very broad pastel stripes, each one a big wide block of colour: pale sky blue, soft baby pink and milky white, with a crust of frost; one fat drip of melted syrup hangs from its tip in a heavy strand that stays attached, no loose drops; no stick visible; the ice pop starts AT the top and right borders and is cut off only by them, no stump or flat cut anywhere else; the whole lower two thirds of the image stays completely empty; no puddle, no ice cubes",
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleTopSwirl.9x16.png"
+	},
+	"popsicleBottom.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/popsicle/popsicle.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"detail": null,
+		"subject": "Exactly one colossal ice pop and no others, about half as wide as the image, standing up from the bottom border and leaning to the right, its wooden stick cut off by the bottom border on the left, its rounded top reaching only about two fifths of the way up; the whole upper half of the image stays completely empty; its icy body split into only three very broad pastel stripes, each one a big wide block of colour: milky white, pale sky blue and soft baby pink, one big bite taken out of its top corner; thick drips of melted syrup run down its sides onto the stick and stay attached, no loose drops; no ground, no puddle, no wide band along the border, no ice cubes",
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleBottom.9x16.png"
+	},
+	"popsicleBottomBitten.9x16": {
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/popsicle/popsicle.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"detail": null,
+		"subject": "Exactly one colossal ice pop and no others, tipped over at a steep slant, its wooden stick cut off by the bottom border near the right, its broad icy body rising to the left to only about a third of the way up and cut off by the left border; the whole upper half of the image stays completely empty; split into only three very broad pastel stripes, each one a big wide block of colour: pale sky blue, milky white and light lavender, with a crust of frost and two big bites taken out of its top edge; one thick drip of melted syrup runs down onto the stick and stays attached, no loose drops; no ground, no puddle, no wide band along the border, no ice cubes",
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleBottomBitten.9x16.png"
+	},
+	"popsicleFrame": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleFrame.png",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"subject": "One very thick ice pop, no wider than a fifth of the image, hugging the borders closely and staying within the outer fifth of the image, lying along the bottom border from the bottom-right corner to about two thirds of the way across, its wooden stick cut off by the bottom-right corner, its body in only three very broad pastel stripes of milky white, pale sky blue and soft baby pink, ending in one big rounded end with one bite taken out of it; and one much smaller blob of melted pale-blue syrup in the top-left corner, cut off by the borders; only one ice pop; no specks, no loose drops; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"note": "Redone: on the default white backdrop, Recraft cut away the ice pop's milky-white stripe along with the background, so it is painted on green and keyed out locally.",
+		"backdrop": "green"
+	},
+	"popsicleFrameDrip": {
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 7,
+		"detail": null,
+		"file": "apps/core/public/backgrounds/themes/popsicle/popsicleFrameDrip.png",
+		"palette": "mostly milky white and pale sky-blue ice, with smaller bands of soft baby pink, light lavender and a hint of pale mint, a pale honey-brown wooden stick, streaky frosty white highlights, deep dusky blue-grey shadows",
+		"subject": "One slim ice pop, no wider than a sixth of the image and turned so its narrow side faces the viewer, hugging the borders closely and staying within the outer fifth of the image, hanging down from the top-right corner along the right border to about two thirds of the way down, its wooden stick cut off by the top border, its body in only three very broad pastel stripes of pale sky blue, milky white and soft baby pink, ending in one big rounded end with one fat drip of syrup that stays attached; and one much smaller rounded tip of a soft pink and lavender ice pop poking in from the bottom-left corner, cut off by the borders; no specks, no loose drops; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"note": "Redone: seed 42 drew a wide ice pop that covered the right third of the icon."
 	}
 }

@@ -23,7 +23,8 @@ file name without the extension:
         "detail": null,                   # MODERATE-detail sentence, or null for the LOW-detail base prompt
         "styleReference": "apps/...",     # optional: paint in the brushwork of this image, usually the theme's background
         "style": "...",                   # optional: sentence added after the LOW-detail style block
-        "crop": {"height": 1236}          # optional: keep only the top N pixels of the result
+        "crop": {"height": 1236},         # optional: keep only the top N pixels of the result
+        "backdrop": "green"               # optional: paint on green and key it out locally instead of Recraft
     }
 
     "tentacledFrame": {
@@ -64,6 +65,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
 
 REPO = Path(__file__).resolve().parents[3]
@@ -124,8 +126,47 @@ def replace_sentence(prompt: str, old: str, new: str) -> str:
     return prompt.replace(old, new)
 
 
+# The colour the workflows paint the subject on, before Recraft cuts it away
+WHITE_BACKDROP = "plain, solid pure white"
+# A subject that is largely white is painted on green instead and keyed out locally:
+# Recraft cuts its white parts away with the white backdrop, and it can't find the
+# subject on a green one (it returned an empty image for a frame)
+GREEN_BACKDROP = "plain, solid saturated chroma-key green"
+# Distance from the backdrop colour (0-441) where a pixel starts to show and becomes opaque
+KEY_SOFT_EDGE = (30.0, 80.0)
+
+
+def replace_backdrop(prompt: str, backdrop: str) -> str:
+    if backdrop != "green":
+        sys.exit(f"Unknown backdrop {backdrop!r}; the only one is \"green\"")
+    if prompt.count(WHITE_BACKDROP) != 1:
+        sys.exit("The workflow's Background line changed; update WHITE_BACKDROP in theme_art.py")
+    return prompt.replace(WHITE_BACKDROP, GREEN_BACKDROP)
+
+
+def key_out_green(painted: bytes) -> bytes:
+    """Cuts a subject out of the flat green it was painted on, softening its edge and removing the green spill."""
+    rgb = np.asarray(Image.open(io.BytesIO(painted)).convert("RGB")).astype(np.float32)
+    pixels = rgb.reshape(-1, 3)
+    # The backdrop is the most common colour: quantise, pick the biggest bucket, average it
+    buckets = (pixels // 16).astype(np.int32)
+    codes = buckets[:, 0] * 256 + buckets[:, 1] * 16 + buckets[:, 2]
+    backdrop = pixels[codes == np.bincount(codes).argmax()].mean(axis=0)
+    if backdrop[1] < backdrop[0] + 60 or backdrop[1] < backdrop[2] + 60:
+        sys.exit(f"The painting's backdrop is not green (found RGB {backdrop.round()}); retry with a new seed")
+
+    lo, hi = KEY_SOFT_EDGE
+    alpha = np.clip((np.linalg.norm(rgb - backdrop, axis=2) - lo) / (hi - lo), 0, 1)
+    red, green, blue = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    green = np.minimum(green, np.maximum(red, blue))
+    rgba = np.dstack([red, green, blue, alpha * 255]).round().astype(np.uint8)
+    out = io.BytesIO()
+    Image.fromarray(rgba, "RGBA").save(out, format="PNG")
+    return out.getvalue()
+
+
 def edge_workflow(key: str, entry: dict, seed: int) -> dict:
-    """A background-edge or icon-frame run; both paint a subject on white and cut it out."""
+    """A background-edge or icon-frame run; both paint a subject on a flat backdrop (white by default) and cut it out."""
     wf = json.loads((COMFY_DIR / f"workflows/{entry['workflow']}.api.json").read_text())
     if entry.get("styleReference"):
         refs = {"1": REPO / entry["styleReference"], "2": ROUGH_BRUSH}
@@ -141,6 +182,8 @@ def edge_workflow(key: str, entry: dict, seed: int) -> dict:
         prompt = replace_line(prompt, "Edge:", entry["edge"])
     prompt = replace_line(prompt, "Subject:", entry["subject"])
     prompt = replace_line(prompt, "Use following color palette:", entry["palette"])
+    if entry.get("backdrop"):
+        prompt = replace_backdrop(prompt, entry["backdrop"])
     detail = LOW_DETAIL if entry.get("detail") is None else MODERATE_DETAIL.format(detail=entry["detail"])
     if entry.get("style"):
         detail = f"{detail} {entry['style']}"
@@ -153,7 +196,11 @@ def edge_workflow(key: str, entry: dict, seed: int) -> dict:
         "model.resolution": entry["resolution"],
     })
     wf["5"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}"
-    wf["7"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}_cutout"
+    if entry.get("backdrop"):
+        # Keyed out locally, so the Recraft cutout and its SaveImage would only spend credits
+        del wf["6"], wf["7"]
+    else:
+        wf["7"]["inputs"]["filename_prefix"] = f"tme/theme-art/{key}_cutout"
     return wf
 
 
@@ -249,6 +296,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("key", help="entry in theme-art.json, e.g. tentacledBottom.9x16")
     parser.add_argument("--seed", type=int, help="override the seed from theme-art.json")
+    parser.add_argument("--rekey", action="store_true", help="cut the saved raw painting out again, without a new run (green backdrop only)")
     args = parser.parse_args()
 
     entries = json.loads(PROMPTS.read_text())
@@ -257,10 +305,15 @@ def main() -> None:
         sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
     seed = args.seed or entry["seed"]
 
-    if entry["workflow"] in ("background-edge", "icon-frame"):
+    if args.rekey:
+        if not entry.get("backdrop"):
+            sys.exit("--rekey only works for entries with a backdrop; Recraft cutouts need a new run")
+        painted = (OUT / "theme-art" / f"{args.key}.png").read_bytes()
+        final = key_out_green(painted)
+    elif entry["workflow"] in ("background-edge", "icon-frame"):
         outputs = run(edge_workflow(args.key, entry, seed), args.key)
         painted = read_output(outputs["5"][0])
-        final = read_output(outputs["7"][0])
+        final = key_out_green(painted) if entry.get("backdrop") else read_output(outputs["7"][0])
     elif entry["workflow"] == "armor-background":
         outputs = run(background_workflow(args.key, entry, seed), args.key)
         painted = read_output(outputs["5"][0])

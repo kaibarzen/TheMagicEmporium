@@ -1803,6 +1803,216 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.POPSICLE_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Frosted {base}",
+				"{rarity} Sugar-Cold {base}",
+				"{rarity} Pastel {base}",
+				"{rarity} Sticky {base}",
+				"{rarity} Ice-Pop {base}",
+				"{rarity} Rime-Kissed {base}",
+				"{rarity} {adjective} {base} of Summer Nights",
+				"{rarity} {adjective} {base} of Melting Sweets"
+			],
+			"description": [
+				"A thin crust of pastel frost covers one side of it. It never melts, not even held over a fire.",
+				"It is always cold to the touch, cold enough to chill a drink by dipping it in.",
+				"It smells faintly of vanilla and blue raspberry, and wasps follow it all summer.",
+				"A single drop of pale pink syrup beads on it every afternoon. Wiped off, it is back by evening.",
+				"Fingers stick to it lightly, as if it had just been dropped into a puddle of melted sugar.",
+				"It was found frozen into a block of striped pastel ice. Flakes of that ice still cling to it.",
+				"It tastes of a different flavour every day, and all of them are sweet.",
+				"It spent a whole summer in the ice cellar of a sweet shop. It still keeps cold the way the cellar did.",
+				"Frost feathers across it in soft white and pale blue whenever the night turns warm.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/popsicle/popsicleFrame.png",
+						"{backgroundPath}/themes/popsicle/popsicleFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/popsicle/popsicle.jpg",
+						"{backgroundPath}/themes/popsicle/popsicleMelt.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTopSwirl.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottomBitten.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.POPSICLE_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Frosted {base}",
+				"{rarity} Ice-Pop {base}",
+				"{rarity} Pastel-Striped {base}",
+				"{rarity} Never-Melting {base}",
+				"{rarity} Syrup-Glazed {base}",
+				"{rarity} Brain-Freeze {base}",
+				"{rarity} {adjective} {base} of Summer Nights",
+				"{rarity} {adjective} {base} of the Endless Ice Pop",
+				"{rarity} {adjective} {base} of Sweet Frost"
+			],
+			"description": [
+				"Broad stripes of pastel ice grow over it, white, sky blue and soft pink, and they refuse to melt.",
+				"It drips slowly and constantly, leaving a trail of pale syrup that dries to sugar.",
+				"Its owner never feels the summer heat and wakes with frost on their lashes and a taste of vanilla.",
+				"Staring at it too long brings on a sudden, sharp brain freeze.",
+				"It was carved from the heart of a giant ice pop that never melted. The cold has not left it since.",
+				"Bees circle it all day long, but none of them can bear the cold long enough to land.",
+				"Water poured over it freezes into thin pastel shards that taste of strawberry.",
+				"A flat wooden stick juts out of the ice that crusts it. No one has managed to pull it free.",
+				"It was left on a windowsill on the hottest night of a summer and came back colder than before.",
+				"In the dark, its ice glows faintly in pastel bands, like a night-light in a child's room."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/popsicle/popsicleFrame.png",
+						"{backgroundPath}/themes/popsicle/popsicleFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/popsicle/popsicle.jpg",
+						"{backgroundPath}/themes/popsicle/popsicleMelt.jpg",
+						null
+					],
+					"blur": ["PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTopSwirl.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottomBitten.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.POPSICLE_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Never-Melting {base}",
+				"{rarity} Brain-Freeze {base}",
+				"{rarity} Colossal Ice-Pop {base}",
+				"{rarity} Melt-Drenched {base}",
+				"{rarity} Pastel-Frozen {base}",
+				"{rarity} Sugar-Glacier {base}",
+				"{rarity} {adjective} {base} of the Last Summer Night",
+				"{rarity} {adjective} {base} of a Thousand Flavours",
+				"{rarity} {adjective} {base} of Everlasting Frost"
+			],
+			"description": [
+				"It is more ice pop than item now: broad pastel stripes of ice, a wooden stick and a slow, endless drip.",
+				"Wherever it rests, a pool of pastel melt spreads around it and freezes into a sweet, sticky rink by morning.",
+				"The air around it is a cool summer night, whatever the weather: crickets, a light breeze and the smell of sugar.",
+				"Its owner's breath fogs pale blue, and their footprints leave a thin glaze of sugar-frost.",
+				"It was the last ice pop of a summer that never ended. That summer still clings to it, warm air and cold sweetness.",
+				"It melts and melts and never gets any smaller. The drips taste of every flavour at once.",
+				"Fresh bite marks appear in its ice every morning, though no one is ever caught biting it.",
+				"It was frozen in the deep cellar of a sweet shop that only ever sold one colossal ice pop. This is what is left of it.",
+				"Snowflakes in soft pastel colours drift down around it on warm nights and melt into syrup on the ground."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/popsicle/popsicleFrame.png",
+						"{backgroundPath}/themes/popsicle/popsicleFrameDrip.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/popsicle/popsicle.jpg",
+						"{backgroundPath}/themes/popsicle/popsicleMelt.jpg"
+					],
+					"blur": ["WOBBLE", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/popsicle/popsicleTopSwirl.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/popsicle/popsicleBottomBitten.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["WISPS"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["HOLO", null],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

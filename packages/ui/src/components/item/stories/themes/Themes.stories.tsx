@@ -408,3 +408,36 @@ export const ForestFloorLoud: Story = {
 		),
 	},
 };
+
+/** Popsicle, quiet (common): always a new name; a giant pastel ice pop hanging from the top or standing at the bottom, and the ice pop art, are each only a chance. */
+export const PopsicleQuiet: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.POPSICLE_QUIET",
+			Rarity.Common,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Popsicle, moderate (rare): always a giant ice pop at the top or bottom; good chances for the ice pop art, white cold mist and mild sparkles. */
+export const PopsicleModerate: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.POPSICLE_MODERATE",
+			Rarity.Rare,
+			Equipment.Greatsword,
+		),
+	},
+};
+
+/** Popsicle, loud (legendary): everything at once: melting (wobbling) or parallax ice pop art, an edge, colour-shifting wisps, cold mist, a holo foil, sparkles and a strong tilt. */
+export const PopsicleLoud: Story = {
+	args: {
+		item: themedItemFixture(
+			"TME.POPSICLE_LOUD",
+			Rarity.Legendary,
+			Equipment.Greatsword,
+		),
+	},
+};
