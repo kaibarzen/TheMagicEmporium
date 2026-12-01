@@ -15,7 +15,7 @@ const CARD_COUNT = 2;
 export const DOCS_ZOOM = 0.85;
 
 export interface ThemeLineupProps {
-	/** Identifier of a shipped theme, such as "TME.INFERNAL_LOUD" */
+	/** Identifier of a shipped theme, such as "TME.WITCHFIRE_LOUD" */
 	identifier: string;
 	/** Rarity of every card; must be one the theme rolls on */
 	rarity: Rarity;

@@ -12,17 +12,17 @@ Themes live in pack files under `themes`, next to `modifiers` and `templates`. T
 
 ```json
 {
-	"identifier": "TME.INFERNAL_MODERATE",
+	"identifier": "TME.WITCHFIRE_MODERATE",
 	"application": {
 		"weight": 1024,
 		"rarities": ["rare", "veryRare"],
 		"whitelistedBy": [],
 		"blacklistedBy": []
 	},
-	"name": ["{rarity} Infernal {base}", "{rarity} {adjective} {base} of Cinders"],
-	"description": ["Warm to the touch.", "Smells faintly of smoke.", null],
+	"name": ["{rarity} Witchfire {base}", "{rarity} {adjective} {base} of the Pyre"],
+	"description": ["It hums a low chant in a voice like crackling wood.", "Embers smoulder deep inside it and never quite go out."],
 	"appearance": {
-		"background": { "image": ["{backgroundPath}/fireSpirits.jpg"], "blur": ["PARTIAL"] },
+		"background": { "image": ["{backgroundPath}/themes/witchfire/witchfire.jpg"], "blur": ["PARTIAL"] },
 		"effects": { "smoke": ["BLACK", null] }
 	}
 }
@@ -256,23 +256,19 @@ The stronger versions of a theme keep its wording and art and add to them.
 A theme's identifier is its family followed by its strength, so it's obvious which themes are the same idea at different strengths:
 
 ```
-TME.SPECTRAL_QUIET      common, uncommon
-TME.SPECTRAL_MODERATE   rare, very rare
-TME.SPECTRAL_LOUD       very rare, legendary
+TME.WITCHFIRE_QUIET      common, uncommon
+TME.WITCHFIRE_MODERATE   rare, very rare
+TME.WITCHFIRE_LOUD       very rare, legendary
 ```
 
 A family doesn't need all three strengths, but the strength it has must match its `rarities`. Always list `rarities` explicitly.
 
 A plain family may stop short of the top: it can leave out a strength and drop the upper rarity of its highest one. `IRON` is a basic material theme that has no place on very rare or legendary items, so it has no LOUD and its MODERATE is rare only. A strength never gains a rarity it doesn't cover.
 
-The built-in families. The placeholder families are disabled (`weight: 0`) until they're reworked to the rules above:
+The built-in families:
 
 | Family            | QUIET | MODERATE | LOUD | Status   |
 |-------------------|:-----:|:--------:|:----:|----------|
-| `SPECTRAL`        |   ✓   |    ✓     |  ✓   | disabled |
-| `INFERNAL`        |   ✓   |    ✓     |  ✓   | disabled |
-| `BLOODBOUND`      |   ✓   |    ✓     |  ✓   | disabled |
-| `GILDED`          |   ✓   |    ✓     |  ✓   | disabled |
 | `TENTACLED`       |   ✓   |    ✓     |  ✓   | active   |
 | `FOREST_WISPS`    |   ✓   |    ✓     |  ✓   | active   |
 | `WITCHFIRE`       |   ✓   |    ✓     |  ✓   | active   |

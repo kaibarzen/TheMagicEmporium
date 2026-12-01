@@ -13,7 +13,7 @@ import { pickThemeBases } from "./pickThemeBases";
 const ICON_COUNT = 4;
 
 export interface ThemeIconsProps {
-	/** Identifier of a shipped theme, such as "TME.INFERNAL_MODERATE" */
+	/** Identifier of a shipped theme, such as "TME.WITCHFIRE_MODERATE" */
 	identifier: string;
 	/** Rarity of every item; must be one the theme rolls on */
 	rarity: Rarity;
