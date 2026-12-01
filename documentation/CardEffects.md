@@ -40,7 +40,7 @@ Sprites are painted images moving over the card. They are split into small parts
 | Part | File | Job |
 |---|---|---|
 | Mover | `mover.ts` | The `Mover` interface: `step(dt)` and `pose()`. A pose is where the sprite is (`x`, `y`), its turn (`angle`, 0 = as painted, facing up), `alpha`, `scale` and whether it is `behind` the header art |
-| Motions | `crawl.ts`, `drift.ts` (`FALL`, `RISE`), `wander.ts`, `drip.ts`, `sprout.ts`, `gust.ts`, `buzz.ts`, `orbit.ts` | One `MoverFactory` each: `(width, height, size, scattered) => Mover`. Pure maths, no canvas |
+| Motions | `crawl.ts`, `drift.ts` (`FALL`, `RISE`), `wander.ts` (`WANDER`, `SWIM`), `drip.ts`, `sprout.ts`, `gust.ts`, `buzz.ts`, `orbit.ts` | One `MoverFactory` each: `(width, height, size, scattered) => Mover`. Pure maths, no canvas |
 | System | `spriteSystem.ts` | Picks an image and rolls a size for each sprite, looks the motion up in `MOVERS`, applies the flap, draws the pose |
 | Loading | `useSpriteImages.ts` | Loads every image once per page, shared by all cards; nothing draws until they load |
 | Components | `Sprites.tsx`, `OrbitSprites.tsx` | One canvas over the card; two canvases round the header art |

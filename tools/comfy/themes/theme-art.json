@@ -1110,5 +1110,106 @@
 			"2": 180
 		},
 		"note": "Sprite 2 came out facing down; turned 180 degrees after slicing instead of a rerun."
+	},
+	"jungleWisps": {
+		"file": "apps/core/public/backgrounds/themes/jungleWisps/jungleWisps.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dense dark jungle at night seen from a little clearing, with no weapons, armour, objects, animals or flowers, only plants and floating flames: the jungle stands at a distance, a deep layered wall of giant trees, palm crowns, broad leaves and hanging lianas receding in two or three layers into the purple dark, each layer further back paler and flatter, with only a few low leaves and fronds close by along the bottom border; will-o'-wisps float in the open air of the clearing and between the trees, each one a living flame drifting with no wick, wood or source beneath it, a flickering tongue of fire with a bright white-hot heart, wrapped in curling ribbons of light that spiral around it and leave a looping trail behind it, with a few tiny sparkling stars orbiting it; they are of very different sizes, one big wisp low on the left, a few middle-sized ones and some tiny ones far off among the distant trees, scattered unevenly at different heights, each casting a few bold strokes of its coloured light onto the leaves nearest to it; a faint glittering dust of sparks drifts between them; the middle stays mostly open space, a deep purple gloom over the clearing",
+		"palette": "very dark violet, plum and blue-black jungle leaves with a few streaky deep purple highlights, wisp flames in electric blue, hot magenta and bright violet with near-white hearts, deep purple and blue-black shadows",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the jungle is big simple chunky silhouettes without fine veins or detail, and every flame, ribbon of light and glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"pocketSea": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSea.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A bright, joyful underwater current seen from inside the water, with no weapons, armour, objects, divers or people, only water and sea creatures: huge sweeping bands of clear turquoise and cerulean water stream down diagonally from the top-right corner, layered like long brushstrokes, with flickering streaks of sunlight dancing through them; magical translucent whales that look as if they are made of the water itself swim along the current, all of very different sizes, one big whale gliding across the top, a middle-sized one lower on the left and a small one far off, each one shimmering with iridescent streaks of coral-orange, peach and gold along its belly and fins; two or three loose swarms of tiny white fish hover in the water, one big dense swarm on the right and a smaller one near the bottom, each a wide, ragged, clumped cloud of many little fish packed together and swirling in different directions, never a single line, ribbon or stream of fish; every fish is a clear little fish silhouette with a tail, never white splatter, spray or foam; a few bubbles rise; along the bottom border the water opens into bright shimmering shallows of pale aqua light; the middle stays mostly calm open water, a clear deep teal-blue",
+		"palette": "bright turquoise, cerulean and aqua water with streaky white and pale cyan sunlight highlights, translucent pale-blue whales with iridescent coral-orange, peach and gold streaks, swarms of tiny white fish, calm deep teal-blue open water fading to deep blue at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the currents are broad sweeping dry-brush strokes, the whales and fish are simple chunky silhouettes without fine detail, and every shimmer and ray of light is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"pocketSeaWhirlpool": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaWhirlpool.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A bright magical whirlpool seen from directly above, looking down into clear sunlit water, with no weapons, armour, objects, divers or people, only water and sea creatures: big broad spiralling rings of turquoise and cerulean water swirl around one off-centre vortex in the lower right, each ring a long sweeping brushstroke, the rings widening out towards the borders, with flickering streaks of sunlight and white foam riding the crests; two or three swarms of tiny white fish are caught circling in the spiral, each a wide, ragged, clumped cloud of many little fish packed together, never a single line or ribbon, every fish a clear little fish silhouette with a tail; exactly one small translucent whale with iridescent coral-orange and gold streaks circles along an outer ring near the top left; a few bubbles rise; the upper middle stays mostly calm open water, a clear deep teal-blue. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
+		"palette": "bright turquoise, cerulean and aqua water with streaky white and pale cyan sunlight highlights, translucent pale-blue whales with iridescent coral-orange, peach and gold streaks, swarms of tiny white fish, calm deep teal-blue open water fading to deep blue at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the swirling rings are broad sweeping dry-brush strokes, the whale and fish are simple chunky silhouettes without fine detail, and every shimmer and ray of light is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"pocketSeaBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/pocketSea/pocketSea.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "bright turquoise, cerulean and aqua water with streaky white foam and pale cyan sunlight highlights, a few iridescent coral-orange and gold glints, deep blue shadows",
+		"detail": null,
+		"subject": "Only the lower part of the image is painted, nothing reaches higher than about a quarter of the way up: seen in the extreme foreground, much larger than anything in the background, one low rolling swell of clear turquoise water along the bottom border, running right off the bottom border, the left border and the right border with no margin, highest on the right at about a quarter of the way up and sloping down to the left, its crest tipping over into a short ragged lip of white foam with a few heavy curls of spray that stay attached to it; streaky pale cyan light inside the water; it is a low swell, not a tall curling wave, tube or spiral; the water is cut off only by the borders it touches, no stump or flat cut anywhere else, no straight lower edge above the border; no fish, no whales, no sky, no horizon, no loose drops or specks; the whole upper three quarters of the image stay completely empty",
+		"backdrop": "green",
+		"note": "Redone: seed 42 painted a tall breaking wave over two thirds of the card that buried the whales and curled like a second whirlpool."
+	},
+	"pocketSeaBottomCoral.9x16": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaBottomCoral.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/pocketSea/pocketSea.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "coral-orange, peach and warm gold coral with streaky pale pink highlights, pale aqua coral fan, a creamy white and peach spiral shell, white foam, deep blue shadows",
+		"detail": null,
+		"subject": "Only the lower part of the image is painted, nothing reaches higher than about a third of the way up: seen in the extreme foreground, much larger than anything in the background, a low, lopsided clump of chunky branching coral and one big spiral seashell growing straight up out of the bottom border, running right off the bottom border and the left border with no margin and filling the bottom-left corner completely, with no gap, no empty triangle and no diagonal cut there; highest at the bottom-left corner at about a third of the way up and sloping down to the right: exactly one big branching coral in coral-orange and peach with thick rounded branches of different heights, one much smaller fan of pale aqua coral beside it, and one big spiral seashell lying at its foot, all of their bases cut off by the bottom border; a few curls of white foam swirl between the branches and stay attached to them; everything is cut off only by the borders it touches, no stump or flat cut anywhere else, no straight or slanted lower edge above the border; no band or ribbon of water, no fish, no whales, no sky, no horizon, no sand floor, no loose specks; the whole right third and the whole upper two thirds of the image stay completely empty",
+		"backdrop": "green",
+		"note": "Redone: seed 42 ran a slanted band of water along the bottom that left the bottom-left corner cut off and empty."
+	},
+	"pocketSeaFrame": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaFrame.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "bright turquoise and cerulean water with streaky white foam and pale cyan highlights, a small pale-blue whale with iridescent coral-orange and gold streaks, deep blue shadows",
+		"subject": "One very thick curling band of clear turquoise water, hugging the borders closely and staying within the outer fifth of the image, rolling in from the top-left corner and running along the top border to about two thirds of the way across, its lower edge breaking into one big simple curl of white foam; exactly one small pale-blue whale with coral-orange streaks swims along it near the top-left corner; and one much smaller curl of foamy water poking up out of the bottom-right corner, cut off by both borders; one bold solid shape each, no thin strands, no spray, no loose drops, no bubbles or specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
+	},
+	"pocketSeaFrameSwirl": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaFrameSwirl.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "bright turquoise and cerulean water with streaky white foam and pale cyan highlights, a small pale-blue whale with iridescent coral-orange and gold streaks, deep blue shadows",
+		"subject": "Exactly one very thick swirling band of clear turquoise water, hugging the borders closely and staying within the outer fifth of the image, rising from the bottom-right corner, running along the bottom border and up the left border to about two thirds of the way up, ending in one big simple swirl of white foam like a small whirlpool; exactly one small pale-blue whale with coral-orange streaks rides the swirl; and one much smaller tip of foamy water poking down from the top-right corner, cut off by both borders; one bold solid shape each, no thin strands, no spray, no loose drops, no bubbles or specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
+	},
+	"pocketSeaWhale": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaWhale.png",
+		"workflow": "sprite-sheet",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "pale sky-blue body with a white belly edge, bold streaky coral-orange and gold stripes along its back, a deep blue shadow down its middle",
+		"subject": "One small whale seen from directly above, swimming straight up: a plump, rounded body that tapers to the tail, a big wide tail fluke at the bottom spread to both sides, two very thick, chunky flippers sticking out to the left and right, and two bold coral-orange stripes down its back; no water, no splash, no bubbles, no shadow",
+		"backdrop": "green"
+	},
+	"pocketSeaFish": {
+		"file": "apps/core/public/backgrounds/themes/pocketSea/pocketSeaFish.png",
+		"workflow": "sprite-sheet",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "bright white and pale silver body, one bold streak of iridescent coral-orange and gold along its back, pale cyan fins, a deep blue shadow along one side",
+		"subject": "One small fish seen from directly above, swimming straight up: a plump pointed body with its head at the top, a big, thick forked tail at the bottom, two very thick, chunky side fins, and one bold coral-orange streak down its back; no water, no splash, no bubbles, no shadow",
+		"backdrop": "green"
 	}
 }

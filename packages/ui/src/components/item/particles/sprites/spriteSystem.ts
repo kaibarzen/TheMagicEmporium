@@ -13,14 +13,15 @@ import { gust } from "./gust";
 import type { Mover, MoverFactory, Range } from "./mover";
 import { orbit } from "./orbit";
 import { sprout } from "./sprout";
-import { wander } from "./wander";
+import { SWIM, WANDER, wander } from "./wander";
 
 /** How each motion moves a sprite */
 export const MOVERS: Record<SpriteMotion, MoverFactory> = {
 	CRAWL: crawl,
 	FALL: drift(FALL),
 	RISE: drift(RISE),
-	WANDER: wander,
+	WANDER: wander(WANDER),
+	SWIM: wander(SWIM),
 	DRIP: drip,
 	SPROUT: sprout,
 	GUST: gust,

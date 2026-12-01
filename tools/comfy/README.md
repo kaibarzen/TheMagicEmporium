@@ -141,6 +141,7 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 | A mirrored or evenly balanced arrangement | New seed; give the parts different sizes and lengths in the subject |
 | White parts of the subject missing from the cutout | Set `"backdrop": "green"` and run again |
 | A low heap or drift painted as a floating block, with margins on every side and a straight lower edge | New seed; say it runs off the bottom border and both side borders "with no margin" and has "no straight lower edge above the border" (`infestedBottomSwarm`) |
+| A wave or swirl rolls into a big curl or spiral over most of the card | Open the subject with "Only the lower part of the image is painted, nothing reaches higher than about a quarter of the way up" and say "a low swell, not a tall curling wave, tube or spiral" (`pocketSeaBottom.9x16`); a big spiral reads as a second whirlpool |
 | On the edge sheet, the edge repeats a background's subject or floats in its sky | Rewrite the subject as foreground: a close-up fragment or overhang, anchored to its borders |
 
 Judge edges on the art they'll sit on, not on white. After an edge run, `theme_art.py` lays the new edge over every background of its family at card size and writes the sheet to `tools/comfy/out/previews/<key>.jpg`; look at it before accepting the edge. `--sheet <family>` writes the same check for all of a family's edges at once, without a run, to `tools/comfy/out/previews/<family>-edges.jpg`.
@@ -207,7 +208,7 @@ Sprites are the small painted things that move over a card (`effects.sprites`, s
 
 **Contrast.** Sprites move over the theme's own backgrounds, so a dark subject needs bright marks to stand out: Infested's black spiders read on its purple art through their glowing magenta sigils and violet highlights, and almost vanish on the plain dark preview. Name those bright marks in the `palette`.
 
-**Check the preview.** The script writes every sprite at 12, 22, 36 and 60px to `tools/comfy/out/previews/<key>.png`. Every sprite must read at the smallest size, and every one must face up, since `CRAWL` and `WANDER` turn the sprite to face where it goes; a sprite facing down walks backwards.
+**Check the preview.** The script writes every sprite at 12, 22, 36 and 60px to `tools/comfy/out/previews/<key>.png`. Every sprite must read at the smallest size, and every one must face up, since `CRAWL`, `WANDER` and `SWIM` turn the sprite to face where it goes; a sprite facing down walks backwards.
 
 | Flaw | Fix |
 | --- | --- |

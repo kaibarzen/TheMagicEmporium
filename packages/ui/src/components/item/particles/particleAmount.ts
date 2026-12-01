@@ -35,6 +35,7 @@ const SPRITES_AT_MEDIUM: Record<
 	FALL: { amount: 3, perModifier: true },
 	RISE: { amount: 3, perModifier: true },
 	WANDER: { amount: 2, perModifier: true },
+	SWIM: { amount: 2, perModifier: true },
 	DRIP: { amount: 2, perModifier: true },
 	SPROUT: { amount: 2, perModifier: true },
 	GUST: { amount: 4, perModifier: true },

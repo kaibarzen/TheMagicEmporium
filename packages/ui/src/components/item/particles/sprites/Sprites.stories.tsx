@@ -82,6 +82,11 @@ export const Wander: Story = {
 	args: { motion: "WANDER", size: "MEDIUM", amount: 6 },
 };
 
+/** Gliding slowly over the whole card on long, gentle curves. */
+export const Swim: Story = {
+	args: { motion: "SWIM", size: "LARGE", amount: 4 },
+};
+
 /** Swelling on the top border, then falling faster and faster. */
 export const Drip: Story = {
 	args: { motion: "DRIP", amount: 8 },

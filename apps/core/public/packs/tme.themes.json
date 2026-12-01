@@ -2443,6 +2443,255 @@
 					]
 				}
 			}
+		},
+		{
+			"identifier": "TME.POCKET_SEA_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Brine-Kissed {base}",
+				"{rarity} Sea-Glazed {base}",
+				"{rarity} Salt-Sprayed {base}",
+				"{rarity} Rippling {base}",
+				"{rarity} Tidewashed {base}",
+				"{rarity} Minnow-Haunted {base}",
+				"{rarity} {adjective} {base} of the Shallows",
+				"{rarity} {adjective} {base} of Sea Foam"
+			],
+			"description": [
+				"A thin skin of seawater coats it and never dries. It smells of salt and sunshine wherever it is kept.",
+				"One tiny silver fish swims in the water that clings to it. Shaken loose, it is back by morning.",
+				"Held to the ear, it murmurs like waves on a faraway beach.",
+				"Little bubbles rise off it now and then and pop with a sound like a giggle.",
+				"Light falling on it breaks into bright ripples that dance across the nearest wall.",
+				"Its water stays cool on the hottest day and tastes faintly of salt.",
+				"Drops of water run over it in little circles, chasing each other like minnows.",
+				"It was fished out of a tide pool. A little of the sea came along and never left.",
+				"It washed up on a sunny beach, still wrapped in a film of clear water that would not let go.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrame.png",
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrameSwirl.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/pocketSea/pocketSea.jpg",
+						"{backgroundPath}/themes/pocketSea/pocketSeaWhirlpool.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottomCoral.9x16.png"
+						},
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.POCKET_SEA_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Tidewashed {base}",
+				"{rarity} Rippling {base}",
+				"{rarity} Sea-Wrapped {base}",
+				"{rarity} Shoal-Swimming {base}",
+				"{rarity} Current-Bound {base}",
+				"{rarity} Whalesong {base}",
+				"{rarity} {adjective} {base} of the Shoals",
+				"{rarity} {adjective} {base} of the Whale Calf"
+			],
+			"description": [
+				"A thick layer of clear blue water wraps it like a second skin. Fish dart through it as if it were open sea.",
+				"A swarm of tiny white fish lives in its water and swirls round to face whoever holds it.",
+				"A whale calf no longer than a finger swims slow loops through its water. At night it sings.",
+				"Its water ripples outward in bright rings whenever its owner laughs.",
+				"Sunbeams shine through its water even indoors, throwing dancing light over everything nearby.",
+				"Dropped in a river, it drifts back to its owner's hand on a little current of its own.",
+				"Set down, its water curls into a tiny whirlpool. Picked up, it smooths out again.",
+				"Its water never spills, not even upside down. It just swirls back into place with a splash.",
+				"It sank in a warm, shallow sea and came back up with a piece of that sea still wrapped around it.",
+				"It was found among the singing whales of a sunny bay, and their youngest followed it home."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrame.png",
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrameSwirl.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/pocketSea/pocketSea.jpg",
+						"{backgroundPath}/themes/pocketSea/pocketSeaWhirlpool.jpg",
+						null
+					],
+					"blur": ["PARTIAL", "LIGHT"],
+					"edge": [
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottomCoral.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null],
+					"sprites": [
+						{
+							"motion": "SWIM",
+							"images": [
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale4.png"
+							],
+							"size": "LARGE",
+							"amount": "MILD"
+						},
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.POCKET_SEA_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Whalesong {base}",
+				"{rarity} Sea-Wrapped {base}",
+				"{rarity} Ocean-Hearted {base}",
+				"{rarity} Maelstrom {base}",
+				"{rarity} Tide-Bearing {base}",
+				"{rarity} Whale-Ridden {base}",
+				"{rarity} {adjective} {base} of the Pocket Sea",
+				"{rarity} {adjective} {base} of the Endless Tide",
+				"{rarity} {adjective} {base} of the Whale Road"
+			],
+			"description": [
+				"It carries a small, bright ocean around with it. A full-grown whale the size of a hand swims through it, singing.",
+				"Whenever it is drawn, the water around it spins into a whirlpool full of flashing fish.",
+				"Swarms of silver fish pour out of its water, circle its owner once and dive back in.",
+				"The tide follows it. Puddles lean toward it, and rain falls a little slower around its owner.",
+				"Whalesong rolls out of its water at dawn and dusk, deep enough to feel in the chest.",
+				"Its water shows a sunlit sea that goes down far deeper than the item is wide.",
+				"Waves break softly against it in the stillest room, and the air around it tastes of sea spray.",
+				"Coral-gold light shimmers over the whales inside it whenever its owner is happy.",
+				"The sea gave it back after a great storm, and a little of that sea stayed to keep it company.",
+				"It rested for a hundred years on the back of a sleeping whale. A pod of tiny whales still swims with it."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrame.png",
+						"{backgroundPath}/themes/pocketSea/pocketSeaFrameSwirl.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/pocketSea/pocketSea.jpg",
+						"{backgroundPath}/themes/pocketSea/pocketSeaWhirlpool.jpg"
+					],
+					"blur": ["WOBBLE", "WOBBLE", "PARALLAX"],
+					"edge": [
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/pocketSea/pocketSeaBottomCoral.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["STARS"],
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["HOLO", "SWEEP"],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null],
+					"sprites": [
+						{
+							"motion": "SWIM",
+							"images": [
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale4.png"
+							],
+							"size": "LARGE",
+							"amount": "MEDIUM"
+						},
+						{
+							"motion": "SWIM",
+							"images": [
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaFish4.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale1.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale2.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale3.png",
+								"{backgroundPath}/themes/pocketSea/pocketSeaWhale4.png"
+							],
+							"size": "LARGE",
+							"amount": "MILD"
+						},
+						null
+					]
+				}
+			}
 		}
 	]
 }

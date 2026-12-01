@@ -137,6 +137,8 @@ export const EMBER_STYLES = [
  * - RISE floats up from the bottom, swaying gently, like bubbles or souls
  * - WANDER drifts over the whole card on winding paths, fading in and out,
  *   like fireflies or moths
+ * - SWIM glides slowly over the whole card on long, gentle curves, fading
+ *   in and out, like fish or whales
  * - DRIP swells on the top border, then falls faster and faster and fades,
  *   like blood, honey, syrup or slime
  * - SPROUT grows out of the border at a random spot, stays a while and
@@ -156,6 +158,7 @@ export const SPRITE_MOTIONS = [
 	"FALL",
 	"RISE",
 	"WANDER",
+	"SWIM",
 	"DRIP",
 	"SPROUT",
 	"GUST",

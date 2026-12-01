@@ -40,7 +40,7 @@ const SpriteCanvas = (props: SpriteCanvasProps): JSX.Element => {
 
 /**
  * Painted sprites moving over their container: crawling along its border,
- * falling, rising, wandering, dripping, sprouting, blowing across it or
+ * falling, rising, wandering, swimming, dripping, sprouting, blowing across it or
  * buzzing about. ORBIT belongs round the header art, in OrbitSprites.
  * Nothing shows until the images have loaded, and nothing at all if none of
  * them load.
