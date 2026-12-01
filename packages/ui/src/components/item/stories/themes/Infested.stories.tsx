@@ -50,7 +50,7 @@ export const Moderate: Story = {
 	args: { identifier: "TME.INFESTED_MODERATE", rarity: Rarity.Rare },
 };
 
-/** Loud, at legendary: everything at once: crawling (wobbling) or parallax spider lair art, an edge, spiders crawling along the border (or, one in three, rising stars or void-black specks instead), dark smoke, a gleam, sparkles and a strong tilt. */
+/** Loud, at legendary: everything at once: crawling (wobbling) or parallax spider lair art, an edge, spiders crawling along the border, dark smoke, a gleam, sparkles and a strong tilt. */
 export const Loud: Story = {
 	args: { identifier: "TME.INFESTED_LOUD", rarity: Rarity.Legendary },
 };

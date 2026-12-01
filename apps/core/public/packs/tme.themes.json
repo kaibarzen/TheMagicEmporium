@@ -2411,7 +2411,6 @@
 					]
 				},
 				"effects": {
-					"embers": ["BLACK", "STARS"],
 					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
 					"gleam": ["SWEEP", "HOLO"],
 					"sparkles": ["MILD"],
@@ -2438,8 +2437,7 @@
 							],
 							"size": "MEDIUM",
 							"amount": "MEDIUM"
-						},
-						null
+						}
 					]
 				}
 			}
@@ -2644,7 +2642,6 @@
 					]
 				},
 				"effects": {
-					"embers": ["STARS"],
 					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
 					"gleam": ["HOLO", "SWEEP"],
 					"sparkles": ["MILD"],
@@ -2687,8 +2684,7 @@
 							],
 							"size": "LARGE",
 							"amount": "MILD"
-						},
-						null
+						}
 					]
 				}
 			}

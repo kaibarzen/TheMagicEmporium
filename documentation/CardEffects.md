@@ -9,7 +9,7 @@ A reference for the moving effects on item cards: embers, smoke and painted spri
 Every effect goes through the same three steps:
 
 1. **Data.** `ItemAppearance.effects` in `packages/shared/src/types/itemAppearance.ts` holds the value (`embers: "BLACK"`, `sprites: { motion: "CRAWL", … }`). Themes set it through pools, validated by `themeAppearance.schema.ts` in the library.
-2. **Resolution.** `resolveAppearance.ts` turns the value into something the card can draw: it fills in defaults (sprites are `SMALL`, `MEDIUM`, without a flap unless told otherwise), works out the amount from the number of modifiers, and applies the card-wide rules, such as [one particle layer at a time](#one-particle-layer-at-a-time).
+2. **Resolution.** `resolveAppearance.ts` turns the value into something the card can draw: it fills in defaults (sprites are `SMALL`, `MEDIUM`, without a flap unless told otherwise), works out the amount from the number of modifiers.
 3. **Drawing.** `ItemDisplay.tsx` renders a component for each resolved effect. Every particle effect runs on a `<canvas>` through `useParticleCanvas`.
 
 Add a new value in that order, back to front: the type and its `*_STYLES`/`*_MOTIONS` list, the schema, the resolver and its tests, then the component, its tests and its story.
@@ -66,14 +66,6 @@ The schema and resolver pick a new motion up from `SPRITE_MOTIONS` on their own.
 ### Flap
 
 `flap` squashes a sprite across its width as it moves, in `spriteSystem.ts` (`flapScale`), so it works with every motion: `WINGS` beats between 30% and full width, `COIN` runs from full width through an edge to its mirrored back. It is drawn with `ctx.scale(flap, 1)` after the turn, so it squashes across the sprite, not across the screen.
-
----
-
-## One Particle Layer at a Time
-
-A card shows sprites or embers, never both: `resolveAppearance` drops the embers whenever sprites resolve. Two layers of things moving over the text were too busy (Infested's spiders under rising specks). The rule lives in the resolver, not in the theme data, because an item's look can come from a theme, its modifiers or a hand-made unique: only the resolver sees the final combination. It also lets a theme write "one or the other" with a `null` in its sprites pool (see [Themes](Themes.md#one-particle-layer-at-a-time)).
-
-Smoke and sparkles aren't affected: smoke is a haze behind the text, sparkles are faint twinkles.
 
 ---
 

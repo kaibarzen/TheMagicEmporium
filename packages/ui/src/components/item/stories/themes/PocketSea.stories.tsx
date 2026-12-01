@@ -50,7 +50,7 @@ export const Moderate: Story = {
 	args: { identifier: "TME.POCKET_SEA_MODERATE", rarity: Rarity.Rare },
 };
 
-/** Loud, at legendary: everything at once: rippling (wobbling) or parallax sea art, a bottom edge, big fish and whales gliding slowly over the card (or, one in three, rising stars instead), sea mist, a holo or sweep gleam, sparkles and a strong tilt. */
+/** Loud, at legendary: everything at once: rippling (wobbling) or parallax sea art, a bottom edge, big fish and whales gliding slowly over the card, sea mist, a holo or sweep gleam, sparkles and a strong tilt. */
 export const Loud: Story = {
 	args: { identifier: "TME.POCKET_SEA_LOUD", rarity: Rarity.Legendary },
 };

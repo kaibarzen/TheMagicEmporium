@@ -118,7 +118,7 @@ export interface ResolvedAppearance {
 			style: SmokeStyle;
 			amount: number;
 		} | null;
-		/** Embers rising from the bottom edge, or null for none. Sprites take their place: a card never shows both */
+		/** Embers rising from the bottom edge, or null for none */
 		embers: {
 			style: EmberStyle;
 			amount: number;
@@ -461,8 +461,7 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 			sparkles,
 			gleam: resolveGleam(item),
 			smoke: resolveSmoke(item),
-			// One moving particle layer at a time: sprites take the embers' place
-			embers: sprites === null ? resolveEmbers(item) : null,
+			embers: resolveEmbers(item),
 			sprites,
 			reveal: resolveReveal(reveal, sparkles),
 			border: resolveStyle(appearance.effects?.border, autoBorder(item.rarity)),

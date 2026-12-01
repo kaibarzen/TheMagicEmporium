@@ -819,7 +819,7 @@ describe("resolveAppearance", () => {
 		expect(appearance.effects.sprites?.flap).toBeNull();
 	});
 
-	it("shows sprites instead of embers when both are set", () => {
+	it("shows sprites and embers together when both are set", () => {
 		// ARRANGE
 		const item = new AbstractItem();
 		item.appearance = {
@@ -834,18 +834,6 @@ describe("resolveAppearance", () => {
 
 		// ASSERT
 		expect(appearance.effects.sprites?.motion).toBe("CRAWL");
-		expect(appearance.effects.embers).toBeNull();
-	});
-
-	it("keeps the embers when the sprites are NONE", () => {
-		// ARRANGE
-		const item = new AbstractItem();
-		item.appearance = { effects: { embers: "BLACK", sprites: "NONE" } };
-
-		// ACT
-		const appearance = resolveAppearance(item);
-
-		// ASSERT
 		expect(appearance.effects.embers?.style).toBe("BLACK");
 	});
 

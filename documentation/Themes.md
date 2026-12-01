@@ -109,13 +109,11 @@ Put every top and bottom image of the family into the one pool, so either side c
 
 Give every piece of art at least two images, so two cards with the same theme rarely look alike.
 
-#### One Particle Layer at a Time
+#### Sprites or Embers, Not Both
 
-A card shows sprites or embers, never both: two layers of things moving over the text were too busy (Infested's crawling spiders under rising specks). When sprites roll, the card drops the embers.
+Two layers of things moving over the text are too busy (Infested's crawling spiders under rising specks). Nothing in the card stops it: every effect a theme rolls is shown, so keeping a card calm is the theme's job. Pools roll independently, so a theme with sprites leaves `embers` out entirely; padding both pools with `null` still lets some cards roll both. Infested LOUD always crawls with spiders and has no embers.
 
-That makes "one or the other" easy to write. Give the sprites a pool with `null` misses and keep an ember pool: whenever the sprites miss, the embers show. Infested LOUD has two spider entries and one `null` next to its embers, so two in three LOUD cards crawl with spiders and the rest get rising specks or stars.
-
-Smoke and sparkles aren't affected: smoke is a haze behind the text and sparkles are faint twinkles, so neither competes with sprites.
+Smoke and sparkles can stay next to sprites: smoke is a haze behind the text and sparkles are faint twinkles, so neither competes with sprites.
 
 #### Every Strength Frames the Icon
 
@@ -172,7 +170,7 @@ Smoke and sparkles aren't affected: smoke is a haze behind the text and sparkles
 - **`flap`** (`WINGS` or `COIN`, default `NONE`) squashes the sprite across its width as it moves. `WINGS` beats quickly, for butterflies and moths seen from above. `COIN` turns it over slowly, showing its back mirrored, for coins, leaves or cards. It works with every motion.
 - **`size`** (`TINY` to `LARGE`, default `SMALL`) is a range, and every sprite rolls its own size in it, mostly toward the small end. A few big ones among many small ones comes for free.
 - **`amount`** (`MILD` to `EXTREME`, default `MEDIUM`) grows with the card like the sparkles.
-- Sprites are an effect, so they follow the rarity rules: none on QUIET, a chance of `MILD` ones on MODERATE, and on LOUD either guaranteed or shared with the embers (see [One Particle Layer at a Time](#one-particle-layer-at-a-time)). They sit above the text, so keep MODERATE's to `TINY` or `SMALL`.
+- Sprites are an effect, so they follow the rarity rules: none on QUIET, a chance of `MILD` ones on MODERATE, and on LOUD guaranteed, in place of embers (see [Sprites or Embers, Not Both](#sprites-or-embers-not-both)). They sit above the text, so keep MODERATE's to `TINY` or `SMALL`.
 
 Make the sprites with the [sprite sheet recipe](../tools/comfy/README.md#recipe-for-sprite-sheets): one run paints all four. How sprites are built, and how to add a motion, is in [Card Effects](CardEffects.md#sprites).
 
