@@ -2436,6 +2436,217 @@
 					"tilt": ["STRONG", null]
 				}
 			}
+		},
+		{
+			"identifier": "TME.INFESTED_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Cobwebbed {base}",
+				"{rarity} Webbed {base}",
+				"{rarity} Silk-Strung {base}",
+				"{rarity} Skittering {base}",
+				"{rarity} Crawling {base}",
+				"{rarity} Spider-Haunted {base}",
+				"{rarity} {adjective} {base} of the Spinner",
+				"{rarity} {adjective} {base} of Many Legs"
+			],
+			"description": [
+				"A tiny black spider lives on it, a violet mark glowing faintly on its back. Brushed off, it is back by morning.",
+				"Fine white silk gathers on it overnight, no matter how often it is wiped clean.",
+				"Something small skitters across it whenever nobody is looking straight at it.",
+				"A strand of pale silk trails from it and shimmers like moonlight. It never tangles and never breaks.",
+				"Flies never land on it. Every one that tries sticks fast in a web nobody can see.",
+				"Holding it sometimes tickles, like many small legs walking across the back of the hand.",
+				"It sat for years in a cellar corner. Cobwebs still cling to it and glint faintly violet in the dark.",
+				"It was pulled out of a web in an abandoned tower, and one stubborn thread still clings to it.",
+				"It was found wrapped in old silk in an attic. A few tiny spiders came with it and never left.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/infested/infestedFrame.png",
+						"{backgroundPath}/themes/infested/infestedFrameWeb.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/infested/infested.jpg",
+						"{backgroundPath}/themes/infested/infestedNest.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTopThreads.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottomSwarm.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.INFESTED_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Webbed {base}",
+				"{rarity} Silk-Strung {base}",
+				"{rarity} Skittering {base}",
+				"{rarity} Spider-Nested {base}",
+				"{rarity} Moon-Silked {base}",
+				"{rarity} Sigil-Backed {base}",
+				"{rarity} {adjective} {base} of the Weaver",
+				"{rarity} {adjective} {base} of the Brood"
+			],
+			"description": [
+				"Pale silk wraps it in layers, soft as moonlight and strong as wire. Cut away, it spins itself back overnight.",
+				"A clutch of violet egg sacs is tucked into its webbing. They glow brighter whenever it is held in anger.",
+				"Black spiders nest in its webbing, each with a glowing sigil on its back. No two sigils are alike.",
+				"When it is lifted, a dozen small spiders pour out of the silk and run back in before anyone can count them.",
+				"Its webbing hums like a plucked thread whenever someone nearby tells a lie.",
+				"Spiders gather wherever it is laid down and spin a web over it before dawn.",
+				"Dozens of tiny violet eyes glint from deep in its silk, and all of them follow its owner.",
+				"It was cut loose from the web of a spider the size of a horse. The silk still twitches when anything brushes it.",
+				"It hung for a winter at the heart of an old web in a ruined chapel. The spiders that wove it followed it out.",
+				"It was left as bait in a giant spider's lair. Instead of eating its finder, the brood moved in with it."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/infested/infestedFrame.png",
+						"{backgroundPath}/themes/infested/infestedFrameWeb.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/infested/infested.jpg",
+						"{backgroundPath}/themes/infested/infestedNest.jpg",
+						null
+					],
+					"blur": ["PARTIAL", null],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTopThreads.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottomSwarm.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["BLACK", null],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null]
+				}
+			}
+		},
+		{
+			"identifier": "TME.INFESTED_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Skittering {base}",
+				"{rarity} Moon-Silked {base}",
+				"{rarity} Swarming {base}",
+				"{rarity} Eight-Eyed {base}",
+				"{rarity} Nest-Hearted {base}",
+				"{rarity} Brood-Mother's {base}",
+				"{rarity} {adjective} {base} of a Thousand Legs",
+				"{rarity} {adjective} {base} of the Brood Mother",
+				"{rarity} {adjective} {base} of the Weaver Queen"
+			],
+			"description": [
+				"It is less an item than a nest. A brood of sigil-marked spiders lives inside it, and something much bigger sleeps beneath them.",
+				"Webs spin themselves across any room it rests in overnight, white as moonlight and thick as curtains.",
+				"A soft, dry whispering comes from its silk at night. The spiders are counting something.",
+				"When it moves, a swarm of black spiders spills out, flows over its owner's arm and pours back in.",
+				"The sigils on its spiders' backs shift every night. Together they spell a word nobody can read twice.",
+				"Huge black legs sometimes reach out of the silk, feel the air and slowly draw back in.",
+				"Every spider in a room turns to face it when it is drawn, and every web trembles.",
+				"Eight violet eyes open in its webbing when danger comes close, and they never blink.",
+				"It was taken from the heart of a brood mother's nest. She has not stopped spinning webs toward it.",
+				"It was found cocooned in a lair of black spiders. They let it go, but they never let it out of sight."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/infested/infestedFrame.png",
+						"{backgroundPath}/themes/infested/infestedFrameWeb.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/infested/infested.jpg",
+						"{backgroundPath}/themes/infested/infestedNest.jpg"
+					],
+					"blur": ["WOBBLE", "PARALLAX", "PARTIAL"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/infested/infestedTopThreads.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/infested/infestedBottomSwarm.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"embers": ["BLACK", "STARS"],
+					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
+					"gleam": ["SWEEP", "HOLO"],
+					"sparkles": ["MILD"],
+					"tilt": ["STRONG", null]
+				}
+			}
 		}
 	]
 }

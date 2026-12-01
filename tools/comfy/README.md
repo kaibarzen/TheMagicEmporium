@@ -137,6 +137,7 @@ Leave `detail` at `null`. Words like "glossy", "simple rings with a rim" or "a f
 | Small floating drops, specks or strands | Fine if few; Recraft drops most. Add "no loose drops" if they're big |
 | A mirrored or evenly balanced arrangement | New seed; give the parts different sizes and lengths in the subject |
 | White parts of the subject missing from the cutout | Set `"backdrop": "green"` and run again |
+| A low heap or drift painted as a floating block, with margins on every side and a straight lower edge | New seed; say it runs off the bottom border and both side borders "with no margin" and has "no straight lower edge above the border" (`infestedBottomSwarm`) |
 | On the edge sheet, the edge repeats a background's subject or floats in its sky | Rewrite the subject as foreground: a close-up fragment or overhang, anchored to its borders |
 
 Judge edges on the art they'll sit on, not on white. After an edge run, `theme_art.py` lays the new edge over every background of its family at card size and writes the sheet to `tools/comfy/out/previews/<key>.jpg`; look at it before accepting the edge. `--sheet <family>` writes the same check for all of a family's edges at once, without a run, to `tools/comfy/out/previews/<family>-edges.jpg`.

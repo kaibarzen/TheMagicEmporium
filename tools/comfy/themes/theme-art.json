@@ -997,5 +997,103 @@
 		"detail": null,
 		"palette": "pale lavender and periwinkle petals with warm cream-white glowing hearts, a few streaky electric-blue, violet and magenta glow highlights, dark blue-green and dusky sage vines and leaves, blue-black shadows",
 		"subject": "One thick flowering vine with a few broad blocky leaves, no taller than a fifth of the image, lying flat against the top border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the top-right corner and running along the top border to about two thirds of the way across, ending in one short curling tendril; with exactly one big glowing iris-like bloom hanging from it right in the top-right corner, cut off by the right border, and two closed glowing buds of different sizes dangling a short way below the vine; and one much smaller curl of vine with one bud in the bottom-left corner, cut off by both borders; one bold solid shape each, no thin stems, no specks, no loose petals; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else"
+	},
+	"infested": {
+		"file": "apps/core/public/backgrounds/themes/infested/infested.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A strange otherworldly lair seen close up, with no weapons, armour or objects, only webs and spiders: thick ragged sheets of pale white cobweb sag in from the top-left corner and the bottom border, torn and layered, and the silk shimmers faintly as if spun from moonlight; spiders of very different sizes crawl all over the webs, one huge hairy jet-black spider with long jointed legs clinging to the web near the bottom right, a few middle-sized black ones climbing the silk and a swarm of tiny black spiders scattered unevenly across it, all facing different ways; each spider carries a strange glowing sigil-like marking on its back and a cluster of small glowing violet eyes; a few glowing motes drift off the webs; the middle stays mostly empty open space, a deep purple mystical gloom, with no strands crossing it",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, a deep rich purple and dark plum background fading to blue-black at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the webs are broad white dry-brush strokes and sheets, not fine linework, the spiders are simple chunky black silhouettes with a few strokes of colour, and every glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"infestedNest": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedNest.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A strange otherworldly lair seen from below, with no weapons, armour or objects, only webs and spiders: heavy torn sheets of pale white cobweb hang down from the top border and the top-right corner like a ragged curtain of different lengths, the silk shimmering faintly as if spun from moonlight; a few glowing violet egg sacs of different sizes are wrapped into the webs; black spiders of very different sizes descend from the webs on single silk threads at uneven heights, one big hairy jet-black spider hanging lowest on the right, a few middle-sized and many tiny ones, and a few small spiders crawl up from the bottom-left corner; each spider carries a strange glowing sigil-like marking on its back and a cluster of small glowing violet eyes; a few glowing motes drift down; the middle and lower half stay mostly empty open space, a deep purple mystical gloom. The whole image is painted with the same rich, finished brushwork from top to bottom, no unfinished sketchy areas",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, a deep rich purple and dark plum background fading to blue-black at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the webs are broad white dry-brush strokes and sheets, not fine linework, the spiders are simple chunky black silhouettes with a few strokes of colour, and every glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"infestedBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/infested/infested.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, blue-black shadows",
+		"detail": null,
+		"subject": "Seen in the extreme foreground, much larger than the spiders in the background: exactly one huge hairy jet-black spider climbing up out of the bottom border onto the viewer, its body and back legs cut off by the bottom border, its long thick jointed front legs reaching up to about half of the way up the image, a glowing sigil on its back and a cluster of glowing violet eyes facing the viewer; one torn sheet of thick white cobweb rises from the bottom border on the left beside it, lower than the spider, and exactly two much smaller black spiders of different sizes crawl on the silk; the spider and the web start AT the bottom border and are cut off only by it, no stump or flat cut anywhere else; no ground, no wide band along the border, no thin single strands; the whole upper half of the image stays completely empty",
+		"backdrop": "green"
+	},
+	"infestedBottomSwarm.9x16": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedBottomSwarm.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/infested/infested.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, blue-black shadows",
+		"detail": null,
+		"subject": "Seen in the extreme foreground: a low, lopsided drift of thick torn white cobweb sheets piled against the bottom border, running right off the bottom border, the left border and the right border with no margin, highest at the bottom-left corner at about a third of the way up and sloping down to the right into a thin ragged edge; the silk is loose overlapping sheets and tatters, not a solid block, its top a ragged line of torn silk; crawling over it a swarm of black spiders of very different sizes scattered unevenly in clumps, not in rows: exactly one middle-sized spider near the highest point, a few small ones and many tiny ones, all facing different ways, each with a small glowing violet sigil and glowing eyes; the web is cut off only by the borders it touches, no stump or flat cut anywhere else, no straight lower edge above the border; no ground, no thin single strands, no spiders floating in the air; the whole upper two thirds of the image stays completely empty",
+		"backdrop": "green",
+		"note": "Redone: seed 42 painted the drift as a floating block with margins on every side and a straight lower edge."
+	},
+	"infestedTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/infested/infested.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, blue-black shadows",
+		"detail": null,
+		"subject": "Seen from directly below, as if standing under it: one thick torn sheet of white cobweb anchored to the top border and the top-left corner, sagging down in a deep lopsided pocket to about a third of the way down, its torn ragged lower edge hanging in tatters; clinging upside down to its underside, exactly one big hairy jet-black spider with long thick jointed legs, a glowing sigil on its back and glowing violet eyes facing down at the viewer, and two much smaller spiders of different sizes; the web starts AT the very top border and the left border and is cut off only by them, no stump or flat cut anywhere else; no thin single strands, no loose specks; the whole right third and the whole lower half of the image stay completely empty",
+		"backdrop": "green"
+	},
+	"infestedTopThreads.9x16": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedTopThreads.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 7,
+		"styleReference": "apps/core/public/backgrounds/themes/infested/infested.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta and pale violet sigil markings and eyes, blue-black shadows",
+		"detail": null,
+		"subject": "Only the upper part of the image is painted, nothing reaches lower than about a third of the way down: exactly three single thick silk threads hanging straight down from the top border, all in the left two thirds of the image, of clearly different lengths, each with a jet-black spider dangling at its end: one big hairy spider on the longest thread, which ends about a third of the way down, one middle-sized spider on a much shorter thread and one tiny spider on the shortest, near the top; each spider has a glowing violet sigil on its back and glowing eyes, legs curled and spread differently; a small torn tuft of white web clings to the top border where the threads start; every thread starts AT the very top border and is cut off only by it, no stump or flat cut anywhere else; nothing runs along the side borders, no fourth thread; the whole right third and the whole lower two thirds of the image stay completely empty",
+		"backdrop": "green",
+		"note": "Redone: seed 42's longest thread hung almost to the bottom border, landing its spider on the big bottom-right spider both backgrounds already have."
+	},
+	"infestedFrame": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedFrame.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta sigil markings and eyes, blue-black shadows",
+		"subject": "Exactly one big jet-black spider clinging in the top-right corner, hugging the borders closely and staying within the outer fifth of the image, its body cut off by the top and right borders, a few very thick chunky legs reaching along the top border and down the right border, one simple glowing magenta sigil on its back; and one much smaller, thick tuft of white cobweb in the bottom-left corner, cut off by both borders, with one small black spider on it; one bold solid shape each, no thin strands, no single threads, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
+	},
+	"infestedFrameWeb": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedFrameWeb.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta sigil markings and eyes, blue-black shadows",
+		"subject": "One thick torn sheet of white cobweb, no taller than a fifth of the image, lying flat against the top border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the top-left corner and running along the top border to about two thirds of the way across, its lower edge ragged; with exactly one middle-sized jet-black spider with very thick chunky legs clinging to its far end, a simple glowing magenta sigil on its back; and one much smaller black spider poking in from the bottom-right corner, cut off by both borders; one bold solid shape each, no thin strands, no single threads, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
 	}
 }
