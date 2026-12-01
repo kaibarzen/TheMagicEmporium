@@ -29,6 +29,7 @@ import { Header } from "./header/Header";
 import styles from "./ItemDisplay.module.css";
 import { Embers } from "./particles/Embers";
 import { Smoke } from "./particles/Smoke";
+import { Sprites } from "./particles/sprites/Sprites";
 import { Section } from "./section/Section";
 import { SectionTier } from "./section/tier";
 import { Sparkles } from "./sparkles/Sparkles";
@@ -153,6 +154,10 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 	useCardTilt(tilts || parallax || holo, sweeps, tiltRef, glintRef);
 	const smoke = appearance.effects.smoke;
 	const embers = appearance.effects.embers;
+	// ORBIT sprites circle the header art; every other motion moves over the card
+	const sprites = appearance.effects.sprites;
+	const orbiting = sprites?.motion === "ORBIT";
+	const cardSprites = orbiting ? null : sprites;
 
 	// Header art only shows once its image has loaded (AUTO cut-outs often do not exist)
 	const headerImage = appearance.header.image;
@@ -237,6 +242,7 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 							cloudVariant={appearance.header.deco}
 							haze={appearance.header.haze}
 							runes={appearance.header.runes}
+							orbit={orbiting ? sprites : null}
 						/>
 					</div>
 				)}
@@ -276,6 +282,15 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 						)}
 						{embers !== null && (
 							<Embers style={embers.style} amount={embers.amount} />
+						)}
+						{cardSprites !== null && (
+							<Sprites
+								motion={cardSprites.motion}
+								images={cardSprites.images}
+								size={cardSprites.size}
+								amount={cardSprites.amount}
+								flap={cardSprites.flap}
+							/>
 						)}
 						<div className={`${styles.edge} ${depth.front}`} aria-hidden="true">
 							{appearance.effects.border === "CHASE" && <ChaseBorder />}

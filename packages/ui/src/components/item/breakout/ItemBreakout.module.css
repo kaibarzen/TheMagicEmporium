@@ -40,6 +40,20 @@
 	);
 }
 
+/*
+ * The box orbiting sprites circle in, centred on the item like the rune ring.
+ * Placed without translate or z-index, so it makes no stacking context and
+ * its back and front canvases fall either side of the item (z-index 2).
+ */
+.orbit {
+	position: absolute;
+	left: calc(50% - 180px);
+	top: -160px;
+	width: 360px;
+	height: 220px;
+	pointer-events: none;
+}
+
 /* Artifacts: the item ripples like air over a forge (--haze is the filter) */
 .hazy {
 	filter: var(--haze)

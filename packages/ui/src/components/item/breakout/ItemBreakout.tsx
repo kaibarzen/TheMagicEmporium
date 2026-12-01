@@ -8,6 +8,10 @@ import {
 	type CloudVariant,
 	DEFAULT_CLOUD_VARIANT,
 } from "../clouds/CloudDecoration";
+import {
+	OrbitSprites,
+	type OrbitSpritesProps,
+} from "../particles/sprites/OrbitSprites";
 import depth from "../tilt/depth.module.css";
 import { HeatHaze } from "./HeatHaze";
 import styles from "./ItemBreakout.module.css";
@@ -25,6 +29,8 @@ export interface ItemBreakoutProps {
 	haze?: HazeStyle | null;
 	/** Ring turning behind the item; none when null or left out */
 	runes?: RuneStyle | null;
+	/** Sprites circling the item, passing behind and in front of it; none when null or left out */
+	orbit?: OrbitSpritesProps | null;
 }
 
 /**
@@ -60,6 +66,16 @@ export const ItemBreakout = (props: ItemBreakoutProps): JSX.Element => {
 				src={props.src}
 				alt={props.alt}
 			/>
+			{props.orbit !== undefined && props.orbit !== null && (
+				<div className={styles.orbit}>
+					<OrbitSprites
+						images={props.orbit.images}
+						size={props.orbit.size}
+						amount={props.orbit.amount}
+						flap={props.orbit.flap}
+					/>
+				</div>
+			)}
 			<div className={styles.baseline} aria-hidden="true">
 				<div className={styles.baselineLine} />
 				<div className={styles.baselineFaint} />

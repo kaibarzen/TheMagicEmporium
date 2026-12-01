@@ -2,7 +2,6 @@ import type {
 	BackgroundEdge,
 	ItemAppearance,
 } from "@tme/shared/src/types/itemAppearance";
-import { merge } from "ts-deepmerge";
 import type { AbstractItem } from "../item/AbstractItem";
 import type { Rarity } from "../item/item.types";
 import type { Tag } from "../item/tag.types";
@@ -21,6 +20,28 @@ import type {
 } from "../schemas/themes/themeAppearance.schema";
 
 /**
+ * A picked value with {backgroundPath} expanded in every string it holds, so
+ * a whole object pick (such as sprites and their images) resolves like a
+ * plain image path. Returns a copy, so rolled appearances never share an object.
+ */
+const expandPaths = (value: unknown): unknown => {
+	if (typeof value === "string") {
+		return generateBackgroundUrl(value);
+	}
+	if (Array.isArray(value)) {
+		return value.map(expandPaths);
+	}
+	if (typeof value === "object" && value !== null) {
+		const expanded: Record<string, unknown> = {};
+		for (const [key, field] of Object.entries(value)) {
+			expanded[key] = expandPaths(field);
+		}
+		return expanded;
+	}
+	return value;
+};
+
+/**
  * Picks one value from every pool, walking the sections recursively. A null
  * pick leaves the field out, and so does a section where every pick was null.
  */
@@ -29,8 +50,8 @@ const rollPools = (pools: object): Record<string, unknown> => {
 	for (const [key, value] of Object.entries(pools)) {
 		if (Array.isArray(value)) {
 			const picked: unknown = pickRandom(value);
-			if (typeof picked === "string") {
-				rolled[key] = generateBackgroundUrl(picked);
+			if (picked !== null) {
+				rolled[key] = expandPaths(picked);
 			}
 		} else if (typeof value === "object" && value !== null) {
 			const rolledSection = rollPools(value);
@@ -40,6 +61,46 @@ const rollPools = (pools: object): Record<string, unknown> => {
 		}
 	}
 	return rolled;
+};
+
+/** The sections of an appearance; every field inside a section is one value */
+const SECTIONS = [
+	"colors",
+	"background",
+	"header",
+	"icon",
+	"effects",
+] as const satisfies readonly (keyof ItemAppearance)[];
+
+type Section = (typeof SECTIONS)[number];
+
+/** Both versions of one section laid together, the rolled fields winning */
+const overlaySection = <K extends Section>(
+	base: ItemAppearance,
+	rolled: ItemAppearance,
+	section: K,
+): ItemAppearance[K] => {
+	return { ...base[section], ...rolled[section] };
+};
+
+/**
+ * Lays a rolled appearance over another: every section keeps the fields the
+ * roll leaves out, and every rolled field replaces the old value whole, so an
+ * object value such as an edge or sprites never mixes with the one it replaces.
+ */
+const overlayAppearance = (
+	base: ItemAppearance,
+	rolled: ItemAppearance,
+): ItemAppearance => {
+	const overlaid: ItemAppearance = { ...base, ...rolled };
+	for (const section of SECTIONS) {
+		if (base[section] !== undefined && rolled[section] !== undefined) {
+			Object.assign(overlaid, {
+				[section]: overlaySection(base, rolled, section),
+			});
+		}
+	}
+	return overlaid;
 };
 
 /** A fresh turned-off edge, so rolled appearances never share an object */
@@ -167,18 +228,18 @@ export class Theme {
 		if (this.edge === null) {
 			return appearance;
 		}
-		return merge(appearance, { background: rollEdge(this.edge) });
+		return overlayAppearance(appearance, { background: rollEdge(this.edge) });
 	};
 
 	/**
 	 * Themes the item: records the theme, lays a freshly rolled appearance
-	 * over the item's own and describes it if the theme picked a description.
+	 * over the item's own (each rolled field replacing the item's whole) and describes it if the theme picked a description.
 	 * Returns the name pattern the theme picked, or null to keep the default
 	 * name.
 	 */
 	public applyTo = (item: AbstractItem): string | null => {
 		item.theme = this.identifier;
-		item.appearance = merge(item.appearance, this.rollAppearance());
+		item.appearance = overlayAppearance(item.appearance, this.rollAppearance());
 		const description = this.rollDescription();
 		if (description !== null) {
 			item.description = description;

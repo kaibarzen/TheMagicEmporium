@@ -7,6 +7,44 @@
 	border-radius: 4px;
 }
 
+/* Sprites sit above the text like the embers; themes keep them small or few, so they never hide it */
+.sprites {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 20;
+	border-radius: 4px;
+}
+
+/*
+ * Orbiting sprites fill whatever box their parent gives them. The box makes
+ * no stacking context (no z-index, transform, opacity or filter), so the two
+ * canvases stack in the parent's: the far half of the ring behind its
+ * z-index 2 header art, the near half in front of it.
+ */
+.orbit {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.orbitBack,
+.orbitFront {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.orbitBack {
+	z-index: 1;
+}
+
+.orbitFront {
+	z-index: 3;
+}
+
 /*
  * Rising smoke sits behind the text and fades out toward the top, so it gathers
  * around the bottom of the card and never clouds the header.

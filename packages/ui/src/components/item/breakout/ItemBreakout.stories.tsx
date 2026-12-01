@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Icon } from "@tme/library/src/item/icon";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_COLOR } from "@tme/library/src/item/rarity";
+import { generateBackgroundUrl } from "@tme/library/src/misc/generateBackgroundUrl";
 import { HAZE_STYLES, RUNE_STYLES } from "@tme/shared/src/types/itemAppearance";
 import { CloudVariant, DEFAULT_CLOUD_VARIANT } from "../clouds/CloudDecoration";
 import { metalStyle } from "../metal/metal";
@@ -25,6 +26,7 @@ const meta = {
 		cloudVariant: DEFAULT_CLOUD_VARIANT,
 		haze: null,
 		runes: null,
+		orbit: null,
 	},
 	argTypes: {
 		cloudVariant: { control: "select", options: Object.values(CloudVariant) },
@@ -48,6 +50,7 @@ const meta = {
 				cloudVariant={args.cloudVariant}
 				haze={args.haze}
 				runes={args.runes}
+				orbit={args.orbit}
 			/>
 		</div>
 	),
@@ -96,5 +99,24 @@ export const HanziRuneRing: Story = {
 		alt: "Greatsword",
 		rarityColor: RARITY_COLOR[Rarity.Artifact],
 		runes: "HANZI",
+	},
+};
+
+/** Sprites circling the item on a tilted ring, behind it on the far side and in front on the near side */
+export const Orbit: Story = {
+	args: {
+		src: getCutoutUrl(Icon.Greatsword),
+		alt: "Greatsword",
+		rarityColor: RARITY_COLOR[Rarity.Legendary],
+		orbit: {
+			images: [1, 2, 3, 4].map((index) => {
+				return generateBackgroundUrl(
+					`{backgroundPath}/themes/infested/infestedSpider${index}.png`,
+				);
+			}),
+			size: "MEDIUM",
+			amount: 6,
+			flap: null,
+		},
 	},
 };

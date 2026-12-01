@@ -39,6 +39,19 @@ file name without the extension:
         "detail": null                    # no styleReference: frames use the item icon references
     }
 
+    "infestedSpider": {
+        "file": "apps/core/public/backgrounds/themes/infested/infestedSpider.png",
+        "workflow": "sprite-sheet",       # four sprites in a 2x2 grid, sliced into infestedSpider1.png..4.png
+        "aspect": "1:1",
+        "resolution": "1K",
+        "seed": 42,
+        "subject": "...",                 # one subject, painted four times, seen from above and facing up
+        "palette": "...",
+        "detail": null,
+        "backdrop": "green",              # always: several subjects on one sheet are keyed out locally
+        "turn": {"2": 180}                # optional: degrees to turn a sprite (by number) that came out not facing up
+    }
+
 styleReference replaces the two item icon references of background-edge with
 the given image, keeping rough-brush.jpg as the second reference, so an edge
 matches the art it sits on instead of the item icons.
@@ -56,6 +69,10 @@ every background of its family at card size, written to
 tools/comfy/out/previews/<key>.jpg, to check that it reads as foreground in
 front of each one. Every run spends partner credits (Nano Banana, plus Recraft
 for edges).
+
+A sprite sheet is sliced into one PNG per grid cell, trimmed to its subject,
+next to the entry's file (infestedSpider.png -> infestedSpider1.png ...), and
+previewed at card sizes in tools/comfy/out/previews/<key>.png.
 
 To review a whole family's edges against its backgrounds without a run:
 
@@ -252,17 +269,26 @@ def run(wf: dict, key: str) -> dict:
     return env["data"]["outputs_by_node"]
 
 
-def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
-    raw = OUT / "theme-art" / f"{key}.png"
-    raw.parent.mkdir(parents=True, exist_ok=True)
-    raw.write_bytes(painted)
-
-    target = REPO / entry["file"]
+def back_up(target: Path) -> None:
+    """Copies a file about to be overwritten into a timestamped backup folder, and makes sure its folder exists."""
     if target.exists():
         backup = OUT / "backups" / time.strftime("%Y%m%d-%H%M%S") / target.relative_to(REPO)
         backup.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(target, backup)
     target.parent.mkdir(parents=True, exist_ok=True)
+
+
+def save_raw(key: str, painted: bytes) -> None:
+    raw = OUT / "theme-art" / f"{key}.png"
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.write_bytes(painted)
+
+
+def save(entry: dict, key: str, painted: bytes, final: bytes) -> Path:
+    save_raw(key, painted)
+
+    target = REPO / entry["file"]
+    back_up(target)
 
     image = Image.open(io.BytesIO(final))
     if "crop" in entry:
@@ -312,6 +338,78 @@ def check_frame(key: str, target: Path) -> None:
         print("WARNING: the frame covers the middle of the icon. Look for an object painted in the middle or a shape reaching too far in, and retry with a new seed.")
     elif covered > FRAME_CENTRE_OK:
         print("CONFIRM: the frame reaches into the middle of the icon. Show the preview to the user and ask before keeping it.")
+
+
+# A sprite sheet holds SPRITE_GRID x SPRITE_GRID sprites, one centred in each cell
+SPRITE_GRID = 2
+# Longest side (px) a sprite is saved at: the card draws them at up to 60px, twice that on high-density screens
+SPRITE_MAX_SIZE = 160
+# Transparent margin (px) kept round a trimmed sprite, so its soft edge isn't cut
+SPRITE_PADDING = 4
+# Alpha above which a pixel counts as part of a sprite when trimming
+SPRITE_ALPHA_FLOOR = 24
+# Sizes (px) the sprite preview shows every sprite at: the card's TINY to LARGE range
+SPRITE_PREVIEW_SIZES = [12, 22, 36, 60]
+
+
+def sprite_paths(entry: dict) -> list[Path]:
+    """Where a sprite sheet's sprites are saved: the entry's file with the sprite's number before the extension."""
+    target = REPO / entry["file"]
+    return [target.with_name(f"{target.stem}{index}{target.suffix}") for index in range(1, SPRITE_GRID * SPRITE_GRID + 1)]
+
+
+def slice_sprites(sheet: Image.Image) -> list[Image.Image]:
+    """Cuts a keyed sprite sheet into its grid cells and trims each one to its subject."""
+    cell_w, cell_h = sheet.width // SPRITE_GRID, sheet.height // SPRITE_GRID
+    sprites = []
+    for row in range(SPRITE_GRID):
+        for column in range(SPRITE_GRID):
+            cell = sheet.crop((column * cell_w, row * cell_h, (column + 1) * cell_w, (row + 1) * cell_h))
+            box = cell.getchannel("A").point(lambda value: 255 if value > SPRITE_ALPHA_FLOOR else 0).getbbox()
+            if box is None:
+                sys.exit(f"Sprite cell {row + 1},{column + 1} is empty; retry with a new seed")
+            if box[0] == 0 or box[1] == 0 or box[2] == cell_w or box[3] == cell_h:
+                print(f"WARNING: sprite {row * SPRITE_GRID + column + 1} touches the edge of its cell, so it may be cut off or carry part of a neighbour. Check the preview.")
+            left, top = max(0, box[0] - SPRITE_PADDING), max(0, box[1] - SPRITE_PADDING)
+            right, bottom = min(cell_w, box[2] + SPRITE_PADDING), min(cell_h, box[3] + SPRITE_PADDING)
+            sprite = cell.crop((left, top, right, bottom))
+            sprite.thumbnail((SPRITE_MAX_SIZE, SPRITE_MAX_SIZE), Image.LANCZOS)
+            sprites.append(sprite)
+    return sprites
+
+
+def save_sprites(entry: dict, key: str, painted: bytes, final: bytes) -> list[Path]:
+    """Slices a keyed sprite sheet and writes one PNG per sprite, backing up the old ones."""
+    save_raw(key, painted)
+    sheet = Image.open(io.BytesIO(final)).convert("RGBA")
+    paths = sprite_paths(entry)
+    turns = entry.get("turn", {})
+    for index, (sprite, path) in enumerate(zip(slice_sprites(sheet), paths), start=1):
+        degrees = turns.get(str(index), 0)
+        if degrees:
+            # Counter-clockwise in PIL, so negate: "turn" is clockwise like the card's angles
+            sprite = sprite.rotate(-degrees, expand=True)
+        back_up(path)
+        sprite.save(path, optimize=True)
+    return paths
+
+
+def preview_sprites(key: str, paths: list[Path]) -> Path:
+    """Lays every sprite at every card size on the card's dark colour: a row per size."""
+    sprites = [Image.open(path).convert("RGBA") for path in paths]
+    cell = max(SPRITE_PREVIEW_SIZES) + SHEET_GAP
+    preview = Image.new("RGBA", (len(sprites) * cell + SHEET_GAP, len(SPRITE_PREVIEW_SIZES) * cell + SHEET_GAP), (*SHEET_COLOUR, 255))
+    for row, size in enumerate(SPRITE_PREVIEW_SIZES):
+        for column, sprite in enumerate(sprites):
+            small = sprite.copy()
+            small.thumbnail((size, size), Image.LANCZOS)
+            x = SHEET_GAP + column * cell + (cell - SHEET_GAP - small.width) // 2
+            y = SHEET_GAP + row * cell + (cell - SHEET_GAP - small.height) // 2
+            preview.alpha_composite(small, (x, y))
+    path = OUT / "previews" / f"{key}.png"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    preview.save(path)
+    return path
 
 
 # The card the edge sheet imitates: 460px wide like the item card, at the 2:3 of the
@@ -390,13 +488,15 @@ def main() -> None:
     if entry is None:
         sys.exit(f"No entry for {args.key!r} in {PROMPTS.relative_to(REPO)}; add one first.")
     seed = args.seed or entry["seed"]
+    if entry["workflow"] == "sprite-sheet" and entry.get("backdrop") != "green":
+        sys.exit("A sprite sheet needs \"backdrop\": \"green\": Recraft can drop some of several subjects on one sheet")
 
     if args.rekey:
         if not entry.get("backdrop"):
             sys.exit("--rekey only works for entries with a backdrop; Recraft cutouts need a new run")
         painted = (OUT / "theme-art" / f"{args.key}.png").read_bytes()
         final = key_out_green(painted)
-    elif entry["workflow"] in ("background-edge", "icon-frame"):
+    elif entry["workflow"] in ("background-edge", "icon-frame", "sprite-sheet"):
         outputs = run(edge_workflow(args.key, entry, seed), args.key)
         painted = read_output(outputs["5"][0])
         final = key_out_green(painted) if entry.get("backdrop") else read_output(outputs["7"][0])
@@ -406,6 +506,13 @@ def main() -> None:
         final = painted
     else:
         sys.exit(f"Unknown workflow {entry['workflow']!r} for {args.key!r}")
+
+    if entry["workflow"] == "sprite-sheet":
+        paths = save_sprites(entry, args.key, painted, final)
+        preview = preview_sprites(args.key, paths)
+        print(f"sprites at card sizes: {preview.relative_to(REPO)}. Check every sprite reads at the smallest size and faces up.")
+        print(f"ok: {', '.join(str(path.relative_to(REPO)) for path in paths)} (seed {seed}); raw painting in {(OUT / 'theme-art').relative_to(REPO)}/")
+        return
 
     target = save(entry, args.key, painted, final)
     if entry["workflow"] == "icon-frame":

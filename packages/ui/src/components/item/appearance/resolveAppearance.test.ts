@@ -13,6 +13,7 @@ import {
 	emberAmount,
 	fullSmokeAmount,
 	SMOKE_AMOUNT,
+	spriteAmount,
 } from "../particles/particleAmount";
 import { sparkleAmount } from "../sparkles/sparkleDensity";
 import { cycleAccent, cycleMetal } from "./colorCycle";
@@ -743,6 +744,133 @@ describe("resolveAppearance", () => {
 			style: "GOLDEN",
 			amount: emberAmount(item.primary.length),
 		});
+	});
+
+	it("shows no sprites when left on AUTO", () => {
+		// ARRANGE & ACT
+		const appearance = resolveAppearance(new AbstractItem());
+
+		// ASSERT
+		expect(appearance.effects.sprites).toBeNull();
+	});
+
+	it("shows no sprites when they are NONE", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { effects: { sprites: "NONE" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites).toBeNull();
+	});
+
+	it("sends small, flat sprites at a medium amount unless told otherwise", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.primary = veryRarePerfectFixture.primary;
+		item.appearance = {
+			effects: { sprites: { motion: "CRAWL", images: ["spider.png"] } },
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites).toEqual({
+			motion: "CRAWL",
+			images: ["spider.png"],
+			size: "SMALL",
+			amount: spriteAmount("CRAWL", "MEDIUM", item.primary.length),
+			flap: null,
+		});
+	});
+
+	it("keeps the chosen flap", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			effects: {
+				sprites: { motion: "WANDER", images: ["moth.png"], flap: "WINGS" },
+			},
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites?.flap).toBe("WINGS");
+	});
+
+	it("keeps sprites flat when their flap is NONE", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			effects: {
+				sprites: { motion: "FALL", images: ["coin.png"], flap: "NONE" },
+			},
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites?.flap).toBeNull();
+	});
+
+	it("shows sprites instead of embers when both are set", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			effects: {
+				embers: "BLACK",
+				sprites: { motion: "CRAWL", images: ["spider.png"] },
+			},
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites?.motion).toBe("CRAWL");
+		expect(appearance.effects.embers).toBeNull();
+	});
+
+	it("keeps the embers when the sprites are NONE", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = { effects: { embers: "BLACK", sprites: "NONE" } };
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.embers?.style).toBe("BLACK");
+	});
+
+	it("keeps the chosen sprite size and amount", () => {
+		// ARRANGE
+		const item = new AbstractItem();
+		item.appearance = {
+			effects: {
+				sprites: {
+					motion: "FALL",
+					images: ["petal.png"],
+					size: "LARGE",
+					amount: "STRONG",
+				},
+			},
+		};
+
+		// ACT
+		const appearance = resolveAppearance(item);
+
+		// ASSERT
+		expect(appearance.effects.sprites?.size).toBe("LARGE");
+		expect(appearance.effects.sprites?.amount).toBe(
+			spriteAmount("FALL", "STRONG", 0),
+		);
 	});
 
 	it("keeps a holo gleam as chosen", () => {

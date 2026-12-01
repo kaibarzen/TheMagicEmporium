@@ -32,7 +32,7 @@ Themes live in pack files under `themes`, next to `modifiers` and `templates`. T
 
 1. The forge template decides **how often** an item rolls a theme (`appearance.theme`, a 0–1 chance per template).
 2. Among the themes whose `application` fits the item (its rarity and tags), the forge picks one by `weight`.
-3. The theme's appearance is laid over the item's own. Fields the theme leaves out keep what the item already has, such as the background of its modifiers or `AUTO`.
+3. The theme's appearance is laid over the item's own. Fields the theme leaves out keep what the item already has, such as the background of its modifiers or `AUTO`. Every field the theme rolls replaces the item's value whole: a rolled edge or set of sprites never mixes with the one it replaces (an old `size` or `blur` doesn't leak through, image lists don't add up).
 4. If the theme has `name` patterns, one of them names the item.
 5. If the theme has `description`s, one of them describes the item.
 6. The rolled look, name and description are stored on the item, along with the theme's identifier. Changing a theme later only affects items forged afterwards, so never rename or delete art a shipped theme points at: forged items keep its path.
@@ -42,6 +42,8 @@ Themes roll after modifiers, so tags a modifier adds through `applies` count for
 ### Pools
 
 Every appearance value is a list, and the forge picks one entry at random. A `null` entry leaves the field as it is. `"smoke": ["BLACK", null]` means "black smoke half the time, otherwise whatever the item already had". Repeat an entry to make it more likely.
+
+A pool entry can be a whole object where the field takes one: every entry of a `sprites` pool is a complete set of sprites (motion, images, size, amount), and `"NONE"` turns them off. `{backgroundPath}` works in every string inside such an object.
 
 ### Name Patterns
 
@@ -77,8 +79,8 @@ Themes come in three strengths. Each strength covers two neighbouring rarities, 
 | Strength     | Rarities             | Art (name, background, edges)                                        | Effects                                                                                                        |
 |--------------|----------------------|----------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | **QUIET**    | Common, Uncommon     | Name guaranteed, every other piece a chance                          | None                                                                                                           |
-| **MODERATE** | Rare, Very Rare      | Name and the theme's main piece guaranteed, the rest a good chance   | Mild ones, each a chance: `LIGHT` / `PARTIAL` blur, bottom smoke (`WHITE`, `BLACK`), `SWEEP` gleam, `MILD` sparkles |
-| **LOUD**     | Very Rare, Legendary | Everything guaranteed, all at once                                   | Loud ones, several at once: embers, full smoke, `HOLO`, `PARALLAX`, `WOBBLE`, `GLITCH`, `SHATTERED`, strong tilt |
+| **MODERATE** | Rare, Very Rare      | Name and the theme's main piece guaranteed, the rest a good chance   | Mild ones, each a chance: `LIGHT` / `PARTIAL` blur, bottom smoke (`WHITE`, `BLACK`), `SWEEP` gleam, `MILD` sparkles, a few `MILD` sprites |
+| **LOUD**     | Very Rare, Legendary | Everything guaranteed, all at once                                   | Loud ones, several at once: embers, full smoke, `HOLO`, `PARALLAX`, `WOBBLE`, `GLITCH`, `SHATTERED`, strong tilt, sprites at full strength |
 
 How often an item rolls a theme at all is set per forge template (`appearance.theme`).
 
@@ -107,6 +109,14 @@ Put every top and bottom image of the family into the one pool, so either side c
 
 Give every piece of art at least two images, so two cards with the same theme rarely look alike.
 
+#### One Particle Layer at a Time
+
+A card shows sprites or embers, never both: two layers of things moving over the text were too busy (Infested's crawling spiders under rising specks). When sprites roll, the card drops the embers.
+
+That makes "one or the other" easy to write. Give the sprites a pool with `null` misses and keep an ember pool: whenever the sprites miss, the embers show. Infested LOUD has two spider entries and one `null` next to its embers, so two in three LOUD cards crawl with spiders and the rest get rising specks or stars.
+
+Smoke and sparkles aren't affected: smoke is a haze behind the text and sparkles are faint twinkles, so neither competes with sprites.
+
 #### Every Strength Frames the Icon
 
 `icon.frame` is a square image laid over the item's icon on the pull cards, art around the borders with a clear centre. It is how a player tells a themed item apart before opening it, so it is **guaranteed at every strength**: never pad its pool with `null`. Every theme family needs **at least two frames**, shared by all its strengths, so two themed items rarely carry the same one. Give them different compositions, never symmetrical, painted as rough as the item icons they sit on, not as detailed as the background art. Follow [Recipe for icon frames](../tools/comfy/README.md#recipe-for-icon-frames) to get them right on the first run.
@@ -120,6 +130,50 @@ Give every piece of art at least two images, so two cards with the same theme ra
 	]
 }
 ```
+
+#### Sprites Belong to the Theme
+
+`effects.sprites` sends small painted things over the card: the theme's own creatures or bits, such as Infested's spiders crawling along the border. They are what makes a theme's motion its own, where embers and smoke look alike on every theme, so give a theme sprites whenever it has something that could move.
+
+```json
+"sprites": [
+	{
+		"motion": "CRAWL",
+		"images": [
+			"{backgroundPath}/themes/infested/infestedSpider1.png",
+			"{backgroundPath}/themes/infested/infestedSpider2.png",
+			"{backgroundPath}/themes/infested/infestedSpider3.png",
+			"{backgroundPath}/themes/infested/infestedSpider4.png"
+		],
+		"size": "SMALL",
+		"amount": "STRONG"
+	},
+	null
+]
+```
+
+- **`motion`** picks how they move. Pick the one the real thing would do:
+
+  | Motion | How it moves | Fits |
+  |---|---|---|
+  | `CRAWL` | walks along the inside of the border in fits and starts | spiders, beetles, ants |
+  | `FALL` | flutters down from the top, swaying and tumbling | petals, leaves, ash, snow |
+  | `RISE` | floats up from the bottom, upright | bubbles, souls |
+  | `WANDER` | winds over the whole card, fading in and out | fireflies, moths, motes |
+  | `DRIP` | swells on the top border, then falls faster and faster and fades | blood, honey, syrup, slime |
+  | `SPROUT` | pops out of the border, stays a while, shrinks away | toadstools, buds, frost crystals, eyes |
+  | `GUST` | blows across from left to right in gusts, tumbling | sand, ash, cinders, leaves |
+  | `BUZZ` | hovers, darts a short hop, hovers again | bees, flies, gnats |
+  | `ORBIT` | circles the header art on a tilted ring, passing behind and in front of it | sigils, wisps, coins |
+
+  `ORBIT` needs header art: a card without any shows no sprites. Its amount doesn't grow with the card, since the header art is the same size on every card.
+- **`images`**: all four sprites of the theme's sprite sheet, so they don't look cloned. Every sprite is painted facing up: `CRAWL`, `WANDER`, `BUZZ` and `ORBIT` turn it to face where it goes, `SPROUT` points it away from the border it grows out of (so paint its base at the bottom), and `DRIP` keeps it upright (so paint a drop with its tip up).
+- **`flap`** (`WINGS` or `COIN`, default `NONE`) squashes the sprite across its width as it moves. `WINGS` beats quickly, for butterflies and moths seen from above. `COIN` turns it over slowly, showing its back mirrored, for coins, leaves or cards. It works with every motion.
+- **`size`** (`TINY` to `LARGE`, default `SMALL`) is a range, and every sprite rolls its own size in it, mostly toward the small end. A few big ones among many small ones comes for free.
+- **`amount`** (`MILD` to `EXTREME`, default `MEDIUM`) grows with the card like the sparkles.
+- Sprites are an effect, so they follow the rarity rules: none on QUIET, a chance of `MILD` ones on MODERATE, and on LOUD either guaranteed or shared with the embers (see [One Particle Layer at a Time](#one-particle-layer-at-a-time)). They sit above the text, so keep MODERATE's to `TINY` or `SMALL`.
+
+Make the sprites with the [sprite sheet recipe](../tools/comfy/README.md#recipe-for-sprite-sheets): one run paints all four. How sprites are built, and how to add a motion, is in [Card Effects](CardEffects.md#sprites).
 
 Leave `header.deco` and `corners` out of themes. They belong to the card's frame, which stays the same on every card. Custom ones were tried and clashed with it.
 
@@ -285,6 +339,7 @@ A full theme needs at least eight images: two of every card piece and at least t
 | Bottom edge |   2   | 9:16 transparent png           | two tentacles twisted like a grip; one coiled tentacle    |
 | Top edge    |   2   | 9:16 transparent png           | three dripping tentacles; a hook and a loop               |
 | Icon frame  |  2+   | 1:1 transparent png            | one along the top; one down the side; one wrapping        |
+| Sprites     |   4   | one 1:1 sheet, sliced          | (Infested: four spiders seen from above)                  |
 
 Make both top and bottom edges even though a card only ever shows one of them: it keeps cards with the same theme varied.
 
@@ -313,7 +368,8 @@ Follow [Theme art](../tools/comfy/README.md#theme-art) in the ComfyUI README. In
 2. Once the background is approved, add every other image's entry to `tools/comfy/themes/theme-art.json`. The approved background is the style anchor: every edge uses it as its `styleReference`, so edges are painted in the same brushwork.
 3. Generate the edges and the second background one at a time, reviewing each result before the next run. `theme_art.py` lays each new edge over every background of its family; check that sheet, not only the cutout (see [Edges Are Foreground](#edges-are-foreground-not-a-second-scene)).
 4. Generate at least two icon frames with the [icon frame recipe](../tools/comfy/README.md#recipe-for-icon-frames). They do **not** use the background as `styleReference`: they sit on the item icon at 130px, so they are painted in the icon style. Check each one's 130px preview before the next run.
-5. A full art set costs about nine partner runs at 1K, plus a retry or two for results with obvious flaws. One 1K run costs about 14 credits (Infested, 2026-12-01).
+5. If the theme has something that could move, generate one sprite sheet with the [sprite sheet recipe](../tools/comfy/README.md#recipe-for-sprite-sheets) and check its preview at card sizes.
+6. A full art set costs about nine partner runs at 1K (ten with a sprite sheet), plus a retry or two for results with obvious flaws. One 1K run costs about 14 credits (Infested, 2026-12-01).
 
 #### One Background, Then Consent
 

@@ -129,6 +129,85 @@ export const EMBER_STYLES = [
 ] as const;
 
 /**
+ * How painted sprites move over the card.
+ * - CRAWL walks along the inside of the card's border in fits and starts,
+ *   turning to face where it goes, like spiders or beetles
+ * - FALL flutters down from the top, swaying and tumbling, like petals,
+ *   leaves or ash
+ * - RISE floats up from the bottom, swaying gently, like bubbles or souls
+ * - WANDER drifts over the whole card on winding paths, fading in and out,
+ *   like fireflies or moths
+ * - DRIP swells on the top border, then falls faster and faster and fades,
+ *   like blood, honey, syrup or slime
+ * - SPROUT grows out of the border at a random spot, stays a while and
+ *   shrinks away, like toadstools, buds, frost crystals or opening eyes
+ * - GUST blows across the card from left to right in waves, tumbling, like
+ *   sand, ash, cinders or leaves in the wind
+ * - BUZZ hovers, darts a short hop and hovers again, like bees or flies
+ * - ORBIT circles the header art on a tilted ring, passing behind it and in
+ *   front of it, like sigils, wisps or coins; it needs header art, so a card
+ *   without any shows none
+ */
+export type SpriteMotion = (typeof SPRITE_MOTIONS)[number];
+
+/** Every SpriteMotion, for validating pack data */
+export const SPRITE_MOTIONS = [
+	"CRAWL",
+	"FALL",
+	"RISE",
+	"WANDER",
+	"DRIP",
+	"SPROUT",
+	"GUST",
+	"BUZZ",
+	"ORBIT",
+] as const;
+
+/**
+ * How a sprite squashes across its width as it moves, faking a turn the flat
+ * image can't show.
+ * - WINGS beats quickly, as if the sprite's wings flap (butterflies, moths)
+ * - COIN turns over slowly, showing its back mirrored (coins, leaves, cards)
+ */
+export type SpriteFlap = (typeof SPRITE_FLAPS)[number];
+
+/** Every SpriteFlap, for validating pack data */
+export const SPRITE_FLAPS = ["WINGS", "COIN"] as const;
+
+/**
+ * Size range of painted sprites, from TINY (a crumb) to LARGE (about the
+ * size of a modifier's title). Every sprite rolls its own size within the
+ * range, mostly toward the small end, so a few large ones stand out among
+ * many small ones.
+ */
+export type SpriteSize = (typeof SPRITE_SIZES)[number];
+
+/** Every SpriteSize, for validating pack data */
+export const SPRITE_SIZES = ["TINY", "SMALL", "MEDIUM", "LARGE"] as const;
+
+/**
+ * Painted sprites that move over the card, such as spiders crawling along
+ * its border or petals falling across it. They sit above the text like the
+ * embers, so keep them small or few. ORBIT sprites circle the header art
+ * instead.
+ */
+export interface SpriteParticles {
+	motion: SpriteMotion;
+	/**
+	 * Sprite image URLs; every sprite picks one at random. Each image is one
+	 * subject on a transparent background, painted facing up: CRAWL and
+	 * WANDER turn it to face where it goes
+	 */
+	images: [string, ...string[]];
+	/** Defaults to SMALL */
+	size?: SpriteSize;
+	/** How many there are; the amount grows with the card like the sparkles. Defaults to MEDIUM */
+	amount?: Intensity;
+	/** How the sprites squash as they move, or NONE to keep them flat. Defaults to NONE */
+	flap?: "NONE" | SpriteFlap;
+}
+
+/**
  * How the card's frame cracks.
  * - GEMS spreads fractures from the corner gems along the edges
  */
@@ -312,6 +391,8 @@ export interface ItemAppearance {
 		smoke?: "AUTO" | "NONE" | SmokeStyle;
 		/** AUTO shows no embers for now. Defaults to AUTO */
 		embers?: "AUTO" | "NONE" | EmberStyle;
+		/** Painted sprites moving over the card. AUTO shows none for now. Defaults to AUTO */
+		sprites?: "AUTO" | "NONE" | SpriteParticles;
 		/** CIRCLE opens the card in a widening circle. AUTO uses CIRCLE whenever the card sparkles. Defaults to AUTO */
 		reveal?: "AUTO" | RevealStyle;
 		/** AUTO gives artifacts a CHASE border. Defaults to AUTO */

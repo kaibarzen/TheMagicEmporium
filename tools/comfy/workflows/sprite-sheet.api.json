@@ -1,0 +1,94 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "rough-brush.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 1 (tools/comfy/styles/rough-brush.jpg)"
+    }
+  },
+  "2": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "warhammer.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 2 (tools/comfy/styles/warhammer.jpg)"
+    }
+  },
+  "3": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "greatsword.jpg"
+    },
+    "_meta": {
+      "title": "Style reference 3 (tools/comfy/styles/greatsword.jpg)"
+    }
+  },
+  "4": {
+    "class_type": "GeminiNanoBanana2V2",
+    "inputs": {
+      "prompt": "Using the reference images only as a STYLE guide, paint a new image. Do not copy their subjects, composition or backgrounds. The style is a ROUGH, QUICK CONCEPT ART SKETCH, like the references: bold, loose dry-brush strokes, visible bristle texture, chunky angular brushwork. Keep detail LOW: big simple shapes and flat planes of colour, blocked in with a few confident strokes. Suggest surface details such as suckers, scales, cracks or veins with a handful of broken strokes instead of drawing every one. Edges may be rough and painterly. No polished rendering, no fine linework, no smooth gradients.\n\nSubject: One small black spider with a round body and eight thick legs\nUse following color palette: near-black slime, streaky violet and acid-green highlights, deep indigo shadows\n\nComposition: this image is a sprite sheet of small things that move over a card in a game. Paint exactly four separate copies of the subject in a 2 by 2 grid, one centred in each quarter of the image, each filling about half of its quarter, well apart from the others, so no two touch and none reaches the edges of its quarter. Vary them a little: different poses and slightly different shapes, all at the same size and in the same view. Paint every one seen from directly above, in a flat top-down view, with its front pointing straight UP toward the top of the image, so the game can turn it to face where it moves. Each one is shown tiny, about 20 to 60 pixels wide, so paint it like the item icons of the references: only a few big, thick, chunky shapes, blocked in with broad strokes, that stay readable at that size. No thin parts, no fine strands, no small details. Strong value and colour contrast against the background.\n\nBackground: perfectly flat, plain, solid pure white, with no brush strokes, no texture, no splatter, no paint specks, no shadow under the subjects, no ground. Nothing else in the image: no second kind of subject, no particles, no text, no grid lines, no drawn borders.",
+      "model": "Gemini Nano Banana 2.1",
+      "model.aspect_ratio": "1:1",
+      "model.resolution": "1K",
+      "model.thinking_level": "MEDIUM",
+      "model.images.image_1": [
+        "1",
+        0
+      ],
+      "model.images.image_2": [
+        "2",
+        0
+      ],
+      "model.images.image_3": [
+        "3",
+        0
+      ],
+      "seed": 42,
+      "response_modalities": "IMAGE"
+    },
+    "_meta": {
+      "title": "Sprite sheet (Nano Banana 2.1)"
+    }
+  },
+  "5": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "filename_prefix": "tme/sprites"
+    },
+    "_meta": {
+      "title": "Save painted sprite sheet"
+    }
+  },
+  "6": {
+    "class_type": "RecraftRemoveBackgroundNode",
+    "inputs": {
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Recraft Remove Background"
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "tme/sprites_cutout"
+    },
+    "_meta": {
+      "title": "Save cutout (transparent PNG)"
+    }
+  }
+}

@@ -287,6 +287,138 @@ describe("Theme", () => {
 		);
 	});
 
+	it("rolls sprites as one whole value with their images in the module", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				effects: {
+					sprites: [
+						{
+							motion: "CRAWL",
+							images: ["{backgroundPath}/themes/test/bug.png"],
+							size: "TINY",
+						},
+					],
+				},
+			},
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		const sprites = appearance.effects?.sprites;
+		if (typeof sprites !== "object") {
+			throw new Error("Expected rolled sprites");
+		}
+		expect(sprites.motion).toBe("CRAWL");
+		expect(sprites.size).toBe("TINY");
+		expect(sprites.images[0]).toEndWith("/backgrounds/themes/test/bug.png");
+	});
+
+	it("rolls NONE from a sprites pool", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: { effects: { sprites: ["NONE"] } },
+		});
+
+		// ACT
+		const appearance = theme.rollAppearance();
+
+		// ASSERT
+		expect(appearance.effects?.sprites).toBe("NONE");
+	});
+
+	it("rejects sprites that move in a way the card does not know", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: {
+				effects: { sprites: [{ motion: "TELEPORT", images: ["bug.png"] }] },
+			},
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
+	it("rejects sprites that flap in a way the card does not know", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: {
+				effects: {
+					sprites: [{ motion: "WANDER", images: ["moth.png"], flap: "SPIN" }],
+				},
+			},
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
+	it("rejects sprites without images", () => {
+		// ARRANGE
+		const invalid = definition({
+			appearance: { effects: { sprites: [{ motion: "FALL", images: [] }] } },
+		});
+
+		// ACT
+		const theme = Theme.create(invalid, true);
+
+		// ASSERT
+		expect(theme).toBeNull();
+	});
+
+	it("replaces the item's sprites whole instead of mixing them", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: {
+				effects: { sprites: [{ motion: "CRAWL", images: ["bug.png"] }] },
+			},
+		});
+		const item = new AbstractItem();
+		item.appearance = {
+			effects: {
+				sprites: { motion: "FALL", images: ["petal.png"], size: "LARGE" },
+			},
+		};
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.appearance.effects?.sprites).toEqual({
+			motion: "CRAWL",
+			images: ["bug.png"],
+		});
+	});
+
+	it("keeps the item's fields the theme leaves alone", () => {
+		// ARRANGE
+		const theme = createTheme({
+			appearance: { effects: { embers: ["FIRE"] } },
+		});
+		const item = new AbstractItem();
+		item.appearance = {
+			background: { image: "cave.jpg" },
+			effects: { smoke: "BLACK" },
+		};
+
+		// ACT
+		theme.applyTo(item);
+
+		// ASSERT
+		expect(item.appearance).toEqual({
+			background: { image: "cave.jpg" },
+			effects: { smoke: "BLACK", embers: "FIRE" },
+		});
+	});
+
 	it("rejects a theme that sets the top and bottom edges separately", () => {
 		// ARRANGE
 		const invalid = definition({

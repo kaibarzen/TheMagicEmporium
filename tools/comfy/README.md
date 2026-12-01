@@ -33,6 +33,7 @@ If no partner node can do a job, ask before reaching for anything else.
 | --- | --- | --- |
 | [`armor-background.api.json`](workflows/armor-background.api.json) | `output/tme/armor_*.png` | Generates a single 1:1 armor background from a text description, styled after the base style. |
 | [`background-edge.api.json`](workflows/background-edge.api.json) | `output/tme/edge_*.png`, `output/tme/edge_cutout_*.png` | Paints one big, close-up subject growing out of the top or bottom edge of an item card (`appearance.background.top`/`bottom`), as a rough sketch on flat white, and also saves its transparent cutout. |
+| [`sprite-sheet.api.json`](workflows/sprite-sheet.api.json) | `output/tme/sprites_*.png` | Paints four copies of one small subject in a 2×2 grid, seen from above and facing up, as rough icon-style sprites; `theme_art.py` keys them out and slices them (see [Recipe for sprite sheets](#recipe-for-sprite-sheets)). |
 | [`modifier-icon.api.json`](workflows/modifier-icon.api.json) | `output/tme/modifier_*.png` | Repaints an existing modifier icon (linear, unique, …) in the base style, cut out to a transparent PNG. |
 | [`item-icon.api.json`](workflows/item-icon.api.json) | `output/tme/icon_*.png`, `output/tme/icon_cutout_*.png` | Paints a new item icon on a coloured brush-burst background, as a rough, low-detail concept sketch, and also saves its transparent cutout. |
 | [`item-repaint.api.json`](workflows/item-repaint.api.json) | `output/tme/repaint_*.png`, `output/tme/repaint_cutout_*.png` | Edits an existing item icon from a one-line instruction (new material, colours, a fixed part) while keeping its outline and composition, and also saves its transparent cutout. |
@@ -94,6 +95,8 @@ Backgrounds (`armor-background`) use the `description`, `palette` and `aspect` (
 Keep theme edges at LOW detail (`detail: null`) even at 9:16: the background art they sit on is rough too.
 
 Icon frames (`icon-frame`) take the same fields as a theme edge, without `edge` and `crop`, at `1:1`. See [Recipe for icon frames](#recipe-for-icon-frames).
+
+Sprite sheets (`sprite-sheet`) take the same fields as an icon frame, plus a required `"backdrop": "green"` and an optional `turn`. See [Recipe for sprite sheets](#recipe-for-sprite-sheets).
 
 Rock-like subjects (crystals, ice) tend to grow out of a solid mound or band along the edge, which looks bad on the card. Crop it off so the shards run straight off the border, or add "no ground, no mound, no base" to the subject.
 
@@ -191,6 +194,27 @@ Accepted frames cover 0–14% (`midnightFlowerFrame` covers 14%: only the edge o
 | Thin strands, small suckers, fine detail in the preview | Missing guard words, or a `styleReference` was set |
 | A shape starting from a flat cut away from the border | New seed; add the "starts AT a border" guard |
 | A mirrored or evenly balanced pair | New seed; make one shape "much smaller" and start it at a different corner |
+
+##### Recipe for sprite sheets
+
+Sprites are the small painted things that move over a card (`effects.sprites`, see [Sprites Belong to the Theme](../../documentation/Themes.md#sprites-belong-to-the-theme)). One `sprite-sheet` run paints four of them in a 2×2 grid at 1K; `theme_art.py` keys out the green, cuts the grid into its four cells, trims each sprite to its subject, scales it to at most 160px and saves it next to the entry's file with its number (`infestedSpider.png` → `infestedSpider1.png` … `infestedSpider4.png`). The card draws them at 6–60px. `infestedSpider` is the reference entry.
+
+**Style: like an item icon.** Like the icon frames, a sprite sheet uses the item icon references and no `styleReference`, with `detail: null`. Sprites are even smaller than a frame, so the workflow asks for a few thick, chunky shapes and nothing thinner than a finger.
+
+**Always on green.** Set `"backdrop": "green"`: the sheet is keyed out locally, which spends no Recraft credits and can't drop one of the four subjects. The script refuses a sprite sheet without it.
+
+**`subject`.** One subject, which the workflow paints four times, seen from directly above and facing up. For `SPROUT` sprites, "facing up" means standing with their base at the bottom (a toadstool, a bud); for `DRIP`, a drop with its tip up; for `WINGS`, wings spread wide to both sides, since the flap squashes across the width. Describe its silhouette with thick parts ("eight very thick, chunky, bent legs") and name the props that must not come with it ("no web, no thread, no shadow").
+
+**Contrast.** Sprites move over the theme's own backgrounds, so a dark subject needs bright marks to stand out: Infested's black spiders read on its purple art through their glowing magenta sigils and violet highlights, and almost vanish on the plain dark preview. Name those bright marks in the `palette`.
+
+**Check the preview.** The script writes every sprite at 12, 22, 36 and 60px to `tools/comfy/out/previews/<key>.png`. Every sprite must read at the smallest size, and every one must face up, since `CRAWL` and `WANDER` turn the sprite to face where it goes; a sprite facing down walks backwards.
+
+| Flaw | Fix |
+| --- | --- |
+| A sprite faces down or sideways | Set `turn` to the clockwise degrees per sprite number (`{"2": 180}`) and run with `--rekey`: it re-cuts the saved painting, without a new run |
+| `WARNING: sprite N touches the edge of its cell` | Look at the preview: it may be cut off or carry part of a neighbour. New seed if it does |
+| Thin legs or strands that vanish at 12px | New seed; add "very thick, chunky" to the parts in the subject |
+| An empty cell (the script stops) | New seed; the model painted fewer than four |
 
 #### Aspect ratio
 

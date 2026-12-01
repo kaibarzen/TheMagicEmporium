@@ -2549,7 +2549,7 @@
 						"{backgroundPath}/themes/infested/infestedNest.jpg",
 						null
 					],
-					"blur": ["PARTIAL", null],
+					"blur": ["WOBBLE"],
 					"edge": [
 						{
 							"side": "TOP",
@@ -2572,7 +2572,32 @@
 				"effects": {
 					"smoke": ["BLACK", null],
 					"gleam": ["SWEEP", null],
-					"sparkles": ["MILD", null]
+					"sparkles": ["MILD", null],
+					"sprites": [
+						{
+							"motion": "CRAWL",
+							"images": [
+								"{backgroundPath}/themes/infested/infestedSpider1.png",
+								"{backgroundPath}/themes/infested/infestedSpider2.png",
+								"{backgroundPath}/themes/infested/infestedSpider3.png",
+								"{backgroundPath}/themes/infested/infestedSpider4.png"
+							],
+							"size": "TINY",
+							"amount": "MILD"
+						},
+						{
+							"motion": "CRAWL",
+							"images": [
+								"{backgroundPath}/themes/infested/infestedSpider1.png",
+								"{backgroundPath}/themes/infested/infestedSpider2.png",
+								"{backgroundPath}/themes/infested/infestedSpider3.png",
+								"{backgroundPath}/themes/infested/infestedSpider4.png"
+							],
+							"size": "SMALL",
+							"amount": "MILD"
+						},
+						null
+					]
 				}
 			}
 		},
@@ -2619,7 +2644,7 @@
 						"{backgroundPath}/themes/infested/infested.jpg",
 						"{backgroundPath}/themes/infested/infestedNest.jpg"
 					],
-					"blur": ["WOBBLE", "PARALLAX", "PARTIAL"],
+					"blur": ["WOBBLE"],
 					"edge": [
 						{
 							"side": "TOP",
@@ -2644,7 +2669,32 @@
 					"smoke": ["BLACK", "BLACK", "BLACK_FULL"],
 					"gleam": ["SWEEP", "HOLO"],
 					"sparkles": ["MILD"],
-					"tilt": ["STRONG", null]
+					"tilt": ["STRONG", null],
+					"sprites": [
+						{
+							"motion": "CRAWL",
+							"images": [
+								"{backgroundPath}/themes/infested/infestedSpider1.png",
+								"{backgroundPath}/themes/infested/infestedSpider2.png",
+								"{backgroundPath}/themes/infested/infestedSpider3.png",
+								"{backgroundPath}/themes/infested/infestedSpider4.png"
+							],
+							"size": "SMALL",
+							"amount": "STRONG"
+						},
+						{
+							"motion": "CRAWL",
+							"images": [
+								"{backgroundPath}/themes/infested/infestedSpider1.png",
+								"{backgroundPath}/themes/infested/infestedSpider2.png",
+								"{backgroundPath}/themes/infested/infestedSpider3.png",
+								"{backgroundPath}/themes/infested/infestedSpider4.png"
+							],
+							"size": "MEDIUM",
+							"amount": "MEDIUM"
+						},
+						null
+					]
 				}
 			}
 		}

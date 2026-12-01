@@ -19,6 +19,9 @@ import type {
 	RuneStyle,
 	SmokeStyle,
 	SparkleStyle,
+	SpriteFlap,
+	SpriteMotion,
+	SpriteSize,
 } from "@tme/shared/src/types/itemAppearance";
 import { type EdgeFile, getEdgeUrl } from "../background/edgeUrl";
 import { autoHaze, autoRunes } from "../breakout/autoBreakout";
@@ -35,6 +38,7 @@ import {
 	emberAmount,
 	fullSmokeAmount,
 	SMOKE_AMOUNT,
+	spriteAmount,
 } from "../particles/particleAmount";
 import { isFullSmoke } from "../particles/smokeSystem";
 import { alwaysSparkles, autoSparkleStyle } from "../sparkles/autoSparkles";
@@ -114,10 +118,19 @@ export interface ResolvedAppearance {
 			style: SmokeStyle;
 			amount: number;
 		} | null;
-		/** Embers rising from the bottom edge, or null for none */
+		/** Embers rising from the bottom edge, or null for none. Sprites take their place: a card never shows both */
 		embers: {
 			style: EmberStyle;
 			amount: number;
+		} | null;
+		/** Painted sprites moving over the card (or round the header art, for ORBIT), or null for none */
+		sprites: {
+			motion: SpriteMotion;
+			images: string[];
+			size: SpriteSize;
+			amount: number;
+			/** How they squash as they move, or null to keep them flat */
+			flap: SpriteFlap | null;
 		} | null;
 		/** Reveal animation, or null for none */
 		reveal: Exclude<RevealStyle, "NONE"> | null;
@@ -349,6 +362,30 @@ const resolveEmbers = (
 	};
 };
 
+const resolveSprites = (
+	item: AbstractItem,
+): ResolvedAppearance["effects"]["sprites"] => {
+	const sprites = item.appearance.effects?.sprites;
+	// AUTO shows no sprites for now
+	if (sprites === undefined || sprites === "AUTO" || sprites === "NONE") {
+		return null;
+	}
+	return {
+		motion: sprites.motion,
+		images: [...sprites.images],
+		size: sprites.size ?? "SMALL",
+		amount: spriteAmount(
+			sprites.motion,
+			sprites.amount ?? "MEDIUM",
+			item.getModifiers().length,
+		),
+		flap:
+			sprites.flap === undefined || sprites.flap === "NONE"
+				? null
+				: sprites.flap,
+	};
+};
+
 const resolveReveal = (
 	reveal: "AUTO" | RevealStyle | undefined,
 	sparkles: ResolvedAppearance["effects"]["sparkles"],
@@ -391,6 +428,7 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 
 	const tilt = appearance.effects?.tilt;
 	const sparkles = resolveSparkles(item);
+	const sprites = resolveSprites(item);
 	const reveal = appearance.effects?.reveal;
 	const backgroundImage = resolveImage(appearance.background?.image);
 
@@ -423,7 +461,9 @@ export const resolveAppearance = (item: AbstractItem): ResolvedAppearance => {
 			sparkles,
 			gleam: resolveGleam(item),
 			smoke: resolveSmoke(item),
-			embers: resolveEmbers(item),
+			// One moving particle layer at a time: sprites take the embers' place
+			embers: sprites === null ? resolveEmbers(item) : null,
+			sprites,
 			reveal: resolveReveal(reveal, sparkles),
 			border: resolveStyle(appearance.effects?.border, autoBorder(item.rarity)),
 			cracks: resolveStyle(appearance.effects?.cracks, autoCracks(item.rarity)),

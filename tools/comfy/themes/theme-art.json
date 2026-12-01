@@ -1095,5 +1095,20 @@
 		"palette": "stark white and pale silvery-lilac cobwebs, jet-black spiders with a few streaky violet highlights, glowing magenta sigil markings and eyes, blue-black shadows",
 		"subject": "One thick torn sheet of white cobweb, no taller than a fifth of the image, lying flat against the top border and touching it along its whole length, hugging the borders closely and staying within the outer fifth of the image, starting AT the top-left corner and running along the top border to about two thirds of the way across, its lower edge ragged; with exactly one middle-sized jet-black spider with very thick chunky legs clinging to its far end, a simple glowing magenta sigil on its back; and one much smaller black spider poking in from the bottom-right corner, cut off by both borders; one bold solid shape each, no thin strands, no single threads, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
 		"backdrop": "green"
+	},
+	"infestedSpider": {
+		"file": "apps/core/public/backgrounds/themes/infested/infestedSpider.png",
+		"workflow": "sprite-sheet",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "jet-black body and legs with a few streaky violet highlights, one small glowing magenta sigil on the back, two tiny glowing violet eyes",
+		"subject": "One small jet-black spider with a round, fat body, a smaller head at the front and eight very thick, chunky, bent legs spread out to both sides, four on each side, one simple glowing magenta sigil on its back; no web, no thread, no shadow",
+		"backdrop": "green",
+		"turn": {
+			"2": 180
+		},
+		"note": "Sprite 2 came out facing down; turned 180 degrees after slicing instead of a rerun."
 	}
 }
