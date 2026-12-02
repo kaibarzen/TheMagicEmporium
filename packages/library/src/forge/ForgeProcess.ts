@@ -1,11 +1,11 @@
 import { AbstractItem } from "../item/AbstractItem";
-import { equipmentDetails } from "../item/equipment/equipment.details";
 import type { Equipment } from "../item/equipment/equipment.types";
 import { Item } from "../item/Item";
 import type { Rarity } from "../item/item.types";
 import type { Tag } from "../item/tag.types";
 import type { AppliedModifier, Modifier } from "../modifiers/Modifier";
 import { Restriction } from "../modifiers/modifier.schema";
+import type { BaseOverride } from "../schemas/item/baseOverride.schema";
 import { getFolder } from "./getFolder";
 
 export class ForgeProcess {
@@ -13,10 +13,19 @@ export class ForgeProcess {
 	public abstractItem: AbstractItem = new AbstractItem();
 	public existingIdentifiers: string[] = [];
 
-	public setBase = (equipment: Equipment): void => {
+	/** Sets the base equipment, optionally overridden, and takes on its tags */
+	public setBase = (
+		equipment: Equipment,
+		override: BaseOverride | null = null,
+	): void => {
 		this.abstractItem.base = equipment;
-		const details = equipmentDetails[equipment];
-		this.tags = [...this.tags, ...details.tags];
+		this.abstractItem.baseOverride = override;
+		this.tags = [...this.tags, ...this.abstractItem.getBaseDetail().tags];
+	};
+
+	/** Adds tags to the item, which decide the modifiers that may roll on it */
+	public addTags = (tags: readonly Tag[]): void => {
+		this.tags = [...this.tags, ...tags];
 	};
 
 	public setRarity = (rarity: Rarity): void => {
@@ -24,32 +33,37 @@ export class ForgeProcess {
 	};
 
 	/**
-	 * Returns true if the modifier can be added to the given slot in the current item state.
-	 * Checks for duplicates, slot restriction, tag whitelist, and tag blacklist.
+	 * Whether the modifier fits the item, whatever its slot: it is not on the
+	 * item yet, and the item's tags plus the extra tags pass its whitelist and
+	 * blacklist.
 	 */
-	public canAdd = (modifier: Modifier, slot: Restriction): boolean => {
-		if (this.existingIdentifiers.includes(modifier.identifier)) {
+	public fits = (modifier: Modifier, extraTags: readonly Tag[]): boolean => {
+		if (this.hasModifier(modifier.identifier)) {
 			return false;
 		}
 
-		const { restriction, whitelistedBy, blacklistedBy } = modifier.application;
-
-		if (restriction !== slot) {
-			return false;
-		}
+		const tags = [...this.tags, ...extraTags];
+		const application = modifier.application;
 
 		if (
-			whitelistedBy.length > 0 &&
-			!whitelistedBy.some((tag) => this.tags.includes(tag))
+			application.whitelistedBy.length > 0 &&
+			!application.whitelistedBy.some((tag: Tag): boolean => tags.includes(tag))
 		) {
 			return false;
 		}
 
-		if (blacklistedBy.some((tag) => this.tags.includes(tag))) {
+		if (
+			application.blacklistedBy.some((tag: Tag): boolean => tags.includes(tag))
+		) {
 			return false;
 		}
 
 		return true;
+	};
+
+	/** Whether a modifier with this identifier is on the item already */
+	public hasModifier = (identifier: string): boolean => {
+		return this.existingIdentifiers.includes(identifier);
 	};
 
 	/**

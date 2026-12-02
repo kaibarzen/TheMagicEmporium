@@ -72,4 +72,26 @@ describe("ThemeRegistry", () => {
 		expect(registry.mapped["TEST.OFF"]).toBeDefined();
 		expect(registry.pick([], Rarity.Rare)).toBeNull();
 	});
+	it("rejects a theme that names the artifact rarity", () => {
+		// ARRANGE
+		const registry = new ThemeRegistry();
+
+		// ACT
+		registry.register([theme("TEST.ARTIFACT", [Rarity.Artifact])], true);
+
+		// ASSERT
+		expect(registry.mapped["TEST.ARTIFACT"]).toBeUndefined();
+	});
+
+	it("never themes an artifact, even with a theme open to every rarity", () => {
+		// ARRANGE
+		const registry = new ThemeRegistry();
+		registry.register([theme("TEST.ANY", [])], true);
+
+		// ACT
+		const picked = registry.pick([], Rarity.Artifact);
+
+		// ASSERT
+		expect(picked).toBeNull();
+	});
 });

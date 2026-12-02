@@ -1,10 +1,17 @@
 import { namespace } from "@tme/shared/src/namespaceConfig";
-import { type Item5e, ItemType } from "@tme/shared/src/types/item5e";
+import {
+	type Item5e,
+	ItemType,
+	type StoredModifier,
+} from "@tme/shared/src/types/item5e";
 import type { ItemAppearance } from "@tme/shared/src/types/itemAppearance";
+import { generateIconUrl } from "../misc/generateIconUrl";
 import type { AppliedModifier } from "../modifiers/Modifier";
 import { registry } from "../registry/Registry";
-import { equipmentDetails } from "./equipment/equipment.details";
+import type { BaseOverride } from "../schemas/item/baseOverride.schema";
+import type { EquipmentDetail } from "./equipment/equipment.details";
 import { Equipment } from "./equipment/equipment.types";
+import { resolveBase } from "./equipment/resolveBase";
 import { Rarity } from "./item.types";
 import { RARITY_LABEL } from "./rarity";
 
@@ -17,6 +24,19 @@ export class AbstractItem {
 	public rarity: Rarity = Rarity.Common;
 	public base: Equipment = Equipment.Relic;
 
+	/**
+	 * Fields laid over the base equipment's details while forging, or null to
+	 * use the preset as it is. Never saved: the forged Foundry document
+	 * carries the result, so a loaded item has none
+	 */
+	public baseOverride: BaseOverride | null = null;
+
+	/**
+	 * URL of the item's image, as on the Foundry document, or null to derive
+	 * it from the base equipment's icon
+	 */
+	public image: string | null = null;
+
 	public currency = 0;
 
 	/** Card customization; anything left out is derived from the item */
@@ -24,6 +44,13 @@ export class AbstractItem {
 
 	/** Identifier of the theme the forge rolled, or null for none */
 	public theme: string | null = null;
+
+	/**
+	 * Identifier of the artifact the item was forged from, or null for none.
+	 * Only a record of its origin: an artifact carries its whole modifier
+	 * definitions, so it never needs its pack again
+	 */
+	public artifact: string | null = null;
 
 	/**
 	 * The item's properties, shown under its name, or null for none. Can be
@@ -62,8 +89,10 @@ export class AbstractItem {
 		const item = new AbstractItem();
 		item.base = data.base as Equipment;
 		item.name = document.name;
+		item.image = document.img;
 		item.appearance = data.appearance ?? {};
 		item.theme = data.theme ?? null;
+		item.artifact = data.artifact ?? null;
 		item.description = data.description ?? null;
 		item.lore = data.lore ?? null;
 		item.rarity = document.system.rarity as Rarity;
@@ -72,25 +101,33 @@ export class AbstractItem {
 			item.currency = document.system.price.value;
 		}
 
-		data.primary.forEach((rawMod) => {
-			const modifier = registry.get(rawMod.identifier);
-			if (!modifier) return;
-			item.primary.push({ modifier, float: rawMod.float });
-		});
-
-		data.secondary.forEach((rawMod) => {
-			const modifier = registry.get(rawMod.identifier);
-			if (!modifier) return;
-			item.secondary.push({ modifier, float: rawMod.float });
-		});
-
-		data.tertiary.forEach((rawMod) => {
-			const modifier = registry.get(rawMod.identifier);
-			if (!modifier) return;
-			item.tertiary.push({ modifier, float: rawMod.float });
-		});
+		item.primary = AbstractItem.readModifiers(data.primary);
+		item.secondary = AbstractItem.readModifiers(data.secondary);
+		item.tertiary = AbstractItem.readModifiers(data.tertiary);
 
 		return item;
+	};
+
+	/** Resolves stored modifier references through the registry */
+	private static readModifiers = (
+		stored: StoredModifier[],
+	): AppliedModifier[] => {
+		return stored.map((entry: StoredModifier): AppliedModifier => {
+			return {
+				modifier: registry.get(entry.identifier),
+				float: entry.float,
+			};
+		});
+	};
+
+	/** The base equipment's details with the item's override applied */
+	public getBaseDetail = (): EquipmentDetail => {
+		return resolveBase(this.base, this.baseOverride);
+	};
+
+	/** URL of the item's image: the Foundry document's, or its base's icon */
+	public getImage = (): string => {
+		return this.image ?? generateIconUrl(this.getBaseDetail().icon);
 	};
 
 	public getNameWithoutRarity = (): string => {
@@ -102,7 +139,7 @@ export class AbstractItem {
 	};
 
 	public getEquipmentLabel = (): string => {
-		return equipmentDetails[this.base].title;
+		return this.getBaseDetail().title;
 	};
 
 	/**

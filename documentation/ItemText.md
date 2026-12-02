@@ -15,7 +15,7 @@ Both live on the item (`AbstractItem.description` and `AbstractItem.lore`), are 
 
 An item can have either, both or neither.
 
-Themes can carry a pool of descriptions that the forge picks from (see [Themes](Themes.md#descriptions)). Lore is never rolled: it is only written by hand.
+Themes can carry a pool of descriptions that the forge picks from (see [Themes](Themes.md#descriptions)). Lore is never rolled: it is only written by hand, as on [artifacts](Artifacts.md).
 
 ---
 

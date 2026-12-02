@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { render, screen } from "@testing-library/react";
+import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { metalFromColor, RARITY_METAL } from "../metal/metal";
@@ -13,7 +14,7 @@ describe("Header", () => {
 			<Header
 				name="Blade"
 				rarity={Rarity.Legendary}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -28,7 +29,7 @@ describe("Header", () => {
 			<Header
 				name="Very Rare Cloak of Shadows"
 				rarity={Rarity.VeryRare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -43,7 +44,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Rare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={12500}
 			/>,
 		);
@@ -58,7 +59,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Common}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -73,7 +74,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Legendary}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -88,7 +89,7 @@ describe("Header", () => {
 			<Header
 				name="The Ashen Vow"
 				rarity={Rarity.Artifact}
-				base={Equipment.Greatsword}
+				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
 			/>,
 		);
@@ -103,7 +104,7 @@ describe("Header", () => {
 			<Header
 				name="The Ashen Vow"
 				rarity={Rarity.Artifact}
-				base={Equipment.Greatsword}
+				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
 			/>,
 		);
@@ -118,7 +119,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Common}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -133,7 +134,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Uncommon}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 			/>,
 		);
@@ -158,7 +159,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Legendary}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 				colors={colors}
 			/>,
@@ -176,7 +177,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Rare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 				description="Cold as a winter well."
 			/>,
@@ -192,7 +193,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Rare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 				lore="Lost by a queen, found by a thief."
 			/>,
@@ -210,7 +211,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Rare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 				description="Cold as a winter well."
 				lore="Lost by a queen, found by a thief."
@@ -232,7 +233,7 @@ describe("Header", () => {
 			<Header
 				name="Ring"
 				rarity={Rarity.Rare}
-				base={Equipment.Relic}
+				baseTitle={equipmentDetails[Equipment.Relic].title}
 				currency={0}
 				description={null}
 				lore={null}
@@ -249,7 +250,7 @@ describe("Header", () => {
 			<Header
 				name="The Ashen Vow"
 				rarity={Rarity.Artifact}
-				base={Equipment.Greatsword}
+				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
 			/>,
 		);
@@ -267,7 +268,7 @@ describe("Header", () => {
 			<Header
 				name="The Ashen Vow"
 				rarity={Rarity.Artifact}
-				base={Equipment.Greatsword}
+				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
 				pips="ROSETTE"
 			/>,
@@ -286,7 +287,7 @@ describe("Header", () => {
 			<Header
 				name="Dawnbreaker"
 				rarity={Rarity.Legendary}
-				base={Equipment.Greatsword}
+				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
 				pips="ROSETTE"
 			/>,

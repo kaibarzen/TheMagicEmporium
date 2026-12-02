@@ -6,24 +6,34 @@ import { Tag } from "../tag.types";
 import { equipmentAdjectives } from "./equipment.adjectives";
 import { Equipment } from "./equipment.types";
 
-enum FoundryType {
+/** The Foundry item types a base equipment can become */
+export enum FoundryType {
 	Weapon = "weapon",
 	Equipment = "equipment",
 }
 
-interface EquipmentDetail {
+/** Foundry data a base equipment starts the item document with */
+export interface EquipmentFoundry {
+	type: FoundryType;
+	system: DeepPartial<Item5e["system"]>;
+	activities?: ActivitySchema[];
+}
+
+/**
+ * Everything an item takes from its base equipment. Read an item's through
+ * AbstractItem.getBaseDetail, which applies the item's base override.
+ */
+export interface EquipmentDetail {
 	title: string;
 	altTitles?: string[];
 	adjectives: string[];
 	short: string | null;
+	/** Gold the base adds to the item's price */
 	value: number;
 	tags: Tag[];
-	icon: Icon;
-	foundry: {
-		type: FoundryType;
-		system: DeepPartial<Item5e["system"]>;
-		activities?: ActivitySchema[];
-	};
+	/** Image path inside the module's icons folder; see Icon for the built-in ones */
+	icon: string;
+	foundry: EquipmentFoundry;
 }
 
 const defaultAttackActivities: ActivitySchema[] = [

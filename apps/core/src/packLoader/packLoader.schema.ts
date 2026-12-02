@@ -10,6 +10,7 @@ export interface PackSchema {
 	modifiers: unknown[];
 	themes: unknown[];
 	templates: unknown[];
+	artifacts: unknown[];
 }
 
 export const validatePackSchema = ajv.compile<PackSchema>({
@@ -23,5 +24,6 @@ export const validatePackSchema = ajv.compile<PackSchema>({
 		modifiers: { type: "array", default: [] },
 		themes: { type: "array", default: [] },
 		templates: { type: "array", default: [] },
+		artifacts: { type: "array", default: [] },
 	},
 });

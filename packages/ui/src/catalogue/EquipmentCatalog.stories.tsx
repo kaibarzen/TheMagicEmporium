@@ -64,7 +64,7 @@ const folderLabelStyle: CSSProperties = {
 };
 
 const iconFolder = (base: Equipment): string => {
-	const path = equipmentDetails[base].icon as string;
+	const path = equipmentDetails[base].icon;
 	const slash = path.lastIndexOf("/");
 	if (slash === -1) {
 		return "";
@@ -75,9 +75,7 @@ const iconFolder = (base: Equipment): string => {
 /** Equipment sorted by icon path, so it follows the `public/icons` folder structure */
 const sortedEquipment = (): Equipment[] => {
 	return Object.values(Equipment).sort((a: Equipment, b: Equipment): number => {
-		return (equipmentDetails[a].icon as string).localeCompare(
-			equipmentDetails[b].icon as string,
-		);
+		return equipmentDetails[a].icon.localeCompare(equipmentDetails[b].icon);
 	});
 };
 

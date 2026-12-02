@@ -1,0 +1,69 @@
+{
+	"id": "tme.artifacts",
+	"name": "TME - Artifacts",
+	"description": "Built-in artifacts: one-of-a-kind items the GM forges by identifier, never rolled by the forge.",
+	"enabled": true,
+	"artifacts": [
+		{
+			"identifier": "TME.ASHEN_VOW",
+			"name": "The Ashen Vow",
+			"base": {
+				"equipment": "GREATSWORD",
+				"foundry": {
+					"system": {
+						"damage": {
+							"base": {
+								"types": ["slashing", "fire"]
+							}
+						}
+					}
+				}
+			},
+			"currency": 12000,
+			"description": "Warm to the touch, and the edge never quite stops smoking.",
+			"lore": "Quenched in the pyre of the last Ember Knight, who swore to burn until the war was won. The war ended a century ago. The blade did not get the message.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/fireSpirits.jpg"
+				},
+				"effects": {
+					"smoke": "BLACK",
+					"embers": "FIRE",
+					"cracks": "GEMS"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "PRIMARY",
+					"identifier": "TME.RUNNING_HOT",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "PRIMARY",
+					"identifier": "TME.WARPATH",
+					"float": { "type": "RANDOM", "luck": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.MOMENTUM",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "RANDOM",
+					"slot": "PRIMARY",
+					"restrictions": ["SECONDARY"],
+					"float": { "type": "RANDOM", "luck": 1 }
+				},
+				{
+					"type": "POOL",
+					"slot": "TERTIARY",
+					"pool": ["TME.ESCALATING_EDGE", "TME.BLOOD_LUST", "TME.ECHO"],
+					"float": { "type": "RANDOM", "luck": 0.5 }
+				}
+			]
+		}
+	]
+}

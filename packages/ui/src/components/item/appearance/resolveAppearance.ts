@@ -1,5 +1,4 @@
 import type { AbstractItem } from "@tme/library/src/item/AbstractItem";
-import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import type {
 	AppearanceImage,
 	BackgroundBlur,
@@ -25,7 +24,7 @@ import type {
 } from "@tme/shared/src/types/itemAppearance";
 import { type EdgeFile, getEdgeUrl } from "../background/edgeUrl";
 import { autoHaze, autoRunes } from "../breakout/autoBreakout";
-import { getCutoutUrl } from "../breakout/cutoutUrl";
+import { toCutoutUrl } from "../breakout/cutoutUrl";
 import { autoCloud } from "../clouds/autoCloud";
 import { CloudVariant } from "../clouds/CloudDecoration";
 import { CornerVariant, DEFAULT_CORNER_VARIANT } from "../corners/CardCorners";
@@ -283,7 +282,7 @@ const resolveFrame = (
 const resolveHeaderImage = (item: AbstractItem): string | null => {
 	const image = item.appearance.header?.image;
 	if (image === undefined || image === "AUTO") {
-		return getCutoutUrl(equipmentDetails[item.base].icon);
+		return toCutoutUrl(item.getImage());
 	}
 	return resolveImage(image);
 };

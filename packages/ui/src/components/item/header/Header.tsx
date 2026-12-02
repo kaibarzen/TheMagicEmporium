@@ -1,5 +1,3 @@
-import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
-import type { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_LABEL, rarityRank } from "@tme/library/src/item/rarity";
 import type { PipLayout } from "@tme/shared/src/types/itemAppearance";
@@ -25,7 +23,8 @@ import { RarityDivider } from "./RarityDivider";
 export interface HeaderProps {
 	name: string;
 	rarity: Rarity;
-	base: Equipment;
+	/** Label of the base equipment, such as "Greatsword" */
+	baseTitle: string;
 	currency: number;
 	/** Short line about the item, set between the divider and the base and price */
 	description?: string | null;
@@ -157,9 +156,7 @@ export const Header = (props: HeaderProps): ReactElement => {
 			)}
 
 			<div className={styles.meta}>
-				<span className={styles.metaText}>
-					{equipmentDetails[props.base].title}
-				</span>
+				<span className={styles.metaText}>{props.baseTitle}</span>
 				<Diamond size={5} fill={METAL.lo} />
 				<span className={styles.price}>
 					<svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12">

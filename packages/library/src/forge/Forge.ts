@@ -1,15 +1,15 @@
-import { equipmentDetails } from "../item/equipment/equipment.details";
+import { artifactRegistry } from "../artifacts/ArtifactRegistry";
 import { Equipment } from "../item/equipment/equipment.types";
 import type { Rarity } from "../item/item.types";
 import { RARITY_LABEL, rarityRank } from "../item/rarity";
 import { logger } from "../logger";
 import { generateBackgroundUrl } from "../misc/generateBackgroundUrl";
 import { pickRandom } from "../misc/pickRandom";
-import type { Modifier } from "../modifiers/Modifier";
-import type { Restriction } from "../modifiers/modifier.schema";
+import { rollFloat } from "../misc/rollFloat";
 import { registry } from "../registry/Registry";
 import type { Template } from "../schemas/forge/template.schema";
 import { themeRegistry } from "../themes/ThemeRegistry";
+import { drawModifier } from "./drawModifier";
 import { ForgeProcess } from "./ForgeProcess";
 import { DEFAULT_NAME_PATTERN, formatItemName } from "./itemName";
 import { templateRegistry } from "./TemplateRegistry";
@@ -43,6 +43,20 @@ export class Forge {
 		Forge.generateName(process, namePattern);
 
 		return process;
+	};
+
+	/**
+	 * Forges the artifact with this identifier. Throws, and tells the GM, when
+	 * no enabled pack defines it.
+	 */
+	public static artifact = (identifier: string): ForgeProcess => {
+		const artifact = artifactRegistry.get(identifier);
+		if (artifact === null) {
+			const error = `No artifact found with identifier ${identifier}, check that its pack is enabled`;
+			logger.notification.gm.error(error);
+			throw new Error(error);
+		}
+		return artifact.forge(registry);
 	};
 
 	public static getGachaAbstractItem = (props: GachaRevealProps) => {
@@ -170,8 +184,8 @@ export class Forge {
 			const slot = slots[index];
 			slots.splice(index, 1);
 
-			const modifier = Forge.getRandomModifier(process, slot);
-			const float = Forge.generateFloat(template.luck);
+			const modifier = drawModifier(registry, process, [slot], []);
+			const float = rollFloat(template.luck);
 
 			process.addModifier(slot, modifier, float);
 
@@ -179,57 +193,11 @@ export class Forge {
 		}
 	};
 
-	private static getRandomModifier = (
-		process: ForgeProcess,
-		slot: Restriction,
-	): Modifier => {
-		const totalWeight = registry.weighted.reduce(
-			(sum, mod) => sum + mod.application.weight,
-			0,
-		);
-
-		for (let attempt = 0; attempt < 10000; attempt++) {
-			let remaining = Math.random() * totalWeight;
-
-			for (const mod of registry.weighted) {
-				remaining -= mod.application.weight;
-				if (remaining <= 0) {
-					if (process.canAdd(mod, slot)) return mod;
-					break;
-				}
-			}
-		}
-
-		logger.notification.all.error(
-			"Could not find a valid modifier for slot after 10000 attempts",
-			{
-				process,
-			},
-		);
-		return registry.mapped["INTERNAL_EXHAUSTED"];
-	};
-
-	private static generateFloat = (luck: number): number => {
-		const floor = Math.trunc(luck);
-		const fraction = Math.abs(luck - floor);
-		const sign = luck >= 0 ? 1 : -1;
-		const amountRolled = Math.random() < fraction ? floor + sign : floor;
-
-		if (amountRolled === 0) {
-			return Math.random();
-		}
-		const rolls = Array.from(
-			{ length: Math.abs(amountRolled) + 1 },
-			Math.random,
-		);
-		return amountRolled > 0 ? Math.max(...rolls) : Math.min(...rolls);
-	};
-
 	private static generateGoldValue = (
 		process: ForgeProcess,
 		template: Template,
 	): void => {
-		const equipmentValue = equipmentDetails[process.abstractItem.base].value;
+		const equipmentValue = process.abstractItem.getBaseDetail().value;
 		process.abstractItem.currency = Math.floor(
 			template.gold.min +
 				Math.random() * template.gold.additional +
@@ -245,7 +213,7 @@ export class Forge {
 		process: ForgeProcess,
 		pattern: string | null,
 	): void => {
-		const details = equipmentDetails[process.abstractItem.base];
+		const details = process.abstractItem.getBaseDetail();
 		const base = details.altTitles?.length
 			? pickRandom(details.altTitles)
 			: details.title;

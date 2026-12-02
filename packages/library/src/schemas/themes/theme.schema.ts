@@ -11,10 +11,15 @@ import {
 // theme shows up as an error rather than as a theme that silently does less
 const ajv = new Ajv({ useDefaults: true });
 
+/** Rarities a theme may name: every one but artifacts, which keep their preset look */
+export const THEMEABLE_RARITIES: readonly Rarity[] = Object.values(
+	Rarity,
+).filter((rarity: Rarity): boolean => rarity !== Rarity.Artifact);
+
 export interface ThemeApplication {
 	/** Relative chance among the themes that pass the checks. 0 disables the theme */
 	weight: number;
-	/** Rarities this theme may roll on. Empty allows every rarity */
+	/** Rarities this theme may roll on. Empty allows every rarity; never artifacts */
 	rarities: Rarity[];
 	/** Theme only rolls on items carrying at least one of these tags. Ignored if empty */
 	whitelistedBy: Tag[];
@@ -92,9 +97,10 @@ export const validateTheme = ajv.compile<ThemeSchema>({
 					minimum: 0,
 				},
 				rarities: {
-					description: "Rarities this theme may roll on. Ignored if empty",
+					description:
+						"Rarities this theme may roll on. Ignored if empty. Artifacts are never themed, so they cannot be named",
 					type: "array",
-					items: { type: "string", enum: Object.values(Rarity) },
+					items: { type: "string", enum: [...THEMEABLE_RARITIES] },
 					default: [],
 				},
 				whitelistedBy: {

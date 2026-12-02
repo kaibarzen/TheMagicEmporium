@@ -27,19 +27,31 @@ export interface SubItem {
 	hash: string;
 }
 
+/**
+ * A modifier as stored on an item: only a reference, resolved through the
+ * registry. Items never store a modifier's definition; a modifier only one
+ * item uses still lives in a modifier pack, with weight 0
+ */
+export interface StoredModifier {
+	identifier: string;
+	float: number;
+}
+
 export interface BaseItem {
 	type: ItemType.MagicItem;
 	base: string;
 	appearance?: ItemAppearance;
 	/** Identifier of the theme the forge rolled; missing or null for none */
 	theme?: string | null;
+	/** Identifier of the artifact the item was forged from, a record of its origin only; missing or null for none */
+	artifact?: string | null;
 	/** Short line about the item, shown under the name; missing or null for none */
 	description?: string | null;
 	/** The item's backstory, shown on a plate below the header; missing or null for none */
 	lore?: string | null;
-	primary: { identifier: string; float: number }[];
-	secondary: { identifier: string; float: number }[];
-	tertiary: { identifier: string; float: number }[];
+	primary: StoredModifier[];
+	secondary: StoredModifier[];
+	tertiary: StoredModifier[];
 }
 
 export interface Item5e<Flag = SubItem | BaseItem> {

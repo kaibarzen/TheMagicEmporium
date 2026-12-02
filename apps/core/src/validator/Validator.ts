@@ -3,7 +3,6 @@ import type { Feat } from "@tme/library/src/effects/feats/Feat.ts";
 import { AbstractItem } from "@tme/library/src/item/AbstractItem";
 import { Item } from "@tme/library/src/item/Item.ts";
 import type { Modifier } from "@tme/library/src/modifiers/Modifier";
-import { registry } from "@tme/library/src/registry/Registry.ts";
 import { namespace } from "@tme/shared/src/namespaceConfig.ts";
 import type { Actor5e, Effect5e } from "@tme/shared/src/types/actor5e.ts";
 import {
@@ -99,21 +98,14 @@ export class Validator {
 				...item.abstract.secondary,
 				...item.abstract.tertiary,
 			];
-			all.forEach((item) => {
-				const identifier = item.modifier.identifier;
-				const modifier = registry.get(identifier);
-
-				if (!modifier) {
-					logger.notification.all.error(
-						`Could not find modifier ${identifier} in registry`,
-					);
-					return;
-				}
+			// The item resolved its modifiers through the registry already
+			all.forEach((applied) => {
+				const identifier = applied.modifier.identifier;
 
 				if (!modifierMap[identifier]) {
-					modifierMap[identifier] = { modifier, float: [] };
+					modifierMap[identifier] = { modifier: applied.modifier, float: [] };
 				}
-				modifierMap[identifier].float.push(item.float);
+				modifierMap[identifier].float.push(applied.float);
 			});
 		});
 

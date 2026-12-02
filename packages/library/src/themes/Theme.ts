@@ -6,9 +6,11 @@ import type { AbstractItem } from "../item/AbstractItem";
 import type { Rarity } from "../item/item.types";
 import type { Tag } from "../item/tag.types";
 import { logger } from "../logger";
+import { expandPaths } from "../misc/expandPaths";
 import { generateBackgroundUrl } from "../misc/generateBackgroundUrl";
 import { pickRandom } from "../misc/pickRandom";
 import {
+	THEMEABLE_RARITIES,
 	type ThemeApplication,
 	type ThemeSchema,
 	validateTheme,
@@ -18,28 +20,6 @@ import type {
 	ThemeAppearance,
 	ThemeEdge,
 } from "../schemas/themes/themeAppearance.schema";
-
-/**
- * A picked value with {backgroundPath} expanded in every string it holds, so
- * a whole object pick (such as sprites and their images) resolves like a
- * plain image path. Returns a copy, so rolled appearances never share an object.
- */
-const expandPaths = (value: unknown): unknown => {
-	if (typeof value === "string") {
-		return generateBackgroundUrl(value);
-	}
-	if (Array.isArray(value)) {
-		return value.map(expandPaths);
-	}
-	if (typeof value === "object" && value !== null) {
-		const expanded: Record<string, unknown> = {};
-		for (const [key, field] of Object.entries(value)) {
-			expanded[key] = expandPaths(field);
-		}
-		return expanded;
-	}
-	return value;
-};
 
 /**
  * Picks one value from every pool, walking the sections recursively. A null
@@ -196,9 +176,15 @@ export class Theme {
 		this.edge = split.edge;
 	}
 
-	/** Whether the theme may roll on an item with these tags and rarity */
+	/**
+	 * Whether the theme may roll on an item with these tags and rarity.
+	 * Artifacts keep their preset look, so no theme ever applies to them
+	 */
 	public canApply = (tags: Tag[], rarity: Rarity): boolean => {
 		const application = this.application;
+		if (!THEMEABLE_RARITIES.includes(rarity)) {
+			return false;
+		}
 		if (
 			application.rarities.length > 0 &&
 			!application.rarities.includes(rarity)

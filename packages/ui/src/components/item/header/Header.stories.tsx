@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { Equipment } from "@tme/library/src/item/equipment/equipment.types";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { PIP_LAYOUTS } from "@tme/shared/src/types/itemAppearance";
@@ -24,7 +25,7 @@ const meta = {
 			<Header
 				name={props.name}
 				rarity={props.rarity}
-				base={props.base}
+				baseTitle={props.baseTitle}
 				currency={props.currency}
 				description={props.description}
 				lore={props.lore}
@@ -42,7 +43,7 @@ export const Default: Story = {
 	args: {
 		name: veilpiercerFixture.name,
 		rarity: veilpiercerFixture.rarity,
-		base: veilpiercerFixture.base,
+		baseTitle: veilpiercerFixture.getEquipmentLabel(),
 		currency: veilpiercerFixture.currency,
 	},
 };
@@ -52,7 +53,7 @@ export const Common: Story = {
 	args: {
 		name: "Iron Dagger",
 		rarity: Rarity.Common,
-		base: Equipment.Dagger,
+		baseTitle: equipmentDetails[Equipment.Dagger].title,
 		currency: 2,
 	},
 };
@@ -62,7 +63,7 @@ export const Uncommon: Story = {
 	args: {
 		name: "Thornwhisper",
 		rarity: Rarity.Uncommon,
-		base: Equipment.Rapier,
+		baseTitle: equipmentDetails[Equipment.Rapier].title,
 		currency: 250,
 	},
 };
@@ -72,7 +73,7 @@ export const Rare: Story = {
 	args: {
 		name: "Stormcaller Bow",
 		rarity: Rarity.Rare,
-		base: Equipment.Longbow,
+		baseTitle: equipmentDetails[Equipment.Longbow].title,
 		currency: 500,
 	},
 };
@@ -82,7 +83,7 @@ export const VeryRare: Story = {
 	args: {
 		name: "Gloamweave Cloak",
 		rarity: Rarity.VeryRare,
-		base: Equipment.Relic,
+		baseTitle: equipmentDetails[Equipment.Relic].title,
 		currency: 8000,
 	},
 };
@@ -92,7 +93,7 @@ export const Legendary: Story = {
 	args: {
 		name: "Dawnbreaker",
 		rarity: Rarity.Legendary,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 50000,
 	},
 };
@@ -102,7 +103,7 @@ export const Artifact: Story = {
 	args: {
 		name: "The Ashen Vow",
 		rarity: Rarity.Artifact,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,
 		pips: "CLUSTER",
 	},
@@ -113,7 +114,7 @@ export const ArtifactGraduated: Story = {
 	args: {
 		name: "The Ashen Vow",
 		rarity: Rarity.Artifact,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,
 		pips: "GRADUATED",
 	},
@@ -124,7 +125,7 @@ export const ArtifactRosette: Story = {
 	args: {
 		name: "The Ashen Vow",
 		rarity: Rarity.Artifact,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,
 		pips: "ROSETTE",
 	},
@@ -135,7 +136,7 @@ export const WithDescription: Story = {
 	args: {
 		name: "Stormcaller Bow",
 		rarity: Rarity.Rare,
-		base: Equipment.Longbow,
+		baseTitle: equipmentDetails[Equipment.Longbow].title,
 		currency: 500,
 		description: "The string thrums before every storm.",
 	},
@@ -146,7 +147,7 @@ export const WithLore: Story = {
 	args: {
 		name: "Dawnbreaker",
 		rarity: Rarity.Legendary,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 50000,
 		lore: "Forged on the first morning after the long night, it has never once been sheathed in darkness.",
 	},
@@ -157,7 +158,7 @@ export const WithDescriptionAndLore: Story = {
 	args: {
 		name: "Dawnbreaker",
 		rarity: Rarity.Legendary,
-		base: Equipment.Greatsword,
+		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 50000,
 		description: "A gilded blade that hums softly when drawn.",
 		lore: "Forged on the first morning after the long night, it has never once been sheathed in darkness.",

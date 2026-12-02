@@ -314,7 +314,7 @@ export const ItemDisplay = (props: ItemDisplayProps) => {
 						<Header
 							name={props.item.name}
 							rarity={props.item.rarity}
-							base={props.item.base}
+							baseTitle={props.item.getEquipmentLabel()}
 							currency={props.item.currency}
 							description={props.item.description}
 							lore={props.item.lore}

@@ -77,7 +77,8 @@ export class Registry {
 		return modifier;
 	};
 
-	public get = (identifier: string): Modifier | null => {
+	/** The modifier with this identifier, or INTERNAL_NON_EXISTING when none is registered */
+	public get = (identifier: string): Modifier => {
 		if (this.mapped[identifier]) {
 			return this.mapped[identifier];
 		}

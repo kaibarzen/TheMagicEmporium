@@ -1,7 +1,5 @@
 import type { AbstractItem } from "@tme/library/src/item/AbstractItem";
-import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { RARITY_COLOR } from "@tme/library/src/item/rarity";
-import { generateIconUrl } from "@tme/library/src/misc/generateIconUrl";
 import type { CSSProperties, JSX } from "react";
 
 interface FoundryIconProps {
@@ -28,10 +26,6 @@ export const FoundryIcon = (props: FoundryIconProps): JSX.Element => {
 	};
 
 	return (
-		<img
-			src={generateIconUrl(equipmentDetails[props.item.base].icon)}
-			alt={props.item.name}
-			style={style}
-		/>
+		<img src={props.item.getImage()} alt={props.item.name} style={style} />
 	);
 };

@@ -1,13 +1,16 @@
 import type { DeepPartial } from "@tme/shared/src/helpers/deepPartial.types";
 import { namespace } from "@tme/shared/src/namespaceConfig";
-import { type Item5e, ItemType } from "@tme/shared/src/types/item5e";
+import {
+	type Item5e,
+	ItemType,
+	type StoredModifier,
+} from "@tme/shared/src/types/item5e";
 import { merge } from "ts-deepmerge";
 import { Activity } from "../effects/activity/Activity";
 import { Change } from "../effects/change/Change";
-import { generateIconUrl } from "../misc/generateIconUrl";
 import type { AppliedModifier } from "../modifiers/Modifier";
 import type { AbstractItem } from "./AbstractItem";
-import { equipmentDetails } from "./equipment/equipment.details";
+import type { EquipmentDetail } from "./equipment/equipment.details";
 import { generateDescriptionV3 } from "./generateDescription";
 
 /**
@@ -15,6 +18,9 @@ import { generateDescriptionV3 } from "./generateDescription";
  */
 export class Item {
 	private readonly abstractItem: AbstractItem;
+
+	/** The item's base equipment, with its override applied */
+	private readonly base: EquipmentDetail;
 
 	private document: DeepPartial<Item5e> = {
 		name: "Unset Item Name",
@@ -40,6 +46,7 @@ export class Item {
 
 	constructor(abstractItem: AbstractItem) {
 		this.abstractItem = abstractItem;
+		this.base = abstractItem.getBaseDetail();
 
 		this.addBase();
 		this.addRarity();
@@ -51,17 +58,16 @@ export class Item {
 	}
 
 	private addBase = () => {
-		const details = equipmentDetails[this.abstractItem.base];
-
 		this.merge({
-			...details.foundry,
+			type: this.base.foundry.type,
+			system: this.base.foundry.system,
 		});
 
 		this.merge({
-			img: generateIconUrl(details.icon),
+			img: this.abstractItem.getImage(),
 			system: {
 				price: {
-					value: this.abstractItem.currency + details.value,
+					value: this.abstractItem.currency + this.base.value,
 				},
 			},
 		});
@@ -104,11 +110,9 @@ export class Item {
 	};
 
 	private mergeItemActivities = () => {
-		const baseActivities = (
-			equipmentDetails[this.abstractItem.base].foundry.activities || []
-		).map((schema) => {
-			return new Activity(schema);
-		});
+		const baseActivities = Activity.createMultiple(
+			this.base.foundry.activities ?? [],
+		);
 
 		const activities: Activity[] = [
 			...this.abstractItem.primary,
@@ -142,6 +146,7 @@ export class Item {
 					base: this.abstractItem.base,
 					appearance: this.abstractItem.appearance,
 					theme: this.abstractItem.theme,
+					artifact: this.abstractItem.artifact,
 					description: this.abstractItem.description,
 					lore: this.abstractItem.lore,
 					primary: this.exportModifiers(this.abstractItem.primary),
@@ -153,10 +158,13 @@ export class Item {
 		};
 	};
 
-	private exportModifiers = (mods: AppliedModifier[]) => {
-		return mods.map(({ modifier, float }) => ({
-			identifier: modifier.identifier,
-			float,
-		}));
+	/** Stores modifiers as references: identifier and float, never the definition */
+	private exportModifiers = (mods: AppliedModifier[]): StoredModifier[] => {
+		return mods.map((applied: AppliedModifier): StoredModifier => {
+			return {
+				identifier: applied.modifier.identifier,
+				float: applied.float,
+			};
+		});
 	};
 }

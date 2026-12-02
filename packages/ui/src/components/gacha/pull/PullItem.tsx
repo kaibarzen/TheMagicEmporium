@@ -1,8 +1,6 @@
 import type { AbstractItem } from "@tme/library/src/item/AbstractItem";
-import { equipmentDetails } from "@tme/library/src/item/equipment/equipment.details";
 import { Rarity } from "@tme/library/src/item/item.types";
 import { RARITY_LABEL } from "@tme/library/src/item/rarity";
-import { generateIconUrl } from "@tme/library/src/misc/generateIconUrl";
 import type { AppliedModifier } from "@tme/library/src/modifiers/Modifier";
 import { AnimatePresence, motion } from "framer-motion";
 import { type JSX, useMemo } from "react";
@@ -68,7 +66,7 @@ const rarityFlashColor: Record<Rarity, string> = {
 };
 
 export const PullItem = (props: PullItemProps): JSX.Element => {
-	const background = generateIconUrl(equipmentDetails[props.item.base].icon);
+	const background = props.item.getImage();
 	const showImage = props.visibility >= 1 && background !== null;
 	const showName = props.visibility >= 2;
 	const showRarity = props.visibility >= 3;

@@ -39,6 +39,8 @@ Themes live in pack files under `themes`, next to `modifiers` and `templates`. T
 
 Themes roll after modifiers, so tags a modifier adds through `applies` count for `whitelistedBy` and `blacklistedBy`.
 
+Artifacts are never themed. They carry a preset look of their own (see [Artifacts](Artifacts.md)), so `rarities` cannot name `artifact`, and a theme with empty `rarities` still never applies to one.
+
 ### Pools
 
 Every appearance value is a list, and the forge picks one entry at random. A `null` entry leaves the field as it is. `"smoke": ["BLACK", null]` means "black smoke half the time, otherwise whatever the item already had". Repeat an entry to make it more likely.

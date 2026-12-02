@@ -1,3 +1,4 @@
+import { artifactRegistry } from "@tme/library/src/artifacts/ArtifactRegistry.ts";
 import { Forge } from "@tme/library/src/forge/Forge.ts";
 import { templateRegistry } from "@tme/library/src/forge/TemplateRegistry.ts";
 import { registry } from "@tme/library/src/registry/Registry.ts";
@@ -20,17 +21,29 @@ Hooks.once("init", async () => {
 	logger.log("Loaded packs", packs);
 
 	registerPacks(packs);
-	logger.log("Registered packs", { registry, themeRegistry, templateRegistry });
+	logger.log("Registered packs", {
+		registry,
+		themeRegistry,
+		templateRegistry,
+		artifactRegistry,
+	});
 
 	/**
 	 * Grab the dev utility with
 	 * game.modules.get("the-magic-emporium").api.utility
+	 *
+	 * Forge an artifact into the item folder with
+	 * game.modules.get("the-magic-emporium").api.forgeArtifact("TME.ASHEN_VOW")
 	 */
 	// biome-ignore lint/style/noNonNullAssertion: Required for FoundryVTT
 	game.modules.get(namespace.core.id)!.api = {
 		registry: registry,
 		themeRegistry: themeRegistry,
 		templateRegistry: templateRegistry,
+		artifactRegistry: artifactRegistry,
+		forgeArtifact: async (identifier: string): Promise<void> => {
+			await Forge.artifact(identifier).addToFolder();
+		},
 		utility: new Utility(),
 	};
 });
