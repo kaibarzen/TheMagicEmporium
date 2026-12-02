@@ -5,32 +5,27 @@ import { independentRevenantFixture } from "../modifiers/independent/independent
 import { linearFortitudeFixture } from "../modifiers/linear/linearFortitude";
 import { tieredFuryFixture } from "../modifiers/tiered/tieredFury";
 import { uniqueSoulboundFixture } from "../modifiers/unique/uniqueSoulbound";
-import { uniqueWrathfulFixture } from "../modifiers/unique/uniqueWrathful";
 
 /**
  * A one-of-a-kind artifact: a hand-written name, description and lore, and
  * modifiers chosen and rolled by hand rather than by the forge.
  */
-export const artifactAshenVowFixture = new AbstractItem();
-artifactAshenVowFixture.name = "The Ashen Vow";
-artifactAshenVowFixture.rarity = Rarity.Artifact;
-artifactAshenVowFixture.base = Equipment.Greatsword;
-artifactAshenVowFixture.currency = 12000;
-artifactAshenVowFixture.description =
-	"Warm to the touch, and the edge never quite stops smoking.";
-artifactAshenVowFixture.lore =
-	"Quenched in the pyre of the last Ember Knight, who swore to burn until the war was won. The war ended a century ago. The blade did not get the message.";
+export const artifactSweetfrostFixture = new AbstractItem();
+artifactSweetfrostFixture.name = "Sweetfrost";
+artifactSweetfrostFixture.rarity = Rarity.Artifact;
+artifactSweetfrostFixture.base = Equipment.Greatsword;
+artifactSweetfrostFixture.currency = 6000;
+artifactSweetfrostFixture.description =
+	"A giant striped ice pop on a wooden stick, long as a greatsword. It never melts, and its edge is sharp as steel.";
+artifactSweetfrostFixture.lore =
+	"Climbers found it frozen in the ice near the snowy peaks of the Thunderkeep, with only its wooden stick showing. No one knows who left it there.";
 
-artifactAshenVowFixture.primary = [
+artifactSweetfrostFixture.primary = [
 	{ modifier: uniqueSoulboundFixture, float: 1 },
-	{ modifier: uniqueWrathfulFixture, float: 1 },
+];
+
+artifactSweetfrostFixture.secondary = [
 	{ modifier: tieredFuryFixture, float: 1 },
-];
-
-artifactAshenVowFixture.secondary = [
 	{ modifier: independentRevenantFixture, float: 1 },
-];
-
-artifactAshenVowFixture.tertiary = [
 	{ modifier: linearFortitudeFixture, float: 1 },
 ];

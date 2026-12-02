@@ -17,7 +17,7 @@ const meta = {
 	},
 	args: {
 		style: "GEMS",
-		seed: "The Ashen Vow",
+		seed: "Sweetfrost",
 	},
 	argTypes: {
 		style: { control: "select", options: CRACK_STYLES },

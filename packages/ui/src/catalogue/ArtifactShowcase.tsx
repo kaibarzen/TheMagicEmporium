@@ -5,7 +5,7 @@ import { FoundryIcon } from "../components/item/FoundryIcon";
 import { ItemDisplay } from "../components/item/ItemDisplay";
 
 export interface ArtifactShowcaseProps {
-	/** Identifier of a registered artifact, such as "TME.ASHEN_VOW" */
+	/** Identifier of a registered artifact, such as "TME.SWEETFROST" */
 	identifier: string;
 }
 

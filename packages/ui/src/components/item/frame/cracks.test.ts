@@ -21,8 +21,8 @@ describe("generateCracks", () => {
 	for (const style of CRACK_STYLES) {
 		it(`cracks the same seed the same way every time in ${style}`, () => {
 			// ARRANGE & ACT
-			const first = generateCracks(style, "The Ashen Vow", WIDTH, HEIGHT);
-			const second = generateCracks(style, "The Ashen Vow", WIDTH, HEIGHT);
+			const first = generateCracks(style, "Sweetfrost", WIDTH, HEIGHT);
+			const second = generateCracks(style, "Sweetfrost", WIDTH, HEIGHT);
 
 			// ASSERT
 			expect(first.length).toBeGreaterThan(0);
@@ -31,7 +31,7 @@ describe("generateCracks", () => {
 
 		it(`keeps every ${style} crack within the frame band`, () => {
 			// ARRANGE & ACT
-			const cracks = generateCracks(style, "The Ashen Vow", WIDTH, HEIGHT);
+			const cracks = generateCracks(style, "Sweetfrost", WIDTH, HEIGHT);
 
 			// ASSERT
 			for (const crack of cracks) {
@@ -44,7 +44,7 @@ describe("generateCracks", () => {
 
 	it("leaves a card too small for its corner ornaments uncracked", () => {
 		// ARRANGE & ACT
-		const cracks = generateCracks("GEMS", "The Ashen Vow", 100, 100);
+		const cracks = generateCracks("GEMS", "Sweetfrost", 100, 100);
 
 		// ASSERT
 		expect(cracks).toEqual([]);
@@ -52,7 +52,7 @@ describe("generateCracks", () => {
 
 	it("breaks GEMS fractures from the corners", () => {
 		// ARRANGE & ACT
-		const cracks = generateCracks("GEMS", "The Ashen Vow", WIDTH, HEIGHT);
+		const cracks = generateCracks("GEMS", "Sweetfrost", WIDTH, HEIGHT);
 
 		// ASSERT
 		for (const crack of cracks) {

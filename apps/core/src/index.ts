@@ -33,7 +33,7 @@ Hooks.once("init", async () => {
 	 * game.modules.get("the-magic-emporium").api.utility
 	 *
 	 * Forge an artifact into the item folder with
-	 * game.modules.get("the-magic-emporium").api.forgeArtifact("TME.ASHEN_VOW")
+	 * game.modules.get("the-magic-emporium").api.forgeArtifact("TME.SWEETFROST")
 	 */
 	// biome-ignore lint/style/noNonNullAssertion: Required for FoundryVTT
 	game.modules.get(namespace.core.id)!.api = {

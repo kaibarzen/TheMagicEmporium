@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { JSX } from "react";
-import { artifactAshenVowFixture } from "../../../../fixtures/items/artifactAshenVowFixture";
+import { artifactSweetfrostFixture } from "../../../../fixtures/items/artifactSweetfrostFixture";
 import { commonFixture } from "../../../../fixtures/items/commonFixture";
 import { legendaryNoBackgroundFixture } from "../../../../fixtures/items/legendaryNoBackgroundFixture";
 import { rareFixture } from "../../../../fixtures/items/rareFixture";
@@ -15,7 +15,7 @@ const LINEUP = [
 	rareFixture,
 	veryRareFixture,
 	legendaryNoBackgroundFixture,
-	artifactAshenVowFixture,
+	artifactSweetfrostFixture,
 ];
 
 /**
@@ -65,7 +65,7 @@ export const Legendary: Story = {
  * haze, the rune ring and sparkles in its accent.
  */
 export const Artifact: Story = {
-	args: { item: artifactAshenVowFixture },
+	args: { item: artifactSweetfrostFixture },
 };
 
 /** Every rarity side by side, without the surrounding aura. */

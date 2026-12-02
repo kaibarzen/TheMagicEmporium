@@ -17,24 +17,23 @@ Artifacts live in pack files under `artifacts`, next to `modifiers`, `themes` an
 
 ```json
 {
-	"identifier": "TME.ASHEN_VOW",
-	"name": "The Ashen Vow",
+	"identifier": "TME.SWEETFROST",
+	"name": "Sweetfrost",
 	"base": {
 		"equipment": "GREATSWORD",
-		"foundry": { "system": { "damage": { "base": { "types": ["slashing", "fire"] } } } }
+		"icon": "artifacts/sweetfrost/icon.jpg",
+		"foundry": { "system": { "damage": { "base": { "types": ["slashing", "cold"] } } } }
 	},
-	"currency": 12000,
-	"description": "Warm to the touch, and the edge never quite stops smoking.",
-	"lore": "Quenched in the pyre of the last Ember Knight...",
-	"tags": [],
+	"currency": 6000,
+	"description": "A giant striped ice pop on a wooden stick, long as a greatsword...",
+	"lore": "Climbers found it frozen in the ice near the snowy peaks of the Thunderkeep...",
 	"appearance": {
-		"background": { "image": "{backgroundPath}/fireSpirits.jpg" },
-		"effects": { "smoke": "BLACK", "embers": "FIRE" }
+		"background": { "image": "{backgroundPath}/themes/popsicle/popsicle.jpg" },
+		"effects": { "smoke": "WHITE" }
 	},
 	"modifiers": [
-		{ "type": "FIXED", "slot": "PRIMARY", "identifier": "TME.RUNNING_HOT", "float": { "type": "SET", "value": 1 } },
-		{ "type": "POOL", "slot": "TERTIARY", "pool": ["TME.ESCALATING_EDGE", "TME.BLOOD_LUST"], "float": { "type": "RANDOM", "luck": 0.5 } },
-		{ "type": "RANDOM", "slot": "PRIMARY", "restrictions": ["SECONDARY"], "tags": ["WEAPON_MELEE"], "float": { "type": "RANDOM", "luck": 1 } }
+		{ "type": "FIXED", "slot": "PRIMARY", "identifier": "TME.FLASH_FROZEN", "float": { "type": "SET", "value": 1 } },
+		{ "type": "RANDOM", "slot": "SECONDARY", "restrictions": ["PRIMARY", "SECONDARY"], "whitelistedBy": ["WEAPON", "WEAPON_MELEE"], "float": { "type": "RANDOM", "luck": 1 } }
 	]
 }
 ```
@@ -53,7 +52,6 @@ The built-in artifacts:
 
 | Artifact | Reference | Idea |
 |---|---|---|
-| `TME.ASHEN_VOW` The Ashen Vow | The last Ember Knight's oath (world history) | A greatsword that keeps burning for a war that ended a century ago |
 | `TME.STICK_OF_DIPLOMANCY` Bonk's Stick of Diplomancy | Bonk, the campaign's ogre who solves every problem by bonking it | A plain iron stick with the same `+1` bludgeoning modifier five times, one for every evil mage Bonk bonked |
 | `TME.VENTORS_GAMBLE` Ventor's Gamble | Path of Exile's Ventor's Gamble, the unique ring whose every roll may land above or below zero | A gold ring with all six `TME.GAMBLED_*` score modifiers, each rolled on a neutral float from `-3` to `+3`: a ruin, a mixed bag, or a jackpot |
 | `TME.SWEETFROST` Sweetfrost | The Thunderkeep, a place in the campaign: climbers found it frozen in the ice of its snowy peaks | A popsicle greatsword with the artifact-only, unique `TME.FLASH_FROZEN` (every creature you kill freezes into an ice statue that melts away in the summer heat, flavour only) in its primary slot, and three random primary or secondary modifiers in its secondary slots, drawn from weapon modifiers only, so the card keeps the set modifier apart from the rolled ones. Its card uses the Popsicle theme's background |
@@ -85,7 +83,7 @@ A modifier can hurt. A `TIERED` modifier's breakpoint values and tier `min`s may
 From the console, as GM:
 
 ```js
-game.modules.get("the-magic-emporium").api.forgeArtifact("TME.ASHEN_VOW");
+game.modules.get("the-magic-emporium").api.forgeArtifact("TME.SWEETFROST");
 ```
 
 The item is created in the module's item folder. In code, `Forge.artifact(identifier)` returns the `ForgeProcess` without saving it.
@@ -104,7 +102,7 @@ Modifiers are stored like on every other item: as a reference, `{ identifier, fl
 
 | Field | Required | What it does |
 |---|---|---|
-| `identifier` | yes | Unique key, `SOURCE.SCREAMING_SNAKE_CASE`: `TME.ASHEN_VOW` |
+| `identifier` | yes | Unique key, `SOURCE.SCREAMING_SNAKE_CASE`: `TME.SWEETFROST` |
 | `name` | yes | The item's name, used as it is: no rarity or adjective is added |
 | `base` | yes | The base equipment and any of its fields to override, see [Base](#base) |
 | `currency` | yes | Gold on top of the base's value |
@@ -182,7 +180,7 @@ Every entry has a `type`, the `slot` the modifier lands in and a `float`. The sl
 - `whitelistedBy` narrows a `RANDOM` draw to modifiers whose own `whitelistedBy` names one of its tags. Many modifiers have an empty whitelist and fit any item (skills, most of `tme.misc.json`); `"whitelistedBy": ["WEAPON", "WEAPON_MELEE"]` leaves them out and draws weapon modifiers only, as Sweetfrost does. It filters only: the item's own tags and blacklists still apply.
 - When a `POOL` or `RANDOM` entry finds nothing left to pick, the slot gets the "loot pool exhausted" modifier, as on rolled items.
 
-Artifacts never define modifiers themselves. A modifier that should only ever appear on artifacts goes in `apps/core/public/packs/tme.artifactModifiers.json` with `"weight": 0`, so every artifact-only modifier is in one place. It never rolls on random items, but `FIXED` and `POOL` entries can still name it. `shippedPacks.test.ts` fails if a modifier in that file has any other weight. An artifact may also name ordinary rollable modifiers from the other packs, as The Ashen Vow does.
+Artifacts never define modifiers themselves. A modifier that should only ever appear on artifacts goes in `apps/core/public/packs/tme.artifactModifiers.json` with `"weight": 0`, so every artifact-only modifier is in one place. It never rolls on random items, but `FIXED` and `POOL` entries can still name it. `shippedPacks.test.ts` fails if a modifier in that file has any other weight. An artifact may also name ordinary rollable modifiers from the other packs.
 
 Every identifier an artifact names is checked once all packs are loaded. The GM is told about any that no enabled pack defines, and forging such an artifact fails with an error.
 

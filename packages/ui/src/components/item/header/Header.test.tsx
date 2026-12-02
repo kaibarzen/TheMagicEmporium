@@ -87,7 +87,7 @@ describe("Header", () => {
 		// ARRANGE & ACT
 		render(
 			<Header
-				name="The Ashen Vow"
+				name="Sweetfrost"
 				rarity={Rarity.Artifact}
 				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
@@ -102,7 +102,7 @@ describe("Header", () => {
 		// ARRANGE & ACT
 		render(
 			<Header
-				name="The Ashen Vow"
+				name="Sweetfrost"
 				rarity={Rarity.Artifact}
 				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
@@ -248,7 +248,7 @@ describe("Header", () => {
 		// ARRANGE & ACT
 		render(
 			<Header
-				name="The Ashen Vow"
+				name="Sweetfrost"
 				rarity={Rarity.Artifact}
 				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}
@@ -266,7 +266,7 @@ describe("Header", () => {
 		// ARRANGE & ACT
 		render(
 			<Header
-				name="The Ashen Vow"
+				name="Sweetfrost"
 				rarity={Rarity.Artifact}
 				baseTitle={equipmentDetails[Equipment.Greatsword].title}
 				currency={0}

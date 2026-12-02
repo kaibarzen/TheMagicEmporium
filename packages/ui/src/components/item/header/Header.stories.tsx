@@ -101,7 +101,7 @@ export const Legendary: Story = {
 /** An artifact: six diamonds, tiled into a cluster unless the appearance picks another layout. */
 export const Artifact: Story = {
 	args: {
-		name: "The Ashen Vow",
+		name: "Sweetfrost",
 		rarity: Rarity.Artifact,
 		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,
@@ -112,7 +112,7 @@ export const Artifact: Story = {
 /** An artifact whose diamonds swell toward the middle. */
 export const ArtifactGraduated: Story = {
 	args: {
-		name: "The Ashen Vow",
+		name: "Sweetfrost",
 		rarity: Rarity.Artifact,
 		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,
@@ -123,7 +123,7 @@ export const ArtifactGraduated: Story = {
 /** An artifact whose diamonds turn outward in a ring. */
 export const ArtifactRosette: Story = {
 	args: {
-		name: "The Ashen Vow",
+		name: "Sweetfrost",
 		rarity: Rarity.Artifact,
 		baseTitle: equipmentDetails[Equipment.Greatsword].title,
 		currency: 250000,

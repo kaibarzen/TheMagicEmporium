@@ -27,7 +27,7 @@ const meta = {
 			options: Object.keys(artifactRegistry.mapped),
 		},
 	},
-	args: { identifier: "TME.ASHEN_VOW" },
+	args: { identifier: "TME.SWEETFROST" },
 	render: (props: ArtifactShowcaseProps): JSX.Element => {
 		return (
 			<div className="dark" style={{ background: "#040510", padding: "40px" }}>
@@ -63,11 +63,6 @@ export const Default: Story = {
 			</div>
 		);
 	},
-};
-
-/** The Ashen Vow: a greatsword that deals fire damage, from tme.artifacts.json */
-export const AshenVow: Story = {
-	args: { identifier: "TME.ASHEN_VOW" },
 };
 
 /** Bonk's Stick of Diplomancy: a greatclub with the same +1 bludgeoning modifier five times, from tme.artifacts.json */

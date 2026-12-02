@@ -90,7 +90,7 @@ export interface ArtifactBase extends BaseOverride {
 }
 
 export interface ArtifactSchema {
-	/** Unique id, namespaced: "TME.ASHEN_VOW" */
+	/** Unique id, namespaced: "TME.SWEETFROST" */
 	identifier: string;
 	/** The item's name, used as it is */
 	name: string;
@@ -235,22 +235,23 @@ export const validateArtifact = ajv.compile<ArtifactSchema>({
 		"A one-of-a-kind item that always forges the same: a fixed name, base and lore, with set or randomised modifiers. Once forged it carries every definition it needs, so it never depends on its pack again",
 	examples: [
 		{
-			identifier: "TME.ASHEN_VOW",
-			name: "The Ashen Vow",
-			base: { equipment: "GREATSWORD", value: 500 },
-			currency: 12000,
-			lore: "Quenched in the pyre of the last Ember Knight.",
+			identifier: "TME.SWEETFROST",
+			name: "Sweetfrost",
+			base: { equipment: "GREATSWORD" },
+			currency: 6000,
+			lore: "Climbers found it frozen in the ice near the snowy peaks of the Thunderkeep.",
 			modifiers: [
 				{
 					type: "FIXED",
 					slot: "PRIMARY",
-					identifier: "TME.UNDYING",
+					identifier: "TME.FLASH_FROZEN",
 					float: { type: "SET", value: 1 },
 				},
 				{
 					type: "RANDOM",
-					slot: "PRIMARY",
-					restrictions: ["SECONDARY"],
+					slot: "SECONDARY",
+					restrictions: ["PRIMARY", "SECONDARY"],
+					whitelistedBy: ["WEAPON", "WEAPON_MELEE"],
 					float: { type: "RANDOM", luck: 1 },
 				},
 			],
