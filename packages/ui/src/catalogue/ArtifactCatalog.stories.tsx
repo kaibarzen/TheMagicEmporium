@@ -69,3 +69,8 @@ export const Default: Story = {
 export const AshenVow: Story = {
 	args: { identifier: "TME.ASHEN_VOW" },
 };
+
+/** Bonk's Stick of Diplomancy: a greatclub with the same +1 bludgeoning modifier five times, from tme.artifacts.json */
+export const StickOfDiplomancy: Story = {
+	args: { identifier: "TME.STICK_OF_DIPLOMANCY" },
+};

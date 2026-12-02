@@ -418,18 +418,25 @@ describe("Artifact", () => {
 		expect(artifact).toBeNull();
 	});
 
-	it("rejects the same FIXED modifier twice", () => {
+	it("adds a FIXED modifier once per entry when it is listed more than once", () => {
 		// ARRANGE
-		const definition = artifactDefinition([
-			fixed("TEST.ALPHA", "PRIMARY", 1),
-			fixed("TEST.ALPHA", "SECONDARY", 1),
-		]);
+		const artifact = createArtifact(
+			artifactDefinition([
+				fixed("TEST.ALPHA", "TERTIARY", 1),
+				fixed("TEST.ALPHA", "TERTIARY", 1),
+				fixed("TEST.ALPHA", "TERTIARY", 1),
+			]),
+		);
 
 		// ACT
-		const artifact = Artifact.create(definition);
+		const item = artifact.forge(
+			registryOf(testModifier("TEST.ALPHA", { restriction: "TERTIARY" })),
+		).abstractItem;
 
 		// ASSERT
-		expect(artifact).toBeNull();
+		expect(item.tertiary.map((applied) => applied.modifier.identifier)).toEqual(
+			["TEST.ALPHA", "TEST.ALPHA", "TEST.ALPHA"],
+		);
 	});
 
 	it("reports and refuses to forge a modifier no pack defines", () => {

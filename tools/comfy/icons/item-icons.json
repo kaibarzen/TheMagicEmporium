@@ -411,5 +411,16 @@
     "item": "A ring seen at a slight angle, shown whole and filling the frame: a thick gold serpent coiled into a perfect circle, biting its own tail (an ouroboros), its head at the top of the ring with one bright emerald-green eye. Scales only hinted at with a few strokes. The ring is the only object; no gemstones, no loose sparkles around it. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
     "palette": "gleaming warm gold serpent with one emerald-green eye; background of deep crimson and vivid violet strokes",
     "notes": "First ouroboros ring take (face-on, flat), kept as a spare icon after accessory/ring moved to a tilted 3D version. Not used by any item yet."
+  },
+  "artifacts/stickOfDiplomancy/icon": {
+    "method": "generate",
+    "seed": 42,
+    "item": "Rebar, a joke greatclub: one long, plain, slightly bent bar of rusty ribbed iron rebar, the kind pulled out of a ruined building, with a big broken CHUNK OF GREY CONCRETE still stuck on its top end as the club head, jagged and cracked, a few short bent rebar ends poking out of the concrete. Its one magical touch: the bar is wrapped near the grip with a dirty cloth strip, and the whole iron bar glows faintly warm orange from inside its ribs, as if it has been enchanted far more times than any iron stick deserves; the glow stays inside the iron, no loose sparks or wisps. Composition: close crop, the club stands UPRIGHT, tilted about 20 degrees from vertical, the concrete head in the upper part of the frame and the bar running straight down toward the bottom. The WHOLE head is inside the image with clear background around it: nothing touches the top, left or right border. The ONLY part leaving the image is the lower bar, which runs off the BOTTOM border. The head is the hero: big and bold, filling the upper two thirds of the frame. Grounded and believable, NOT cartoonish, NOT a toy: real proportions, no thick black ink outlines, no comic-book style, no runes, no decorative bands. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "rusty orange-brown iron with a faint warm orange inner glow, dull grey concrete, off-white dirty cloth; background of deep teal and cold slate blue strokes",
+    "notes": "Bonk's Stick of Diplomancy (TME.STICK_OF_DIPLOMANCY): a plain rebar stick. The generation had a lump of concrete as the head; the follow-up repaint removes it.",
+    "repaint": {
+      "seed": 42,
+      "instruction": "Keep the rusty ribbed iron bar, its faint warm orange inner glow, the cloth wrap at the grip, the angle and the background exactly as they are. Remove the chunk of concrete and the short rebar ends sticking out of it completely: the top of the bar is now just the plain, slightly bent end of the same rusty ribbed rebar, cut off roughly, nothing attached to it. Fill where the concrete was with the same teal and slate blue background strokes. It is really just an iron stick. Same VERY ROUGH, LOW DETAIL brushwork: big flat planes of colour, a few chunky dry-brush strokes."
+    }
   }
 }

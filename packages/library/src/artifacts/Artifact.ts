@@ -36,23 +36,14 @@ export class Artifact {
 
 	/**
 	 * Validates an artifact definition. Returns null, and tells the GM, when it
-	 * is invalid or adds the same FIXED modifier twice.
+	 * is invalid. A FIXED modifier may be listed more than once: each entry
+	 * adds another copy, and their changes stack.
 	 */
 	public static create = (definition: unknown): Artifact | null => {
 		if (!validateArtifact(definition)) {
 			logger.notification.gm.error(
 				"Invalid artifact definition, skipping entry",
 				{ definition, errors: validateArtifact.errors },
-			);
-			return null;
-		}
-		const fixed = definition.modifiers
-			.filter(isFixed)
-			.map((entry: FixedArtifactModifier): string => entry.identifier);
-		if (new Set(fixed).size !== fixed.length) {
-			logger.notification.gm.error(
-				"Artifact adds the same FIXED modifier twice, skipping entry",
-				{ identifier: definition.identifier },
 			);
 			return null;
 		}

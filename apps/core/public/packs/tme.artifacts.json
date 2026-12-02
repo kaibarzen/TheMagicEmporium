@@ -64,6 +64,49 @@
 					"float": { "type": "RANDOM", "luck": 0.5 }
 				}
 			]
+		},
+		{
+			"identifier": "TME.STICK_OF_DIPLOMANCY",
+			"name": "Bonk's Stick of Diplomancy",
+			"base": {
+				"equipment": "GREATCLUB",
+				"icon": "artifacts/stickOfDiplomancy/icon.jpg"
+			},
+			"currency": 50,
+			"description": "Bonk talk to bad man with stick. Bad man agree.",
+			"lore": "Bonk find magic stick in big broken tower. Evil mage come, do bad magic. Bonk bonk evil mage. Evil mage stop. Bonk bonk four more evil mage. Every bonk, stick get more bonk. Stick work very good. Bonk very happy now.",
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.REINFORCED",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.REINFORCED",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.REINFORCED",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.REINFORCED",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.REINFORCED",
+					"float": { "type": "SET", "value": 1 }
+				}
+			]
 		}
 	]
 }

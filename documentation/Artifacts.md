@@ -39,6 +39,41 @@ Artifacts live in pack files under `artifacts`, next to `modifiers`, `themes` an
 }
 ```
 
+### Every Artifact Is a Reference
+
+Every artifact refers to something the table will recognise. It is one of:
+
+- **A historic event**, real or from the world's history.
+- **A character from the campaign**: their weapon, their keepsake, the thing they are known for.
+- **Another game**: a nod to a famous item, character or moment.
+
+The name, description and lore together make the reference clear. An artifact with a story that refers to nothing, however good, is not finished: find what it is a reference to first.
+
+The built-in artifacts:
+
+| Artifact | Reference | Idea |
+|---|---|---|
+| `TME.ASHEN_VOW` The Ashen Vow | The last Ember Knight's oath (world history) | A greatsword that keeps burning for a war that ended a century ago |
+| `TME.STICK_OF_DIPLOMANCY` Bonk's Stick of Diplomancy | Bonk, the campaign's ogre who solves every problem by bonking it | A plain iron stick with the same `+1` bludgeoning modifier five times, one for every evil mage Bonk bonked |
+
+### Let the Modifiers Tell the Joke
+
+An artifact's modifier list is part of its story, not only its power. Bonk's Stick of Diplomancy gets nothing clever: it lists the artifact-only modifier `TME.REINFORCED` (`+1` bludgeoning damage, weight 0) five times. The card shows five identical lines, and the lore explains them ("every bonk, stick get more bonk"). When the mechanics and the lore say the same thing, the item lands at the table.
+
+### Writing the Text
+
+- **Voice:** an artifact about a character may be written in that character's voice. Bonk's lore is in Bonk's words: "Bonk find magic stick in big broken tower. … Stick work very good. Bonk very happy now."
+- **Name:** the name alone should point at the reference (*Bonk's* Stick of Diplomancy). A pun is welcome if it still reads as a name.
+- **Description** stays a property of the item, see [Descriptions and Lore](ItemText.md); for an artifact it may be in the same voice as the lore ("Bonk talk to bad man with stick. Bad man agree.").
+
+### Adding One
+
+1. Find the reference and write the name, description and lore.
+2. Add the entry to `tme.artifacts.json`. Any modifier it needs that should not roll on random items goes in the matching modifier pack with `"weight": 0`.
+3. Give it its own icon in its own folder (see [Icon](#icon)).
+4. Add a story to `packages/ui/src/catalogue/ArtifactCatalog.stories.tsx` (`args: { identifier: "TME.…" }`) and check the card in Storybook.
+5. Run the library tests: `shippedPacks.test.ts` loads every built-in artifact and fails if it names a modifier no pack defines.
+
 ### Forging One
 
 From the console, as GM:
@@ -82,11 +117,23 @@ The rarity is always `artifact`.
 | Field | Overrides |
 |---|---|
 | `value` | The gold the base adds to the price |
-| `icon` | The Foundry item image, a path inside the module's `icons` folder. The card's header art looks for a `*.cutout.png` next to it |
+| `icon` | The Foundry item image, a path inside the module's `icons` folder. The card's header art looks for a `*.cutout.png` next to it. For artifacts, see [Icon](#icon) |
 | `tags` | The preset's tags, replaced whole |
 | `foundry` | The Foundry data: `type`, `system` and `activities` |
 
 `foundry` merges into the preset field by field, but arrays are replaced whole: `"system": { "properties": ["mgc"] }` drops the preset's properties, and `activities` replaces the preset's activities. For a wondrous item, start from `RELIC` or whichever preset is closest.
+
+### Icon
+
+Every artifact gets its own icon through `base.icon`, so it never looks like the plain base item. Each artifact keeps its art in a folder of its own, `apps/core/public/icons/artifacts/<camelCaseName>/`: the item image is `icon.jpg`, with its transparent `icon.cutout.png` next to it for the card's header art.
+
+```json
+"base": { "equipment": "GREATCLUB", "icon": "artifacts/stickOfDiplomancy/icon.jpg" }
+```
+
+The icon is made with the same workflow and style as every other item icon: add an entry keyed `artifacts/<camelCaseName>/icon` to `tools/comfy/icons/item-icons.json` and run `tools/comfy/scripts/item_icon.py` with that key (see [Item icons](../tools/comfy/README.md#item-icons)).
+
+The icon follows the same reference as the text. A joke item can stay plain: Bonk's stick is just a rusty rebar bar with a cloth grip. The first version had a lump of concrete as the club head, and it read as an ordinary club instead of "really just a stick".
 
 ### Appearance
 
@@ -109,6 +156,7 @@ Every entry has a `type`, the `slot` the modifier lands in and a `float`. The sl
 | `RANDOM` | A weighted draw from every rollable modifier, like the forge | `restrictions` (optional), `tags` (optional) |
 
 - `FIXED` and `POOL` skip restriction, tag and weight rules: the designer chose the modifiers. A `POOL` never picks a modifier that is already on the item.
+- The same `FIXED` modifier may be listed more than once. Each entry adds another copy to the item and their changes stack: five copies of a `+1` damage modifier give `+5`.
 - `RANDOM` follows the forge's rules. It draws only modifiers whose restriction is one of `restrictions` (default: the slot), that are not on the item yet, and whose `whitelistedBy`/`blacklistedBy` pass the item's tags plus the entry's `tags`. `tags` count for this draw only. `"tags": ["WEAPON_MELEE"]` opens up melee modifiers even on a non-melee base.
 - When a `POOL` or `RANDOM` entry finds nothing left to pick, the slot gets the "loot pool exhausted" modifier, as on rolled items.
 

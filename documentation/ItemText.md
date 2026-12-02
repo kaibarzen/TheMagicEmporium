@@ -39,3 +39,5 @@ Because lore names a single item's history, it never goes on items that can roll
 
 - Good: "Forged on the first morning after the long night, it has never once been sheathed in darkness."
 - Good: "Carried by Captain Maren until the *Gull* went down. It washed ashore a year later, still dry."
+
+Lore about a character may be written in that character's own voice. Bonk's Stick of Diplomancy tells its story the way Bonk would: "Bonk find magic stick in big broken tower. Evil mage come, do bad magic. Bonk bonk evil mage. Evil mage stop." Artifact lore always refers to a historic event, a campaign character or another game, see [Artifacts](Artifacts.md#every-artifact-is-a-reference).

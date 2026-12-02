@@ -273,6 +273,8 @@ The characters and colours are hard-coded to match `ModifierMark` in the modifie
 
 Item icons live in `apps/core/public/icons/` as `<name>.jpg`, with a transparent `<name>.cutout.png` next to each (the item card's breakout art, see `getCutoutUrl`). Every icon's prompt is kept in [`icons/item-icons.json`](icons/item-icons.json), so any icon can be regenerated or tweaked later.
 
+Artifact icons are item icons too, one folder per artifact: `icons/artifacts/<camelCaseName>/icon.jpg` and `icon.cutout.png`, keyed `artifacts/<camelCaseName>/icon` in `item-icons.json` (see [Artifacts](../../documentation/Artifacts.md#icon)). The script creates a new folder itself.
+
 #### Running it
 
 [`scripts/item_icon.py`](scripts/item_icon.py) does the whole loop for one icon: uploads the references, fills in the workflow, runs it on the local ComfyUI, saves `<name>.jpg` and `<name>.cutout.png`, backs up the old files to `out/backups/` and writes a preview sheet to `out/previews/<name>.jpg` (icon, cutout on a checkerboard, 64px and 40px).
@@ -293,6 +295,10 @@ To make a new icon or rework one, edit its entry in `item-icons.json` first, the
 **Alternates.** A runner-up design worth keeping (e.g. for a future magic item) goes in an `alternates` map on the icon's entry, keyed by a short name, with its `seed`, `item`, `palette` and `notes`. Its files are copied to `icons/alternates/<key>.<name>.jpg` / `.cutout.png` (tracked, unlike `out/`). The script ignores `alternates`; to regenerate one, copy its fields into the entry temporarily.
 
 Always look at the preview sheet: the cutout on the checkerboard and the 40px icon. If a result is clearly bad, change the prompt or seed and run again.
+
+**Removing a part.** `repaint` can take a part away, not only recolour it: Bonk's Stick of Diplomancy (`artifacts/stickOfDiplomancy/icon`) was generated with a lump of concrete as its head, and one repaint ("Remove the chunk of concrete … the top of the bar is now just the plain, slightly bent end … Fill where the concrete was with the same background strokes") left just the stick, with the same angle, colours and background. Name what to keep, what to remove, and what fills the gap.
+
+**Recording a one-off run.** A quick `--repaint "…"` from the command line is not saved anywhere. Once you keep the result, copy the instruction into the entry as a follow-up `repaint`, so `item-icons.json` still reproduces the shipped icon. Note that rerunning such an entry runs every step again (generate, then repaint) and pays for each.
 
 #### Envelope and wish art
 
@@ -377,6 +383,11 @@ The reference images that define this style are kept in [`styles/`](styles):
 | `styles/greatsword.jpg` | `icons/melee/martial/greatsword.jpg` (original item icon) |
 
 The style reference is only used for rendering. The prompt explicitly tells the model not to copy its subject or composition, so the subject comes entirely from the description.
+
+## Troubleshooting
+
+- **`comfy launch` says "ComfyUI is already running in background" but nothing answers on port 8188.** comfy-cli still remembers the process of an earlier session that has since died. `comfy stop` clears the stale record; then launch again.
+- **A run finished but saving failed** (for example a crash in `save()`). The partner credits are already spent, so don't rerun: ComfyUI keeps every output in its `output/tme/icons/` folder as `<flat>_00001_.png` and `<flat>_cutout_00001_.png` (`<flat>` is the key with `/` replaced by `_`, prefixed with `gacha_` for `--set gacha`, plus `_repaint` or `_recompose` for edits). Pass those bytes to the script's `save()` and `preview()` to finish the job.
 
 ## Setup
 

@@ -192,6 +192,7 @@ def save(icon_set: IconSet, key: str, icon: bytes, cutout: bytes | None) -> None
             target = backup / f.relative_to(icon_set.root.parent)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, target)
+    jpg.parent.mkdir(parents=True, exist_ok=True)
     img = Image.open(io.BytesIO(icon)).convert("RGB")
     if img.size != (1024, 1024):
         img = img.resize((1024, 1024), Image.LANCZOS)
