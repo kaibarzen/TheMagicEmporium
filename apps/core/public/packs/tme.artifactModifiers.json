@@ -1244,6 +1244,29 @@
 					"feats": []
 				}
 			]
+		},
+		{
+			"identifier": "TME.GLUTTONY",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "PRIMARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Gluttony",
+						"description": "As an action, you can consume any number of consumables you carry",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
 		}
 	]
 }

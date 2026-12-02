@@ -222,6 +222,32 @@
 					}
 				}
 			]
+		},
+		{
+			"identifier": "TME.HELLS_LAST_SALE",
+			"name": "Hell's Last Sale",
+			"base": {
+				"equipment": "RELIC",
+				"icon": "artifacts/hellsLastSale/icon.jpg"
+			},
+			"currency": 4000,
+			"lore": "Made by Hell, the baker of Prinas, to sell more sweetrolls. He sold exactly one helmet. It ate the rest of the stock.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactEmberClouds.jpg"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "PRIMARY",
+					"identifier": "TME.GLUTTONY",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				}
+			]
 		}
 	]
 }

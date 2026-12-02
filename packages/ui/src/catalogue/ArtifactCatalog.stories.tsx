@@ -89,3 +89,8 @@ export const AetherAmbrosia: Story = {
 export const Mageblood: Story = {
 	args: { identifier: "TME.MAGEBLOOD" },
 };
+
+/** Hell's Last Sale: a glowing-eyed horned helmet that lets you consume any number of consumables in one action, from tme.artifacts.json */
+export const HellsLastSale: Story = {
+	args: { identifier: "TME.HELLS_LAST_SALE" },
+};
