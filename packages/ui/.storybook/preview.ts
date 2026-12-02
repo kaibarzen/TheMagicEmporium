@@ -4,6 +4,7 @@ import { themes } from "storybook/theming";
 
 import accessoriesPack from "../../../apps/core/public/packs/tme.accessories.json";
 import armorPack from "../../../apps/core/public/packs/tme.armor.json";
+import artifactsPack from "../../../apps/core/public/packs/tme.artifacts.json";
 import consumablePack from "../../../apps/core/public/packs/tme.consumable.json";
 import miscPack from "../../../apps/core/public/packs/tme.misc.json";
 import scoresPack from "../../../apps/core/public/packs/tme.scores.json";
@@ -21,6 +22,7 @@ document.head.appendChild(link);
 registerPacks([
 	accessoriesPack,
 	armorPack,
+	artifactsPack,
 	consumablePack,
 	miscPack,
 	scoresPack,

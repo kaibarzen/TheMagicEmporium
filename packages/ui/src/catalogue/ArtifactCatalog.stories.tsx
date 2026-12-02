@@ -1,0 +1,71 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { artifactRegistry } from "@tme/library/src/artifacts/ArtifactRegistry";
+import type { JSX } from "react";
+import {
+	ArtifactShowcase,
+	type ArtifactShowcaseProps,
+} from "./ArtifactShowcase";
+
+/**
+ * Every shipped artifact, forged the way the GM forges it. Artifacts are read
+ * from the global registry (populated in .storybook/preview.ts). Reforge
+ * rolls the floats and modifiers an artifact leaves open again.
+ */
+const meta = {
+	title: "Catalog/Artifacts",
+	component: ArtifactShowcase,
+	parameters: {
+		layout: "fullscreen",
+		backgrounds: {
+			default: "dark",
+			values: [{ name: "dark", value: "#040510" }],
+		},
+	},
+	argTypes: {
+		identifier: {
+			control: { type: "select" },
+			options: Object.keys(artifactRegistry.mapped),
+		},
+	},
+	args: { identifier: "TME.ASHEN_VOW" },
+	render: (props: ArtifactShowcaseProps): JSX.Element => {
+		return (
+			<div className="dark" style={{ background: "#040510", padding: "40px" }}>
+				<ArtifactShowcase identifier={props.identifier} />
+			</div>
+		);
+	},
+} satisfies Meta<typeof ArtifactShowcase>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+/** Every registered artifact side by side */
+export const Default: Story = {
+	render: (): JSX.Element => {
+		return (
+			<div
+				className="dark"
+				style={{
+					background: "#040510",
+					padding: "40px",
+					display: "flex",
+					flexWrap: "wrap",
+					gap: "40px",
+				}}
+			>
+				{Object.keys(artifactRegistry.mapped).map(
+					(identifier: string): JSX.Element => (
+						<ArtifactShowcase key={identifier} identifier={identifier} />
+					),
+				)}
+			</div>
+		);
+	},
+};
+
+/** The Ashen Vow: a greatsword that deals fire damage, from tme.artifacts.json */
+export const AshenVow: Story = {
+	args: { identifier: "TME.ASHEN_VOW" },
+};
