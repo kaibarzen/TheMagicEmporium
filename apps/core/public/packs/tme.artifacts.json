@@ -112,6 +112,59 @@
 					"float": { "type": "SET", "value": 1 }
 				}
 			]
+		},
+		{
+			"identifier": "TME.VENTORS_GAMBLE",
+			"name": "Ventor's Gamble",
+			"base": {
+				"equipment": "RING",
+				"icon": "artifacts/ventorsGamble/icon.jpg"
+			},
+			"currency": 777,
+			"lore": "\"In a blaze of glory, an anomaly defying all odds was created.\"",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactBloodrustStars.jpg"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_STRENGTH",
+					"float": { "type": "RANDOM", "luck": 0 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_DEXTERITY",
+					"float": { "type": "RANDOM", "luck": 0 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_CONSTITUTION",
+					"float": { "type": "RANDOM", "luck": 0 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_INTELLIGENCE",
+					"float": { "type": "RANDOM", "luck": 0 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_WISDOM",
+					"float": { "type": "RANDOM", "luck": 0 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "SECONDARY",
+					"identifier": "TME.GAMBLED_CHARISMA",
+					"float": { "type": "RANDOM", "luck": 0 }
+				}
+			]
 		}
 	]
 }

@@ -422,5 +422,12 @@
       "seed": 42,
       "instruction": "Keep the rusty ribbed iron bar, its faint warm orange inner glow, the cloth wrap at the grip, the angle and the background exactly as they are. Remove the chunk of concrete and the short rebar ends sticking out of it completely: the top of the bar is now just the plain, slightly bent end of the same rusty ribbed rebar, cut off roughly, nothing attached to it. Fill where the concrete was with the same teal and slate blue background strokes. It is really just an iron stick. Same VERY ROUGH, LOW DETAIL brushwork: big flat planes of colour, a few chunky dry-brush strokes."
     }
+  },
+  "artifacts/ventorsGamble/icon": {
+    "method": "generate",
+    "seed": 42,
+    "item": "Ventor's Gamble, a ring that IS a die: one big solid six-sided die of polished gold with slightly rounded edges, with a round finger hole bored straight through it from one face to the opposite face, so the whole die is worn as a ring. The die is seen at a three-quarter angle so three faces show: the front face with its deep red pips (six pips in two columns), the top face with red pips, and the side face where the round hole goes through, its smooth golden inner wall clearly visible. Its one magical touch: the red pips glow faintly from within like embers, the glow stays inside the pips, no loose sparks or wisps. The die is the only object; no band, no gemstones, no other dice, no coins. Grounded and believable in shape, NOT cartoonish: no thick black ink outlines, no comic-book style, no runes, no engravings. Painted VERY ROUGH and LOW DETAIL: big flat planes of colour blocked in with a few chunky dry-brush strokes, no fine texture, no small details",
+    "palette": "gleaming warm gold die with deep glowing blood-red pips, warm brown shadow inside the hole; background of deep card-table green and near-black strokes",
+    "notes": "Ventor's Gamble (TME.VENTORS_GAMBLE), after the Path of Exile ring: the whole ring is a gold die with red pips and a finger hole through it. The first version (a gold band with a white die as its stone) was replaced to look more like the PoE ring."
   }
 }

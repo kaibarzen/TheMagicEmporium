@@ -121,9 +121,8 @@ export const validateTiered = ajv.compile<TieredSchema>({
 				properties: {
 					min: {
 						description:
-							"Minimum summed breakpoint value required to activate this tier",
+							"Minimum summed breakpoint value required to activate this tier. May be negative: a modifier whose breakpoints give negative values can have drawback tiers below 0. A sum below every tier applies the lowest tier",
 						type: "number",
-						minimum: 0,
 					},
 					flavor: flavorSchema,
 					activeEffects: {

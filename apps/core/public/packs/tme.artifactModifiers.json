@@ -1,0 +1,1111 @@
+{
+	"id": "tme.artifactModifiers",
+	"name": "TME - Artifact Modifiers",
+	"description": "Modifiers made for built-in artifacts. All have weight 0: they never roll on random items, only artifacts name them.",
+	"enabled": true,
+	"modifiers": [
+		{
+			"identifier": "TME.REINFORCED",
+			"type": "INDEPENDENT",
+			"application": {
+				"weight": 0,
+				"restriction": "TERTIARY",
+				"whitelistedBy": ["WEAPON"],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Reinforced",
+						"description": "This weapon deals +1 bludgeoning damage",
+						"disclaimer": null
+					},
+					"changes": [
+						{
+							"key": "system.damage.base.bonus",
+							"operation": "ADD",
+							"value": "1"
+						}
+					],
+					"activities": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_STRENGTH",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Strength",
+						"description": "Your Strength score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Strength",
+						"description": "Your Strength score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Strength",
+						"description": "Your Strength score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Strength",
+						"description": "Your Strength score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Strength",
+						"description": "Your Strength score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Strength",
+						"description": "Your Strength score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Strength",
+						"description": "Your Strength score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.str.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_DEXTERITY",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Dexterity",
+						"description": "Your Dexterity score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Dexterity",
+						"description": "Your Dexterity score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Dexterity",
+						"description": "Your Dexterity score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Dexterity",
+						"description": "Your Dexterity score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Dexterity",
+						"description": "Your Dexterity score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Dexterity",
+						"description": "Your Dexterity score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Dexterity",
+						"description": "Your Dexterity score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.dex.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_CONSTITUTION",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Constitution",
+						"description": "Your Constitution score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Constitution",
+						"description": "Your Constitution score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Constitution",
+						"description": "Your Constitution score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Constitution",
+						"description": "Your Constitution score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Constitution",
+						"description": "Your Constitution score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Constitution",
+						"description": "Your Constitution score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Constitution",
+						"description": "Your Constitution score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.con.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_INTELLIGENCE",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Intelligence",
+						"description": "Your Intelligence score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Intelligence",
+						"description": "Your Intelligence score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Intelligence",
+						"description": "Your Intelligence score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Intelligence",
+						"description": "Your Intelligence score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Intelligence",
+						"description": "Your Intelligence score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Intelligence",
+						"description": "Your Intelligence score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Intelligence",
+						"description": "Your Intelligence score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.int.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_WISDOM",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Wisdom",
+						"description": "Your Wisdom score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Wisdom",
+						"description": "Your Wisdom score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Wisdom",
+						"description": "Your Wisdom score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Wisdom",
+						"description": "Your Wisdom score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Wisdom",
+						"description": "Your Wisdom score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Wisdom",
+						"description": "Your Wisdom score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Wisdom",
+						"description": "Your Wisdom score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.wis.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.GAMBLED_CHARISMA",
+			"type": "TIERED",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ACCESSORY"],
+				"blacklistedBy": [],
+				"applies": ["SCORE"]
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"value": -3
+				},
+				{
+					"min": 0.1,
+					"value": -2
+				},
+				{
+					"min": 0.2,
+					"value": -1
+				},
+				{
+					"min": 0.3,
+					"value": 0
+				},
+				{
+					"min": 0.4,
+					"value": 1
+				},
+				{
+					"min": 0.6,
+					"value": 2
+				},
+				{
+					"min": 0.8,
+					"value": 3
+				}
+			],
+			"tiers": [
+				{
+					"min": -3,
+					"flavor": {
+						"title": "Cursed Charisma",
+						"description": "Your Charisma score decreases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "-3"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -2,
+					"flavor": {
+						"title": "Forsaken Charisma",
+						"description": "Your Charisma score decreases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "-2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": -1,
+					"flavor": {
+						"title": "Unlucky Charisma",
+						"description": "Your Charisma score decreases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "-1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Fated Charisma",
+						"description": "Your Charisma score is unchanged",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				},
+				{
+					"min": 1,
+					"flavor": {
+						"title": "Lucky Charisma",
+						"description": "Your Charisma score increases by 1",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "1"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 2,
+					"flavor": {
+						"title": "Favoured Charisma",
+						"description": "Your Charisma score increases by 2",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "2"
+								}
+							]
+						}
+					],
+					"feats": []
+				},
+				{
+					"min": 3,
+					"flavor": {
+						"title": "Blessed Charisma",
+						"description": "Your Charisma score increases by 3",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.abilities.cha.value",
+									"mode": "ADD",
+									"value": "3"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		}
+	]
+}

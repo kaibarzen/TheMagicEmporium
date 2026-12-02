@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import accessoriesPack from "../../../../apps/core/public/packs/tme.accessories.json";
 import armorPack from "../../../../apps/core/public/packs/tme.armor.json";
+import artifactModifiersPack from "../../../../apps/core/public/packs/tme.artifactModifiers.json";
 import artifactsPack from "../../../../apps/core/public/packs/tme.artifacts.json";
 import consumablePack from "../../../../apps/core/public/packs/tme.consumable.json";
 import miscPack from "../../../../apps/core/public/packs/tme.misc.json";
@@ -45,6 +46,7 @@ describe("shipped packs", () => {
 		for (const pack of [
 			accessoriesPack,
 			armorPack,
+			artifactModifiersPack,
 			consumablePack,
 			miscPack,
 			scoresPack,
@@ -67,5 +69,15 @@ describe("shipped packs", () => {
 				Rarity.Artifact,
 			);
 		}
+	});
+
+	it("keeps every artifact modifier out of random rolls", () => {
+		// ARRANGE & ACT
+		const weights = artifactModifiersPack.modifiers.map(
+			(modifier) => modifier.application.weight,
+		);
+
+		// ASSERT
+		expect(weights.every((weight) => weight === 0)).toBe(true);
 	});
 });

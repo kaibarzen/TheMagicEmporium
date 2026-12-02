@@ -1563,35 +1563,6 @@
 					"feats": []
 				}
 			]
-		},
-		{
-			"identifier": "TME.REINFORCED",
-			"type": "INDEPENDENT",
-			"application": {
-				"weight": 0,
-				"restriction": "TERTIARY",
-				"whitelistedBy": ["WEAPON"],
-				"blacklistedBy": [],
-				"applies": []
-			},
-			"breakpoints": [
-				{
-					"min": 0,
-					"flavor": {
-						"title": "Reinforced",
-						"description": "This weapon deals +1 bludgeoning damage",
-						"disclaimer": null
-					},
-					"changes": [
-						{
-							"key": "system.damage.base.bonus",
-							"operation": "ADD",
-							"value": "1"
-						}
-					],
-					"activities": []
-				}
-			]
 		}
 	]
 }

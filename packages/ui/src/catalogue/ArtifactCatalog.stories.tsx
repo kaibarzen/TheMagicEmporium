@@ -74,3 +74,8 @@ export const AshenVow: Story = {
 export const StickOfDiplomancy: Story = {
 	args: { identifier: "TME.STICK_OF_DIPLOMANCY" },
 };
+
+/** Ventor's Gamble: a ring rolling each ability score from -3 to +3 on a neutral float, from tme.artifacts.json */
+export const VentorsGamble: Story = {
+	args: { identifier: "TME.VENTORS_GAMBLE" },
+};

@@ -55,10 +55,15 @@ The built-in artifacts:
 |---|---|---|
 | `TME.ASHEN_VOW` The Ashen Vow | The last Ember Knight's oath (world history) | A greatsword that keeps burning for a war that ended a century ago |
 | `TME.STICK_OF_DIPLOMANCY` Bonk's Stick of Diplomancy | Bonk, the campaign's ogre who solves every problem by bonking it | A plain iron stick with the same `+1` bludgeoning modifier five times, one for every evil mage Bonk bonked |
+| `TME.VENTORS_GAMBLE` Ventor's Gamble | Path of Exile's Ventor's Gamble, the unique ring whose every roll may land above or below zero | A gold ring with all six `TME.GAMBLED_*` score modifiers, each rolled on a neutral float from `-3` to `+3`: a ruin, a mixed bag, or a jackpot |
 
 ### Let the Modifiers Tell the Joke
 
 An artifact's modifier list is part of its story, not only its power. Bonk's Stick of Diplomancy gets nothing clever: it lists the artifact-only modifier `TME.REINFORCED` (`+1` bludgeoning damage, weight 0) five times. The card shows five identical lines, and the lore explains them ("every bonk, stick get more bonk"). When the mechanics and the lore say the same thing, the item lands at the table.
+
+### Drawbacks
+
+A modifier can hurt. A `TIERED` modifier's breakpoint values and tier `min`s may be negative, so tiers below 0 are drawbacks. Ventor's Gamble uses six of them, `TME.GAMBLED_STRENGTH` to `TME.GAMBLED_CHARISMA`: seven breakpoints give `-3` to `+3`, from Cursed through Fated (no change) to Blessed. The breakpoints lean positive: each step from `-3` to `0` covers `0.1` of the float (`0`, `0.1`, `0.2`, `0.3`) and each positive step `0.2` (`0.4`, `0.6`, `0.8`). With `"luck": 0` the float rolls neutrally, so a score has a 30% chance to drop, 10% to stay and 60% to rise, about `+0.6` on average, and the table finds out what it got. A drawback still has to stay on the player's own character.
 
 ### Writing the Text
 
@@ -69,7 +74,7 @@ An artifact's modifier list is part of its story, not only its power. Bonk's Sti
 ### Adding One
 
 1. Find the reference and write the name, description and lore.
-2. Add the entry to `tme.artifacts.json`. Any modifier it needs that should not roll on random items goes in the matching modifier pack with `"weight": 0`.
+2. Add the entry to `tme.artifacts.json`. Any modifier it needs that should not roll on random items goes in `tme.artifactModifiers.json` with `"weight": 0`.
 3. Give it its own icon in its own folder (see [Icon](#icon)).
 4. Add a story to `packages/ui/src/catalogue/ArtifactCatalog.stories.tsx` (`args: { identifier: "TME.…" }`) and check the card in Storybook.
 5. Run the library tests: `shippedPacks.test.ts` loads every built-in artifact and fails if it names a modifier no pack defines.
@@ -175,7 +180,7 @@ Every entry has a `type`, the `slot` the modifier lands in and a `float`. The sl
 - `RANDOM` follows the forge's rules. It draws only modifiers whose restriction is one of `restrictions` (default: the slot), that are not on the item yet, and whose `whitelistedBy`/`blacklistedBy` pass the item's tags plus the entry's `tags`. `tags` count for this draw only. `"tags": ["WEAPON_MELEE"]` opens up melee modifiers even on a non-melee base.
 - When a `POOL` or `RANDOM` entry finds nothing left to pick, the slot gets the "loot pool exhausted" modifier, as on rolled items.
 
-Artifacts never define modifiers themselves. A modifier that should only ever appear on artifacts goes in a modifier pack with `"weight": 0`. It never rolls on random items, but `FIXED` and `POOL` entries can still name it.
+Artifacts never define modifiers themselves. A modifier that should only ever appear on artifacts goes in `apps/core/public/packs/tme.artifactModifiers.json` with `"weight": 0`, so every artifact-only modifier is in one place. It never rolls on random items, but `FIXED` and `POOL` entries can still name it. `shippedPacks.test.ts` fails if a modifier in that file has any other weight. An artifact may also name ordinary rollable modifiers from the other packs, as The Ashen Vow does.
 
 Every identifier an artifact names is checked once all packs are loaded. The GM is told about any that no enabled pack defines, and forging such an artifact fails with an error.
 
