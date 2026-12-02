@@ -165,6 +165,63 @@
 					"float": { "type": "RANDOM", "luck": 0 }
 				}
 			]
+		},
+		{
+			"identifier": "TME.SWEETFROST",
+			"name": "Sweetfrost",
+			"base": {
+				"equipment": "GREATSWORD",
+				"icon": "artifacts/sweetfrost/icon.jpg",
+				"foundry": {
+					"system": {
+						"damage": {
+							"base": {
+								"types": ["slashing", "cold"]
+							}
+						}
+					}
+				}
+			},
+			"currency": 6000,
+			"description": "A giant striped ice pop on a wooden stick, long as a greatsword. It never melts, and its edge is sharp as steel.",
+			"lore": "Climbers found it frozen in the ice near the snowy peaks of the Thunderkeep, with only its wooden stick showing. No one knows who left it there.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/themes/popsicle/popsicle.jpg"
+				},
+				"effects": {
+					"smoke": "WHITE"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "PRIMARY",
+					"identifier": "TME.FLASH_FROZEN",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "RANDOM",
+					"slot": "SECONDARY",
+					"restrictions": ["PRIMARY", "SECONDARY"],
+					"whitelistedBy": ["WEAPON", "WEAPON_MELEE"],
+					"float": { "type": "RANDOM", "luck": 1 }
+				},
+				{
+					"type": "RANDOM",
+					"slot": "SECONDARY",
+					"restrictions": ["PRIMARY", "SECONDARY"],
+					"whitelistedBy": ["WEAPON", "WEAPON_MELEE"],
+					"float": { "type": "RANDOM", "luck": 1 }
+				},
+				{
+					"type": "RANDOM",
+					"slot": "SECONDARY",
+					"restrictions": ["PRIMARY", "SECONDARY"],
+					"whitelistedBy": ["WEAPON", "WEAPON_MELEE"],
+					"float": { "type": "RANDOM", "luck": 1 }
+				}
+			]
 		}
 	]
 }

@@ -75,6 +75,8 @@ export interface RandomArtifactModifier extends ArtifactModifierBase {
 	restrictions?: Restriction[];
 	/** Tags the item counts as carrying for this draw only */
 	tags?: Tag[];
+	/** Draw only modifiers whose own whitelistedBy names one of these tags */
+	whitelistedBy?: Tag[];
 }
 
 export type ArtifactModifier =
@@ -212,6 +214,13 @@ const modifierSchema = {
 					description:
 						"Tags the item counts as carrying for this draw only, opening up modifiers whitelisted by them",
 					type: "array",
+					items: { type: "string", enum: Object.values(Tag) },
+				},
+				whitelistedBy: {
+					description:
+						'Draw only modifiers whose own whitelistedBy names one of these tags. ["WEAPON", "WEAPON_MELEE"] draws weapon modifiers only and leaves out modifiers that fit any item',
+					type: "array",
+					minItems: 1,
 					items: { type: "string", enum: Object.values(Tag) },
 				},
 				float: floatSchema,

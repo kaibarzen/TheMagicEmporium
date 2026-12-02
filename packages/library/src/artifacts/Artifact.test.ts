@@ -273,6 +273,33 @@ describe("Artifact", () => {
 		expect(untagged.primary[0].modifier.identifier).toBe("INTERNAL_EXHAUSTED");
 	});
 
+	it("draws only modifiers whitelisted by the RANDOM entry's whitelistedBy", () => {
+		// ARRANGE
+		const artifact = createArtifact(
+			artifactDefinition(
+				[
+					{
+						type: "RANDOM",
+						slot: "PRIMARY",
+						whitelistedBy: [Tag.Weapon, Tag.WeaponMelee],
+						float: { type: "SET", value: 1 },
+					},
+				],
+				{ base: { equipment: "GREATSWORD" } },
+			),
+		);
+		const registry = registryOf(
+			testModifier("TEST.ANY_ITEM", { weight: 1_000_000 }),
+			testModifier("TEST.WEAPON", { whitelistedBy: [Tag.Weapon], weight: 1 }),
+		);
+
+		// ACT
+		const item = artifact.forge(registry).abstractItem;
+
+		// ASSERT
+		expect(item.primary[0].modifier.identifier).toBe("TEST.WEAPON");
+	});
+
 	it("lets the tags of FIXED modifiers decide what RANDOM may draw", () => {
 		// ARRANGE
 		const artifact = createArtifact(

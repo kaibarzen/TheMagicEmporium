@@ -1106,6 +1106,29 @@
 					"feats": []
 				}
 			]
+		},
+		{
+			"identifier": "TME.FLASH_FROZEN",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "PRIMARY",
+				"whitelistedBy": ["WEAPON"],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Flash Frozen",
+						"description": "Creatures you kill freeze solid into ice statues. They melt away in the summer heat, leaving no trace behind",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
 		}
 	]
 }

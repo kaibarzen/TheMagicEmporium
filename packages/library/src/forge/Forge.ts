@@ -184,7 +184,11 @@ export class Forge {
 			const slot = slots[index];
 			slots.splice(index, 1);
 
-			const modifier = drawModifier(registry, process, [slot], []);
+			const modifier = drawModifier(registry, process, {
+				restrictions: [slot],
+				extraTags: [],
+				whitelistedBy: [],
+			});
 			const float = rollFloat(template.luck);
 
 			process.addModifier(slot, modifier, float);

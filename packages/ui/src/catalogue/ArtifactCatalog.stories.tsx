@@ -79,3 +79,8 @@ export const StickOfDiplomancy: Story = {
 export const VentorsGamble: Story = {
 	args: { identifier: "TME.VENTORS_GAMBLE" },
 };
+
+/** Sweetfrost: a popsicle greatsword whose wielder freezes every creature they kill into an ice statue, plus three random primary or secondary weapon modifiers, from tme.artifacts.json */
+export const Sweetfrost: Story = {
+	args: { identifier: "TME.SWEETFROST" },
+};

@@ -153,12 +153,11 @@ const resolveRandom = (
 	process: ForgeProcess,
 	entry: RandomArtifactModifier,
 ): Modifier => {
-	return drawModifier(
-		modifiers,
-		process,
-		entry.restrictions ?? [entry.slot],
-		entry.tags ?? [],
-	);
+	return drawModifier(modifiers, process, {
+		restrictions: entry.restrictions ?? [entry.slot],
+		extraTags: entry.tags ?? [],
+		whitelistedBy: entry.whitelistedBy ?? [],
+	});
 };
 
 const resolveFloat = (spec: FloatSpec): number => {

@@ -56,6 +56,7 @@ The built-in artifacts:
 | `TME.ASHEN_VOW` The Ashen Vow | The last Ember Knight's oath (world history) | A greatsword that keeps burning for a war that ended a century ago |
 | `TME.STICK_OF_DIPLOMANCY` Bonk's Stick of Diplomancy | Bonk, the campaign's ogre who solves every problem by bonking it | A plain iron stick with the same `+1` bludgeoning modifier five times, one for every evil mage Bonk bonked |
 | `TME.VENTORS_GAMBLE` Ventor's Gamble | Path of Exile's Ventor's Gamble, the unique ring whose every roll may land above or below zero | A gold ring with all six `TME.GAMBLED_*` score modifiers, each rolled on a neutral float from `-3` to `+3`: a ruin, a mixed bag, or a jackpot |
+| `TME.SWEETFROST` Sweetfrost | The Thunderkeep, a place in the campaign: climbers found it frozen in the ice of its snowy peaks | A popsicle greatsword with the artifact-only, unique `TME.FLASH_FROZEN` (every creature you kill freezes into an ice statue that melts away in the summer heat, flavour only) in its primary slot, and three random primary or secondary modifiers in its secondary slots, drawn from weapon modifiers only, so the card keeps the set modifier apart from the rolled ones. Its card uses the Popsicle theme's background |
 
 ### Let the Modifiers Tell the Joke
 
@@ -173,11 +174,12 @@ Every entry has a `type`, the `slot` the modifier lands in and a `float`. The sl
 |---|---|---|
 | `FIXED` | Always the same modifier | `identifier` |
 | `POOL` | One modifier from a list, each equally likely | `pool`: identifiers |
-| `RANDOM` | A weighted draw from every rollable modifier, like the forge | `restrictions` (optional), `tags` (optional) |
+| `RANDOM` | A weighted draw from every rollable modifier, like the forge | `restrictions` (optional), `tags` (optional), `whitelistedBy` (optional) |
 
 - `FIXED` and `POOL` skip restriction, tag and weight rules: the designer chose the modifiers. A `POOL` never picks a modifier that is already on the item.
 - The same `FIXED` modifier may be listed more than once. Each entry adds another copy to the item and their changes stack: five copies of a `+1` damage modifier give `+5`.
 - `RANDOM` follows the forge's rules. It draws only modifiers whose restriction is one of `restrictions` (default: the slot), that are not on the item yet, and whose `whitelistedBy`/`blacklistedBy` pass the item's tags plus the entry's `tags`. `tags` count for this draw only. `"tags": ["WEAPON_MELEE"]` opens up melee modifiers even on a non-melee base.
+- `whitelistedBy` narrows a `RANDOM` draw to modifiers whose own `whitelistedBy` names one of its tags. Many modifiers have an empty whitelist and fit any item (skills, most of `tme.misc.json`); `"whitelistedBy": ["WEAPON", "WEAPON_MELEE"]` leaves them out and draws weapon modifiers only, as Sweetfrost does. It filters only: the item's own tags and blacklists still apply.
 - When a `POOL` or `RANDOM` entry finds nothing left to pick, the slot gets the "loot pool exhausted" modifier, as on rolled items.
 
 Artifacts never define modifiers themselves. A modifier that should only ever appear on artifacts goes in `apps/core/public/packs/tme.artifactModifiers.json` with `"weight": 0`, so every artifact-only modifier is in one place. It never rolls on random items, but `FIXED` and `POOL` entries can still name it. `shippedPacks.test.ts` fails if a modifier in that file has any other weight. An artifact may also name ordinary rollable modifiers from the other packs, as The Ashen Vow does.
