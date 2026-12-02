@@ -94,3 +94,8 @@ export const Mageblood: Story = {
 export const HellsLastSale: Story = {
 	args: { identifier: "TME.HELLS_LAST_SALE" },
 };
+
+/** Isabelle's Scale: a scratched gold dragon scale that lets you decide who is friend or foe, and leaves no one neutral, from tme.artifacts.json */
+export const IsabellesScale: Story = {
+	args: { identifier: "TME.ISABELLES_SCALE" },
+};

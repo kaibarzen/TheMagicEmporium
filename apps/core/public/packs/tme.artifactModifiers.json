@@ -1267,6 +1267,52 @@
 					"feats": []
 				}
 			]
+		},
+		{
+			"identifier": "TME.FRIEND_OR_FOE",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "TERTIARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Friend or Foe",
+						"description": "You can freely decide which creatures are your allies and which are your hostiles",
+						"disclaimer": "This decides what your spells, features and effects can target"
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.NO_NEUTRAL_GROUND",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "TERTIARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "No Neutral Ground",
+						"description": "No creature is neutral to you. Each one is either your ally or your hostile",
+						"disclaimer": null
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
 		}
 	]
 }

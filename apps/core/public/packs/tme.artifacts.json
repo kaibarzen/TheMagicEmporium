@@ -248,6 +248,42 @@
 					}
 				}
 			]
+		},
+		{
+			"identifier": "TME.ISABELLES_SCALE",
+			"name": "Isabelle's Scale",
+			"base": {
+				"equipment": "RELIC",
+				"icon": "artifacts/isabellesScale/icon.jpg"
+			},
+			"currency": 3000,
+			"description": "A gold dragon scale, cut with three deep scratches where daggers glanced off it.",
+			"lore": "\"The young and naive change once they realize their friends will betray them.\"",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactEmberClouds.jpg"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.FRIEND_OR_FOE",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.NO_NEUTRAL_GROUND",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				}
+			]
 		}
 	]
 }
