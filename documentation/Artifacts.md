@@ -141,6 +141,21 @@ The icon follows the same reference as the text. A joke item can stay plain: Bon
 
 Artifacts are never themed: their look is this preset.
 
+#### Shared Artifact Backgrounds
+
+An artifact has no background image unless it sets one. For an artifact that doesn't get custom background art, pick one of the shared backgrounds in `apps/core/public/backgrounds/artifacts/`. They are painted in the artifact card's own colours (bloodrust copper and ember red on midnight navy), with the middle kept dark for the modifier text. None is applied automatically.
+
+```json
+"appearance": { "background": { "image": "{backgroundPath}/artifacts/artifactEmberClouds.jpg" } }
+```
+
+| File | Scene |
+|---|---|
+| `artifactEmberClouds.jpg` | Curling xiangyun clouds at the top and bottom, like the card's cloud bands |
+| `artifactBloodrustStars.jpg` | Copper-red nebula strokes on a starry night sky |
+
+Their prompts are in `tools/comfy/themes/theme-art.json` under the same names; regenerate one with `python3 tools/comfy/scripts/theme_art.py <name>`.
+
 ---
 
 ## Modifiers

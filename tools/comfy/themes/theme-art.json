@@ -1211,5 +1211,21 @@
 		"palette": "bright white and pale silver body, one bold streak of iridescent coral-orange and gold along its back, pale cyan fins, a deep blue shadow along one side",
 		"subject": "One small fish seen from directly above, swimming straight up: a plump pointed body with its head at the top, a big, thick forked tail at the bottom, two very thick, chunky side fins, and one bold coral-orange streak down its back; no water, no splash, no bubbles, no shadow",
 		"backdrop": "green"
+	},
+	"artifactEmberClouds": {
+		"file": "apps/core/public/backgrounds/artifacts/artifactEmberClouds.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "Big curling auspicious clouds in the Chinese xiangyun style, thick rolling cloud bands with spiral curls, sweep in across the top of the image and pile up along the bottom, seen close up; a few small embers drift through the middle, which stays mostly dark open space",
+		"palette": "bloodrust copper and salmon clouds with ember-red rims and streaky pale peach highlights, deep midnight navy and indigo background"
+	},
+	"artifactBloodrustStars": {
+		"file": "apps/core/public/backgrounds/artifacts/artifactBloodrustStars.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A deep night sky seen close up, with a few huge rough strokes of copper-red nebula curling across the top and the bottom of the image and a scattering of ember-coloured stars; the middle of the image stays mostly dark open space",
+		"palette": "deep midnight navy and indigo sky, bloodrust copper and ember-red nebula strokes, pale peach and salmon stars"
 	}
 }

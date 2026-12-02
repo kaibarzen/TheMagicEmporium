@@ -75,6 +75,11 @@
 			"currency": 50,
 			"description": "Bonk talk to bad man with stick. Bad man agree.",
 			"lore": "Bonk find magic stick in big broken tower. Evil mage come, do bad magic. Bonk bonk evil mage. Evil mage stop. Bonk bonk four more evil mage. Every bonk, stick get more bonk. Stick work very good. Bonk very happy now.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactEmberClouds.jpg"
+				}
+			},
 			"modifiers": [
 				{
 					"type": "FIXED",
