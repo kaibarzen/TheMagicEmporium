@@ -1129,6 +1129,75 @@
 					"feats": []
 				}
 			]
+		},
+		{
+			"identifier": "TME.AMBROSIA",
+			"type": "INDEPENDENT",
+			"application": {
+				"weight": 0,
+				"restriction": "PRIMARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Ambrosia",
+						"description": "Drink from this bottle to heal like a potion of healing. It refills after a long rest",
+						"disclaimer": "Gain 4 Hit Dice + 4 HP"
+					},
+					"changes": [],
+					"activities": [
+						{
+							"type": "heal",
+							"name": "Ambrosia",
+							"activation": {
+								"type": "bonus",
+								"cost": 1,
+								"override": false,
+								"condition": ""
+							},
+							"uses": {
+								"max": 1,
+								"recovery": [
+									{
+										"period": "lr",
+										"type": "recoverAll"
+									}
+								]
+							},
+							"consumption": {
+								"scaling": {
+									"allowed": false
+								},
+								"spellSlot": true,
+								"targets": [
+									{
+										"type": "activityUses",
+										"target": "",
+										"value": "1"
+									}
+								]
+							},
+							"healing": {
+								"types": ["healing"],
+								"custom": {
+									"enabled": true,
+									"formula": "@attributes.hd.largest + @attributes.hd.largest + @attributes.hd.largest + @attributes.hd.largest + 4"
+								},
+								"scaling": {
+									"number": 1
+								},
+								"number": 0,
+								"denomination": 0,
+								"bonus": ""
+							}
+						}
+					]
+				}
+			]
 		}
 	]
 }

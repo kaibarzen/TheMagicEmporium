@@ -79,3 +79,8 @@ export const VentorsGamble: Story = {
 export const Sweetfrost: Story = {
 	args: { identifier: "TME.SWEETFROST" },
 };
+
+/** Aether Ambrosia: a bottle of nectar from Olympus, resting on a cloud, that heals like a potion once per long rest and then refills, from tme.artifacts.json */
+export const AetherAmbrosia: Story = {
+	args: { identifier: "TME.AETHER_AMBROSIA" },
+};

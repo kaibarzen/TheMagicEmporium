@@ -161,6 +161,32 @@
 					"float": { "type": "RANDOM", "luck": 1 }
 				}
 			]
+		},
+		{
+			"identifier": "TME.AETHER_AMBROSIA",
+			"name": "Aether Ambrosia",
+			"base": {
+				"equipment": "RELIC",
+				"icon": "artifacts/aetherAmbrosia/icon.jpg"
+			},
+			"currency": 1500,
+			"lore": "An adventurer fell out of the sky with this bottle on his belt. The cloud cushioned its fall. It did nothing for his.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactEmberClouds.jpg"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "PRIMARY",
+					"identifier": "TME.AMBROSIA",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				}
+			]
 		}
 	]
 }

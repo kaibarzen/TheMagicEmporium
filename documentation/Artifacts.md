@@ -55,6 +55,7 @@ The built-in artifacts:
 | `TME.STICK_OF_DIPLOMANCY` Bonk's Stick of Diplomancy | Bonk, the campaign's ogre who solves every problem by bonking it | A plain iron stick with the same `+1` bludgeoning modifier five times, one for every evil mage Bonk bonked |
 | `TME.VENTORS_GAMBLE` Ventor's Gamble | Path of Exile's Ventor's Gamble, the unique ring whose every roll may land above or below zero | A gold ring with all six `TME.GAMBLED_*` score modifiers, each rolled on a neutral float from `-3` to `+3`: a ruin, a mixed bag, or a jackpot |
 | `TME.SWEETFROST` Sweetfrost | The Thunderkeep, a place in the campaign: climbers found it frozen in the ice of its snowy peaks | A popsicle greatsword with the artifact-only, unique `TME.FLASH_FROZEN` (every creature you kill freezes into an ice statue that melts away in the summer heat, flavour only) in its primary slot, and three random primary or secondary modifiers in its secondary slots, drawn from weapon modifiers only, so the card keeps the set modifier apart from the rolled ones. Its card uses the Popsicle theme's background |
+| `TME.AETHER_AMBROSIA` Aether Ambrosia | Hades: Ambrosia, the rare nectar the gods of Olympus send down to the House of Hades as a gift | A bottle of nectar resting on a white cloud (`RELIC` base) with the artifact-only `TME.AMBROSIA` in its primary slot: a heal activity worth a Greater Restorative (4 Hit Dice + 4 HP) whose single use refills on a long rest, so it never runs out like a potion would |
 
 ### Let the Modifiers Tell the Joke
 
