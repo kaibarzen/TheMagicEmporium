@@ -1198,6 +1198,52 @@
 					]
 				}
 			]
+		},
+		{
+			"identifier": "TME.MAGEBLOOD",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "TERTIARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Mageblood",
+						"description": "Pour one potion into this flask. Its effect applies to you for as long as you wear it. Pouring in another potion replaces it",
+						"disclaimer": "Only potions whose effect lasts over time, not instant ones such as healing"
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.SATURATED_BLOOD",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "TERTIARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Saturated Blood",
+						"description": "You can no longer use potions in any other way",
+						"disclaimer": "You cannot give potions to other creatures either"
+					},
+					"activeEffects": [],
+					"feats": []
+				}
+			]
 		}
 	]
 }

@@ -187,6 +187,41 @@
 					}
 				}
 			]
+		},
+		{
+			"identifier": "TME.MAGEBLOOD",
+			"name": "Mageblood",
+			"base": {
+				"equipment": "RELIC",
+				"icon": "artifacts/mageblood/icon.jpg"
+			},
+			"currency": 10000,
+			"lore": "The straw is enchanted to sip on its own. The flamingo is not enchanted. Nobody knows why it's there, and nobody has dared take it off.",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactBloodrustStars.jpg"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.MAGEBLOOD",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.SATURATED_BLOOD",
+					"float": {
+						"type": "SET",
+						"value": 1
+					}
+				}
+			]
 		}
 	]
 }

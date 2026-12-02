@@ -84,3 +84,8 @@ export const Sweetfrost: Story = {
 export const AetherAmbrosia: Story = {
 	args: { identifier: "TME.AETHER_AMBROSIA" },
 };
+
+/** Mageblood: a belt that keeps one potion's effect on its wearer for good, who can no longer use potions, from tme.artifacts.json */
+export const Mageblood: Story = {
+	args: { identifier: "TME.MAGEBLOOD" },
+};
