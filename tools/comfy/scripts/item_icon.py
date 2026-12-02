@@ -9,7 +9,7 @@ path under apps/core/public/icons/ without the extension:
         "item": "...",                   # the prompt's "Item:" line
         "palette": "...",                # the prompt's colour palette line
         "recompose": {"seed": 42, "pose": "..."},        # optional follow-up recompose
-        "repaint": {"seed": 42, "instruction": "..."},   # optional follow-up repaint
+        "repaint": {"seed": 42, "instruction": "..."},   # optional follow-up repaint, or a list run in order
         "notes": "..."
     }
     "melee/martial/pike": {
@@ -254,8 +254,10 @@ def main() -> None:
         if not args.skip_followup:
             if "recompose" in entry:
                 steps.append(("recompose", entry["recompose"]["seed"], entry["recompose"]["pose"]))
-            if "repaint" in entry:
-                steps.append(("repaint", entry["repaint"]["seed"], entry["repaint"]["instruction"]))
+            # One follow-up repaint, or a list of them run in order.
+            repaints = entry.get("repaint", [])
+            for repaint in repaints if isinstance(repaints, list) else [repaints]:
+                steps.append(("repaint", repaint["seed"], repaint["instruction"]))
 
     for method, seed, payload in steps:
         if method == "generate":
