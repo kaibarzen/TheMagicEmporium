@@ -1313,6 +1313,103 @@
 					"feats": []
 				}
 			]
+		},
+		{
+			"identifier": "TME.GET_IN_THERE",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "PRIMARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Get In There!",
+						"description": "Your initiative increases by 30",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.attributes.init.bonus",
+									"mode": "ADD",
+									"value": "30"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.HOLD_THE_LINE",
+			"type": "INDEPENDENT",
+			"application": {
+				"weight": 0,
+				"restriction": "SECONDARY",
+				"whitelistedBy": ["ARMOR_WITH_ARMOR_CLASS"],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Hold the Line!",
+						"description": "This battle standard acts as a +2 shield, for 4 AC in total",
+						"disclaimer": null
+					},
+					"changes": [
+						{
+							"key": "system.armor.magicalBonus",
+							"operation": "ADD",
+							"value": "2"
+						}
+					],
+					"activities": []
+				}
+			]
+		},
+		{
+			"identifier": "TME.SHOW_THEM_WHAT_YOURE_MADE_OF",
+			"type": "UNIQUE",
+			"application": {
+				"weight": 0,
+				"restriction": "PRIMARY",
+				"whitelistedBy": [],
+				"blacklistedBy": [],
+				"applies": []
+			},
+			"breakpoints": [
+				{
+					"min": 0,
+					"flavor": {
+						"title": "Show Them What You're Made Of!",
+						"description": "You can't be frightened, and you never flee from a fight, no matter the odds",
+						"disclaimer": null
+					},
+					"activeEffects": [
+						{
+							"type": "ACTIVE_EFFECT",
+							"changes": [
+								{
+									"key": "system.traits.ci.value",
+									"mode": "ADD",
+									"value": "frightened"
+								}
+							]
+						}
+					],
+					"feats": []
+				}
+			]
 		}
 	]
 }

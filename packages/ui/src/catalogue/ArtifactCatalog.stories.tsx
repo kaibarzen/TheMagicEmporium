@@ -99,3 +99,8 @@ export const HellsLastSale: Story = {
 export const IsabellesScale: Story = {
 	args: { identifier: "TME.ISABELLES_SCALE" },
 };
+
+/** Lord Shaxx's Battle Standard: a war shield that always acts first, adds 2 AC and never flees, from tme.artifacts.json */
+export const ShaxxsBattleStandard: Story = {
+	args: { identifier: "TME.SHAXXS_BATTLE_STANDARD" },
+};

@@ -284,6 +284,45 @@
 					}
 				}
 			]
+		},
+		{
+			"identifier": "TME.SHAXXS_BATTLE_STANDARD",
+			"name": "Lord Shaxx's Battle Standard",
+			"base": {
+				"equipment": "SHIELD",
+				"icon": "artifacts/shaxxsBattleStandard/icon.jpg"
+			},
+			"currency": 5000,
+			"description": "A towering crimson war banner on an iron pole. It has never once been carried away from a fight.",
+			"lore": "\"WHAT DO YOU MEAN YOU CAN'T CONCENTRATE WHEN I'M YELLING? RELAX!\"",
+			"appearance": {
+				"background": {
+					"image": "{backgroundPath}/artifacts/artifactBloodrustStars.jpg"
+				},
+				"effects": {
+					"embers": "FIRE"
+				}
+			},
+			"modifiers": [
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.GET_IN_THERE",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.HOLD_THE_LINE",
+					"float": { "type": "SET", "value": 1 }
+				},
+				{
+					"type": "FIXED",
+					"slot": "TERTIARY",
+					"identifier": "TME.SHOW_THEM_WHAT_YOURE_MADE_OF",
+					"float": { "type": "SET", "value": 1 }
+				}
+			]
 		}
 	]
 }
