@@ -1227,5 +1227,112 @@
 		"seed": 42,
 		"description": "A deep night sky seen close up, with a few huge rough strokes of copper-red nebula curling across the top and the bottom of the image and a scattering of ember-coloured stars; the middle of the image stays mostly dark open space",
 		"palette": "deep midnight navy and indigo sky, bloodrust copper and ember-red nebula strokes, pale peach and salmon stars"
+	},
+	"bubblegum": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegum.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dreamy candy sky seen from among the clouds, with no weapons, armour, objects or people, only clouds and bubbles: huge fluffy clouds of spun cotton candy billow in from the bottom border and the top-right corner, big round puffy heaps of very different sizes, one enormous cloud bank across the bottom and a smaller, lopsided cloud hanging in the top-right; round bubblegum bubbles float up out of the clouds, one big bubble low on the left, a few middle-sized ones and many small ones scattered unevenly at different heights, each bubble a thin pink skin with a tiny glowing star caught inside it; a few loose wisps of candy floss trail off the clouds; the middle stays mostly calm open sky, a deep lavender-violet twilight",
+		"palette": "bubblegum pink and pale candy-floss pink clouds with soft lilac and baby-blue shading, streaky creamy white highlights along their tops, a touch of pale mint, translucent hot-pink bubbles with lemon-yellow glowing stars inside, a deep lavender-violet twilight sky fading to dusky plum at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the clouds are chunky rounded dry-brush shapes, not fine fluffy detail, the bubbles are simple round shapes with one or two strokes of light, and every glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"bubblegumBubble": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumBubble.jpg",
+		"workflow": "armor-background",
+		"aspect": "2:3",
+		"seed": 42,
+		"description": "A dreamy candy sky seen from among the clouds, with no weapons, armour, objects or people, only clouds, gum and bubbles: one colossal bubblegum bubble swirled in broad marbled bands of bubblegum pink and creamy white rises out of a low bank of puffy cotton-candy clouds along the bottom border, so big that it fills the lower-left third of the image and is cut off by the left border, its thin stretchy skin wobbling, with one thick stretchy strand of pink-and-white gum still trailing from it down into the clouds; a tiny glowing star is caught inside it; a few much smaller bubbles of different sizes float higher up on the right, scattered unevenly; the upper half and the middle stay mostly calm open sky, a deep lavender-violet twilight",
+		"palette": "marbled bubblegum pink and creamy white gum with streaky pale pink highlights, pale candy-floss pink clouds with soft lilac and baby-blue shading, a touch of pale mint, lemon-yellow glowing stars, a deep lavender-violet twilight sky fading to dusky plum at the corners",
+		"style": "Paint it in big flat blocks of colour with a few bold graphic shapes, like a stylised gouache illustration: the clouds are chunky rounded dry-brush shapes, not fine fluffy detail, the bubbles are simple round shapes with one or two strokes of light, and every glow is painted as flat strokes of light colour, never as a soft airbrushed haze or bloom."
+	},
+	"bubblegumTop.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumTop.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bubblegum/bubblegum.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "marbled bubblegum pink and creamy white gum swirled together, streaky pale pink and white highlights, soft lilac shadows",
+		"detail": null,
+		"subject": "Seen from directly below, as if standing under it: a thick slab of stretchy bubblegum, swirled in broad marbled bands of pink and creamy white, stuck along the top border and the top-left corner, with exactly three heavy strands of gum stretching down from it in long sagging loops and drooping ends of very different lengths: one very long thick strand drooping down the left side to about two fifths of the way down, one middle-sized loop sagging between two points of the slab, and one short stubby drip; the strands stay thick and attached, no loose drops; the gum starts AT the very top border and the left border and is cut off only by them, no stump or flat cut anywhere else; no clouds, no sky, no bubbles; the whole right third and the whole lower half of the image stay completely empty",
+		"backdrop": "green"
+	},
+	"bubblegumBottom.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumBottom.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bubblegum/bubblegum.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "bubblegum pink and creamy white gumballs, some swirled pink-and-white, a few pale lilac and pale mint ones, streaky white highlights, soft lilac and plum shadows",
+		"detail": null,
+		"subject": "Seen in the extreme foreground, much larger than anything in the background: a low, lopsided heap of big round gumballs piled against the bottom border, running right off the bottom border, the left border and the right border with no margin, highest at the bottom-right corner at about a third of the way up and sloping down to the left; the gumballs are of very different sizes, one huge swirled pink-and-white gumball near the top of the heap, several middle-sized ones and many small ones packed unevenly, not in rows, mostly bubblegum pink and creamy white with a few pale lilac and mint ones; one thick stretchy strand of pink gum is pulled out of the heap and droops back into it, staying attached; the heap is cut off only by the borders it touches, no stump or flat cut anywhere else, no straight lower edge above the border; no clouds, no sky, no bowl or jar, no loose drops or specks; the whole upper two thirds of the image stays completely empty",
+		"backdrop": "green"
+	},
+	"bubblegumTopPopped.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumTopPopped.9x16.png",
+		"workflow": "background-edge",
+		"edge": "top",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bubblegum/bubblegum.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "marbled bubblegum pink and creamy white gum swirled together, streaky pale pink and white highlights, soft lilac shadows",
+		"detail": null,
+		"subject": "Seen from directly below, as if standing under it: the burst skin of one huge popped bubblegum bubble, a thin stretchy sheet of gum swirled in broad marbled bands of bubblegum pink and creamy white, stuck to the top border and the top-right corner and hanging down like a torn, sagging cloth to about a third of the way down on the right side, its lower edge torn into a few ragged flaps of very different lengths with one or two round holes popped through it, and exactly one long thick tatter drooping lower along the right border; the gum stays solid and opaque, every flap stays attached, no loose drops or shreds; the gum starts AT the very top border and the right border and is cut off only by them, no stump or flat cut anywhere else; no clouds, no sky, no whole bubbles; the whole left third and the whole lower half of the image stay completely empty",
+		"backdrop": "green"
+	},
+	"bubblegumBottomStretch.9x16": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumBottomStretch.9x16.png",
+		"workflow": "background-edge",
+		"edge": "bottom",
+		"aspect": "9:16",
+		"resolution": "1K",
+		"seed": 42,
+		"styleReference": "apps/core/public/backgrounds/themes/bubblegum/bubblegum.jpg",
+		"style": "Match the FIRST reference image's brushwork exactly, it is the painting this subject will sit in: the same loose, scratchy dry-brush strokes, broken streaky highlights and rough painterly edges. Draw NO outline around the subject: its edges break up into rough dry-brush strokes, while its body stays solid and opaque.",
+		"palette": "marbled bubblegum pink and creamy white gum swirled together, streaky pale pink and white highlights, soft lilac shadows",
+		"detail": null,
+		"subject": "Only the lower part of the image is painted, nothing reaches higher than about two fifths of the way up: seen in the extreme foreground, much larger than anything in the background, one big soft wad of stretchy bubblegum swirled in broad marbled bands of bubblegum pink and creamy white, squashed against the bottom border and the bottom-left corner, running right off the bottom border and the left border with no margin and thinning out to the right; out of it exactly two thick strands of gum are pulled straight up like taffy, of very different heights: one tall thick strand rising to about two fifths of the way up and sagging over at its top into a heavy drooping blob, and one much shorter, stubby strand to its right; the strands stay thick and attached, no loose drops; the gum is cut off only by the borders it touches, no stump or flat cut anywhere else, no straight lower edge above the border; no clouds, no sky, no bubbles, no gumballs; the whole upper half of the image stays completely empty",
+		"backdrop": "green"
+	},
+	"bubblegumFrame": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumFrame.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "marbled bubblegum pink and creamy white gum swirled in broad bands, streaky white highlights, soft lilac shadows",
+		"subject": "One very thick band of stretchy bubblegum swirled in broad pink and creamy white bands, hugging the borders closely and staying within the outer fifth of the image, stuck along the top border from the top-left corner to about two thirds of the way across, with one big heavy drip of gum sagging down from it near the top-left corner; and one much smaller round pink-and-white gumball wedged in the bottom-right corner, cut off by both borders; one bold solid shape each, no thin strands, no loose drops, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
+	},
+	"bubblegumFrameCloud": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumFrameCloud.png",
+		"workflow": "icon-frame",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "pale candy-floss pink and creamy white cloud with soft lilac and baby-blue shading, a hot-pink bubblegum bubble with one small lemon-yellow star inside, streaky white highlights",
+		"subject": "One very thick puffy cotton-candy cloud made of a few big round puffs of very different sizes, hugging the borders closely and staying within the outer fifth of the image, rolling in from the bottom-left corner along the bottom border to about two thirds of the way across and up the left border to about halfway; and one much smaller round hot-pink bubblegum bubble with one small yellow star inside, poking in from the top-right corner, cut off by both borders; one bold solid shape each, no thin strands, no loose drops, no specks; every shape starts AT a border or corner and is cut off only by it, no stump or flat cut anywhere else",
+		"backdrop": "green"
+	},
+	"bubblegumBubbleSprite": {
+		"file": "apps/core/public/backgrounds/themes/bubblegum/bubblegumBubbleSprite.png",
+		"workflow": "sprite-sheet",
+		"aspect": "1:1",
+		"resolution": "1K",
+		"seed": 42,
+		"detail": null,
+		"palette": "bubblegum pink skin swirled with one or two broad creamy white bands, one bold streak of white highlight, a soft lilac shadow along one side, one small bright lemon-yellow star inside",
+		"subject": "One round bubblegum bubble, slightly lopsided like a freshly blown bubble, its skin a solid opaque bubblegum pink swirled with one or two broad creamy white bands, one bold white highlight stroke near its top, and one small chunky lemon-yellow five-pointed star glowing inside it; no mouth, no string, no gum strand, no splash, no shadow",
+		"backdrop": "green"
 	}
 }

@@ -2688,6 +2688,254 @@
 					]
 				}
 			}
+		},
+		{
+			"identifier": "TME.BUBBLEGUM_QUIET",
+			"application": {
+				"weight": 1024,
+				"rarities": ["common", "uncommon"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Sticky {base}",
+				"{rarity} Chewy {base}",
+				"{rarity} Sugar-Swirled {base}",
+				"{rarity} Pink-Streaked {base}",
+				"{rarity} Candy-Striped {base}",
+				"{rarity} Bubbling {base}",
+				"{rarity} {adjective} {base} of Spun Sugar",
+				"{rarity} {adjective} {base} of Bubblegum"
+			],
+			"description": [
+				"Swirls of pink and white bubblegum run through it like veins in marble. It smells of strawberries.",
+				"A blob of pink gum sits on it and slowly blows a bubble the size of a pea, then pops it.",
+				"Its edges have turned to soft pink gum that stretches a little when pulled and snaps back.",
+				"Wherever it is set down, it leaves a faint sticky pink ring that smells of sugar.",
+				"A thin pink-and-white swirl winds around it like a candy stripe. It tastes sweet.",
+				"Now and then it gives a tiny pop, and a puff of sugary air drifts off it.",
+				"A wad of white gum clings to it. Scraped off, it grows back by morning, pink this time.",
+				"It was found stuck under a bench at a fair, and it has smelled of candy floss ever since.",
+				"It rattled out of a gumball machine, somehow. A little pink gum still clings to its seams.",
+				null
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bubblegum/bubblegumFrame.png",
+						"{backgroundPath}/themes/bubblegum/bubblegumFrameCloud.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bubblegum/bubblegum.jpg",
+						"{backgroundPath}/themes/bubblegum/bubblegumBubble.jpg",
+						null,
+						null,
+						null,
+						null
+					],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTopPopped.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottomStretch.9x16.png"
+						},
+						null,
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BUBBLEGUM_MODERATE",
+			"application": {
+				"weight": 1024,
+				"rarities": ["rare", "veryRare"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Bubblegum {base}",
+				"{rarity} Candy-Striped {base}",
+				"{rarity} Bubble-Blown {base}",
+				"{rarity} Taffy-Twisted {base}",
+				"{rarity} Cloud-Puffed {base}",
+				"{rarity} Gumdrop {base}",
+				"{rarity} {adjective} {base} of the Candy Clouds",
+				"{rarity} {adjective} {base} of Stretching Gum"
+			],
+			"description": [
+				"Most of it is pink and white bubblegum, swirled like marble. It bends a little and always springs back into shape.",
+				"Bubbles of pink gum swell from it on their own. Each one holds a tiny glowing star until it pops.",
+				"Pulled, it stretches out in long pink strings, then slowly creeps back together.",
+				"A small cotton-candy cloud likes to rest on it and leaves a dusting of sugar behind.",
+				"Its pink and white swirls drift slowly over it, as if the gum is still being kneaded.",
+				"It sticks to its owner's hand just enough never to be dropped, and lets go of anyone else at once.",
+				"It feels feather-light, as if it were mostly air and sugar, and it bobs gently when dropped.",
+				"Whenever its owner laughs, it blows a big pink bubble that floats up and pops into sugary dust.",
+				"It was pulled out of a cloud of candy floss, and a wisp of the cloud still trails behind it.",
+				"It fell into a candy-maker's vat of gum. It came out pink and white and never hardened."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bubblegum/bubblegumFrame.png",
+						"{backgroundPath}/themes/bubblegum/bubblegumFrameCloud.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bubblegum/bubblegum.jpg",
+						"{backgroundPath}/themes/bubblegum/bubblegumBubble.jpg",
+						null
+					],
+					"blur": ["PARTIAL", "LIGHT"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTopPopped.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottomStretch.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", null],
+					"gleam": ["SWEEP", null],
+					"sparkles": ["MILD", null],
+					"sprites": [
+						{
+							"motion": "RISE",
+							"images": [
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite1.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite2.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite3.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite4.png"
+							],
+							"size": "SMALL",
+							"amount": "MILD"
+						},
+						null
+					]
+				}
+			}
+		},
+		{
+			"identifier": "TME.BUBBLEGUM_LOUD",
+			"application": {
+				"weight": 1024,
+				"rarities": ["veryRare", "legendary"],
+				"whitelistedBy": [],
+				"blacklistedBy": []
+			},
+			"name": [
+				"{rarity} Bubblegum {base}",
+				"{rarity} Bubble-Blown {base}",
+				"{rarity} Cloud-Born {base}",
+				"{rarity} Candy-Sky {base}",
+				"{rarity} Star-Bubbling {base}",
+				"{rarity} Sugar-Cloud {base}",
+				"{rarity} {adjective} {base} of the Candy Sky",
+				"{rarity} {adjective} {base} of Endless Bubbles",
+				"{rarity} {adjective} {base} of the Gumball Moon"
+			],
+			"description": [
+				"It is made entirely of pink and white bubblegum, stretched and twisted into shape, and it holds that shape better than steel.",
+				"A little bank of cotton-candy clouds follows its owner around and rains sugar on bad days.",
+				"Bubbles stream from it, each with a tiny star inside, and drift up until they pop into twinkles.",
+				"Blown into, it swells into a pink bubble big enough to sit in, then shrinks back to its own shape.",
+				"Wherever it rests, the sky above turns lavender and puffy pink clouds gather overhead.",
+				"Its pink and white swirls turn slowly like a pinwheel and smell of strawberry and vanilla.",
+				"Stars are caught in its gum. At night they glimmer through the pink like a sky seen through clouds.",
+				"Dropped from any height, it bounces softly back up into its owner's hand.",
+				"It was blown from a single bubble high above the clouds, and it still floats a little when no one holds it.",
+				"It fell out of a candy sky wrapped in clouds, and the clouds never quite let it go."
+			],
+			"appearance": {
+				"icon": {
+					"frame": [
+						"{backgroundPath}/themes/bubblegum/bubblegumFrame.png",
+						"{backgroundPath}/themes/bubblegum/bubblegumFrameCloud.png"
+					]
+				},
+				"background": {
+					"image": [
+						"{backgroundPath}/themes/bubblegum/bubblegum.jpg",
+						"{backgroundPath}/themes/bubblegum/bubblegumBubble.jpg"
+					],
+					"blur": ["PARALLAX", "PARALLAX", "WOBBLE"],
+					"edge": [
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTop.9x16.png"
+						},
+						{
+							"side": "TOP",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumTopPopped.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottom.9x16.png"
+						},
+						{
+							"side": "BOTTOM",
+							"image": "{backgroundPath}/themes/bubblegum/bubblegumBottomStretch.9x16.png"
+						}
+					]
+				},
+				"effects": {
+					"smoke": ["WHITE", "WHITE", "WHITE_FULL"],
+					"gleam": ["HOLO", "SWEEP"],
+					"sparkles": ["MEDIUM", "MILD"],
+					"tilt": ["STRONG", null],
+					"sprites": [
+						{
+							"motion": "RISE",
+							"images": [
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite1.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite2.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite3.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite4.png"
+							],
+							"size": "MEDIUM",
+							"amount": "MEDIUM"
+						},
+						{
+							"motion": "RISE",
+							"images": [
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite1.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite2.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite3.png",
+								"{backgroundPath}/themes/bubblegum/bubblegumBubbleSprite4.png"
+							],
+							"size": "MEDIUM",
+							"amount": "STRONG"
+						}
+					]
+				}
+			}
 		}
 	]
 }
